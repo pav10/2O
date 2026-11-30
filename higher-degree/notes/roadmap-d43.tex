@@ -1,0 +1,356 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\frenchspacing
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\N}{N}
+\DeclareMathOperator{\Min}{Min}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\OKd}{\mathcal{O}_K^{\vee}}
+\newcommand{\Dif}{\mathfrak{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{The lifting problem up to degree 43: the principal codifferent case and a programme}
+\date{Draft notes, November 2026. Code and data: \file{higher-degree/} in \url{https://github.com/pav10/2O}}
+
+\begin{document}
+
+\begin{abstract}
+We set out a route towards the lifting problem for universal quadratic forms in every degree up to
+$43$, the range in which Kitaoka's theorem on lattices of E-type is available.  Siegel's formula
+reduces the problem to counting totally positive elements of small trace in the codifferent.  When the
+codifferent is principal, the trace form twisted by a suitable generator is a unimodular lattice whose
+minimal vectors are units, and every element of small trace comes from a positive semidefinite
+half-integral matrix of small trace.  This gives a discriminant bound in every degree up to $43$ that
+does not depend on the rank of the form, and an exact identity for $\zeta_K(2)$ in degrees $2$, $3$,
+$4$, $5$ and $7$.  We compare the resulting bounds with Odlyzko's bounds and record what remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{universal $\Z$-form} over a totally real field $K$ is a positive definite quadratic form with
+coefficients in $\Z$ that represents every totally positive integer of $K$.  Kala and Yatsyna
+conjectured that only $\Q$, $\Q(\sqrt5)$ and $\Q(\zeta_7+\zeta_7^{-1})$ admit one \cite{KY1}.  The
+conjecture is known in degrees at most $5$ \cite{KY2} and, by the computer-assisted notes in this
+folder, in degrees $6$, $7$ and $8$.  Our aim is every degree $d\le43$: this is the range of Kitaoka's
+theorem that the trace forms $x\mapsto\Tr(\delta x^2)$, $\delta\in\OKd$ totally positive, are of
+E-type \cite[Theorem~4.2]{KY1}, on which all the arguments below rest.
+
+We keep the notation of \file{notes/etype-zeta.pdf}: $T_\ell$ is the set of totally positive
+$\nu\in\OKd$ with $\Tr\nu=\ell$, $m(K)=\min\{\ell:T_\ell\ne\emptyset\}$, $r_d=\dim
+M_{2d}(\mathrm{SL}_2(\Z))$, and $b_1(2d),\dots,b_{r_d}(2d)$ are Siegel's coefficients.  That note showed
+that a universal $\Z$-form bounds $|\Delta_K|$ when $m(K)=r_d$, without assuming that $\OKd$ is
+principal.  If $m(K)<r_d$ the sets $T_\ell$ with $m(K)<\ell\le r_d$ enter Siegel's formula, and the
+minimizing property of \cite[Lemma~4.6]{KY1} says nothing about them.
+
+The programme has four parts.
+\begin{enumerate}[label=(\Alph*)]
+\item Siegel's formula bounds $|\Delta_K|^{1/2}$ by the numbers $\#T_\ell$, $\ell\le r_d$
+  (Lemma~\ref{lem:master}).  This holds for every totally real field.
+\item If $\OKd$ is principal, a universal $\Z$-form bounds every $\#T_\ell$ in terms of a unimodular
+  lattice of rank $d$ (Theorem~\ref{thm:principal}).  This gives a rank-independent bound for
+  $|\Delta_K|$ in every degree $d\le43$ (Corollary~\ref{cor:finite}).
+\item For large $d$ such a bound has to be compared with lower bounds for root discriminants
+  (Section~\ref{sec:numbers}); for small $d$ the remaining fields have to be listed.
+\item If $\OKd$ is not principal, the sets $T_\ell$ are not values of the form, and a different
+  argument is needed (Section~\ref{sec:nonprincipal}).
+\end{enumerate}
+Parts (A) and (B) are proved here.  Part (C) is quantified, with the outcome recorded in
+Table~\ref{tab:model}.  Part (D) is open; we state it as a precise problem.
+
+\section{Siegel's formula as a counting problem}\label{sec:master}
+
+For $X\ge1$ let $\sigma^\ast(X)$ be the largest divisor sum of a positive integer $n\le X$.  For
+$X\ge3$ it is at most $e^{\gamma}X\log\log X+0.6483X/\log\log X$, by Robin's inequality
+\cite[\S2]{KM} for $X\ge16$, where this expression is increasing, and by a direct check below $16$.
+
+\begin{lemma}\label{lem:master}
+Let $K$ be a totally real field of degree $d\ge2$, and put $\sigma^\ast(X)=0$ for $X<1$.  Then
+\[
+  \frac{|\Delta_K|^{3/2}\zeta_K(2)}{(4\pi^2)^d}\ \le\ \sum_{\ell=1}^{r_d}|b_\ell(2d)|\,\#T_\ell\,
+  \sigma^\ast\bigl((\ell/d)^d|\Delta_K|\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By Siegel's formula and the functional equation, the left side is
+$|\sum_\ell b_\ell(2d)\sum_{\nu\in T_\ell}\sigma(\nu\Dif)|$, where $\sigma(\mathfrak a)$ is the sum of
+the norms of the divisors of $\mathfrak a$.  As in \cite[Lemma~2.3]{KM}, $\sigma(\nu\Dif)$ is at most
+the divisor sum of the integer $\N(\nu\Dif)=\N(\nu)|\Delta_K|$, and $\N(\nu)\le(\ell/d)^d$ by the
+inequality of arithmetic and geometric means.
+\end{proof}
+
+(If $(\ell/d)^d|\Delta_K|<1$, then $T_\ell$ is empty, because $\N(\nu\Dif)\ge1$.)  So every upper bound
+for the numbers $\#T_\ell$ that grows more slowly than $|\Delta_K|^{1/2}$ bounds $|\Delta_K|$.  By
+\file{notes/etype-zeta.pdf}, Lemma~4.2, $\#T_\ell=O(|\Delta_K|^{1/2})$ for every field, and in the
+fields we computed $\#T_1$ is close to $|\Delta_K|^{1/2}/(d-1)!$ (Section~6 there).
+
+\section{The principal codifferent case}\label{sec:principal}
+
+\begin{theorem}\label{thm:principal}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, and assume
+that $\OKd$ is principal.  Then $\OKd=\delta_0\OK$ for some $\delta_0\in T_{m(K)}$, and the lattice
+$L=(\OK,(x,y)\mapsto\Tr(\delta_0xy))$ has the following properties.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:unimod} $L$ is a positive definite unimodular lattice of rank $d$ with minimum $m(K)$.
+\item\label{it:units} Every minimal vector of $L$ is a unit, and $w\mapsto\delta_0w^2$ is a
+  two-to-one map from the minimal vectors of $L$ onto $T_{m(K)}$.  In particular
+  $\#T_{m(K)}=|\Min L|/2$.
+\item\label{it:layers} Let $\omega$ be a $\Z$-basis of $\OK$ and $G$ its Gram matrix in $L$.  For
+  every $\ell\ge1$,
+  \[
+    T_\ell\subseteq\{\delta_0\,\omega^tM\omega : M\in\mathcal S_\ell(L)\},\qquad
+    \mathcal S_\ell(L)=\{M\in\Sym_d(\Q): M\succeq0,\ M_{ii}\in\Z,\ 2M_{ij}\in\Z,\ \Tr(MG)=\ell\},
+  \]
+  and $\mathcal S_\ell(L)$ is finite.  If the universal form is classical, $M$ can be taken
+  integral.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cite[Corollary~4.5]{KY1} there is a unit of every signature, so $\OKd$ has a totally positive
+generator $\delta$, and the totally positive elements of $\OKd$ are the elements $\delta\beta$ with
+$\beta\in\OK$ totally positive.  Choose $\nu=\delta\beta\in T_{m(K)}$.  Every totally positive
+$\beta'\in\OK$ has $\Tr(\delta\beta')\ge m(K)=\Tr(\delta\beta)$, so $\beta$ is a unit by
+\cite[Lemma~4.6]{KY1}, and $\delta_0=\nu$ generates $\OKd$.
+
+\ref{it:unimod} The form is integral because $\delta_0\in\OKd$, positive definite because $\delta_0$
+is totally positive, and its determinant is $\N(\delta_0)|\Delta_K|=\N(\delta_0\Dif)=1$.  For $x\ne0$
+the element $\delta_0x^2$ lies in some $T_\ell$, so $\Tr(\delta_0x^2)\ge m(K)=\Tr(\delta_0)$.
+
+\ref{it:units} If $w$ is a minimal vector, then $w^2$ minimizes $\Tr(\delta_0\,\cdot)$ on the totally
+positive integers, so $w^2$ is a unit by \cite[Lemma~4.6]{KY1}, and so is $w$; clearly
+$\delta_0w^2\in T_{m(K)}$.  Conversely, every element of $T_{m(K)}$ is $\delta_0\beta$ with $\beta$
+totally positive and $\Tr(\delta_0\beta)=m(K)$; such a $\beta$ is a unit by the same lemma, hence a
+square $w^2$ by \cite[Corollary~4.5]{KY1}, and then $\Tr(\delta_0w^2)=m(K)$.  Finally $w^2=w'^2$
+forces $w'=\pm w$.
+
+\ref{it:layers} By \cite[Proposition~3.1]{KY1}, every totally positive $\beta\in\OK$ is
+$\omega^tM\omega$ with $M\succeq0$, $M_{ii}\in\Z$ and $2M_{ij}\in\Z$ (with $M$ integral when the form
+is classical), and then $\Tr(\delta_0\beta)=\Tr(MG)$.  Since $\Tr(MG)\ge\lambda_{\min}(G)\Tr M$ and
+$|M_{ij}|\le(M_{ii}M_{jj})^{1/2}$, the set $\mathcal S_\ell(L)$ is finite.
+\end{proof}
+
+The number $\#\mathcal S_\ell(L)$ depends only on the isometry class of $L$.  There are finitely many
+unimodular lattices of rank $d$, so Lemma~\ref{lem:master} gives the following.
+
+\begin{corollary}\label{cor:finite}
+For every $d\le43$ there is $B(d)$ such that every totally real field of degree $d$ with principal
+codifferent and a universal $\Z$-form has $|\Delta_K|\le B(d)$.  The bound does not depend on the rank
+of the form.
+\end{corollary}
+
+For forms of fixed rank this is \cite[Theorem~1.2]{KM}.  Rains and Sloane showed that the minimum
+of a unimodular lattice of rank $d$ is at most $2\lfloor d/24\rfloor+2$, and at most
+$2\lfloor d/24\rfloor+3$ if $d\equiv23\pmod{24}$ \cite{RS}.  So Theorem~\ref{thm:principal}\ref{it:unimod}
+gives $m(K)<r_d$ for every principal field of degree $12\le d\le43$ other than $d=13$ and $d=25$: the
+hypothesis $m(K)=r_d$ of \cite[Theorem~2.4]{KM} and of \file{notes/etype-zeta.pdf} cannot hold for
+these fields.
+
+\begin{corollary}\label{cor:exact}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with $d\in\{2,3,4,5,7\}$.  Then
+\[
+  |\Delta_K|^{3/2}\zeta(2;[\OK])=d\,(2d-1)!\,\zeta(2d),
+\]
+where $\zeta(2;[\OK])$ is the partial zeta value of the principal class.  Consequently $K$ is
+$\Q(\sqrt5)$, $\Q(\zeta_7+\zeta_7^{-1})$, the quartic field of discriminant $725$ or the quintic field
+of discriminant $14641$, and $d\ne7$.
+\end{corollary}
+
+\begin{proof}
+Here $r_d=1=m(K)$, and the class identity of \file{notes/etype-zeta.pdf} (Proposition~3.2 there,
+whose hypothesis holds by Lemma~3.1 there) gives $\#T_1=|\Delta_K|^{3/2}\zeta(2;[\Dif])/A_d$ with
+$A_d=(2d-1)!\zeta(2d)$ and $[\Dif]=[\OK]$.  Every unimodular lattice of rank at most $7$ is
+isometric to $\Z^d$ \cite[Chapter~16]{CS}, so $\#T_1=d$ by
+Theorem~\ref{thm:principal}\ref{it:units}.  Since $\zeta(2;[\OK])\ge1$, we get
+$|\Delta_K|\le(d(2d-1)!\zeta(2d))^{2/3}$, that is $5.53$, $51.2$, $742.9$, $14885$ and $1.24\cdot10^7$
+for $d=2,3,4,5,7$.  The smallest discriminants of totally real fields of degrees $4$, $5$ and $7$ are
+$725$ (the next is $1125$), $14641$ (the next is $24217$) and $20{,}134{,}393$ \cite{LMFDB}.
+\end{proof}
+
+The fields of discriminant $725$ and $14641$ are excluded by the classification in degrees at most
+$5$ \cite{KY2}, so the corollary recovers \cite[Theorem~1.2]{KY1} with an exact identity in place of an
+inequality.  We checked the identity numerically for all four fields: the value of
+$|\Delta_K|^{3/2}\zeta(2;[\OK])/A_d$ is $2$, $3$, $4$ and $5$ to $30$ digits, and in each case the
+lattice $L$ is unimodular with $d$ pairs of minimal vectors, all of them units
+(\file{results/etype/principal\_check.txt}).  For $\Q(\zeta_{15}+\zeta_{15}^{-1})$, which has
+discriminant $1125$, principal codifferent and satisfies condition (1.1) of
+\file{notes/etype-zeta.pdf}, we have $\#T_1=8$, while $L$ has only $4$ pairs of minimal vectors.  By
+Theorem~\ref{thm:principal}\ref{it:units} this field has no universal $\Z$-form.
+
+\section{Numbers}\label{sec:numbers}
+
+For large $d$ an upper bound for $|\Delta_K|^{1/d}$ is useful only if it is smaller than the least
+root discriminant of a totally real field of degree $d$.  We computed lower bounds for the latter in
+two ways (\file{src/odlyzko\_bounds.gp}): under GRH, from Poitou's explicit formula with Odlyzko's test
+function; and unconditionally, from Stark's inequality
+$\log|\Delta_K|\ge d(\log\pi-\psi(s/2))-2/s-2/(s-1)$.  The GRH values lie below the true minima in
+degrees $2$ to $8$ ($2.228$ against $\sqrt5$, $11.042$ against $11.385$ in degree $8$), and are $40.06$
+in degree $43$.  Stark's inequality gives only $11.35$ there.  Odlyzko's published unconditional
+bounds are larger than Stark's \cite{Od}; we could not access his tables from this session.
+
+Theorem~\ref{thm:principal} leaves the lattice $L$ open.  To see what the method can give we
+evaluated Lemma~\ref{lem:master} in the case $L\cong\Z^d$, where $m(K)=1$, $\#T_1=d$ and
+$\sigma(\delta_0w^2\Dif)=1$ for the elements of $T_1$.  For $L\cong\Z^d$ a matrix in
+$\mathcal S_\ell(L)$ is supported on at most $\ell$ indices, so
+\[
+  \#T_\ell\le\#\mathcal S_\ell(\Z^d)=\sum_{k\le\ell}\binom dk c_k(\ell),
+\]
+where $c_k(\ell)$ is the number of positive semidefinite $k\times k$ matrices with positive integral
+diagonal, trace $\ell$, and off-diagonal entries in $\Z$ (classical forms) or $\frac12\Z$ (all
+forms).  We enumerated $c_k(\ell)$ for $\ell\le8$ (all of them for classical forms, and up to $\ell=7$
+for all forms; \file{src/psdcount.c}).  For example $c_7(7)=10299$ in the classical case, the number of
+signed set partitions, and $c_7(7)=208{,}706{,}153$ in general.  Table~\ref{tab:model} lists the
+resulting upper bound for $|\Delta_K|^{1/d}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & $r_d$ & GRH lower bound & bound for $L\cong\Z^d$, classical & bound for $L\cong\Z^d$, all forms\\
+\midrule
+7 & 1 & 9.617 & 10.310 & 10.310\\
+8 & 2 & 11.042 & 22.979 & 26.030\\
+12 & 3 & 16.250 & 25.436 & 32.224\\
+20 & 4 & 24.608 & 32.710 & 43.404\\
+30 & 6 & 32.444 & 35.568 & 56.473\\
+36 & 7 & 36.238 & 37.610 & 63.942\\
+42 & 8 & 39.549 & 39.345 & n/a\\
+43 & 7 & 40.061 & 43.890 & 68.673\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for the root discriminant from Lemma~\ref{lem:master} when the twisted trace
+lattice is $\Z^d$, against the GRH lower bound.  All degrees are in
+\file{results/etype/principal\_vs\_odlyzko.txt}.}
+\label{tab:model}
+\end{table}
+
+For classical forms and $L\cong\Z^d$, the ratio of the upper bound to the GRH bound lies between
+$0.99$ and $1.26$ for $30\le d\le43$; it is below $1.1$ for $d=30$, $d=36$ and $38\le d\le43$, and
+below $1$ for $d=42$.  For all forms the gap is a factor of about $1.7$.  The
+losses are visible.  First, Lemma~\ref{lem:master} bounds the norm of every element of $T_\ell$ by
+$(\ell/d)^d$, the value at the centre of the simplex.  Second, $\#\mathcal S_\ell$ counts matrices, and
+different matrices may give the same element.  Third, the half-integral counts are large.  A
+rearrangement argument, which uses that only few points of $\OKd$ lie near the centre, lowered the
+bounds by at most $1.2\%$ for $6\le d\le39$: near the bound the codifferent is dense on the scale of
+the simplex, so all $\#\mathcal S_\ell$ points may lie near the centre.
+
+\section{The non-principal case}\label{sec:nonprincipal}
+
+By Hecke's theorem the class of $\Dif$ is a square in the class group (see \cite{Ar} and
+\cite[Remark~1.2]{KL}).  If $K$ admits a universal $\Z$-form, there are units of every signature, so
+there are a fractional ideal $\mathfrak b$ and a totally positive $\lambda\in K$ with
+$\OKd=\lambda\mathfrak b^2$.  The lattice $(\mathfrak b,(x,y)\mapsto\Tr(\lambda xy))$ is then unimodular,
+since its determinant is $\N(\lambda\mathfrak b^2\Dif)=1$, and
+\[
+  T_\ell=\lambda\cdot\{\beta\in\mathfrak b^2 : \beta\succ0,\ \Tr(\lambda\beta)=\ell\}.
+\]
+If every totally positive $\beta\in\mathfrak b^2$ satisfied condition (N) of \cite[Proposition~3.1]{KY1}
+with respect to a $\Z$-basis of $\mathfrak b$, the proof of Theorem~\ref{thm:principal}\ref{it:layers}
+would apply verbatim to this lattice.  For principal $\mathfrak b$ this is the principal case.  In
+general a universal $\Z$-form represents $\beta$ by a vector in $\OK^r$, which need not lie in
+$\mathfrak b^r$, and we see no reason for condition (N) over $\mathfrak b$.
+
+Equivalently, every $\nu\in T_\ell$ is a product $\delta\beta$ with $\beta\in\OK$ totally positive and
+$\delta\in\OKd$ \emph{self-minimal}, that is, $\Tr(\delta)\le\Tr(\delta\beta')$ for all totally
+positive $\beta'\in\OK$.  For each $\delta$ the factors $\beta$ with $\Tr(\delta\beta)\le\ell$ are
+controlled as in Theorem~\ref{thm:principal}\ref{it:layers}.  When $\OKd$ is principal, the
+self-minimal elements of trace $m(K)$ form a single orbit $\delta_0\{u^2\}$.  In general they are the
+points of $\OKd$ in the normal cone at $1$ of the convex hull of the totally positive integers.  This
+cone is a fundamental domain for the action of $U^+$ on the positive orthant when all totally
+positive units are vertices of that hull, and heuristically, for a field with large regulator, most
+elements of $T_\ell$ are then self-minimal.
+
+\section{Programme}\label{sec:programme}
+
+The following problems would complete the proof for $d\le43$; we list them in the order in which we
+intend to attack them.
+
+\begin{problem}\label{pr:Zd}
+In the principal case, is the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}}
+always isometric to $\Z^d$?  It is for $d\le7$, and for the four fields of Corollary~\ref{cor:exact}.
+If not, bound $\#\mathcal S_\ell(L)$ for the unimodular lattices of rank $d$ whose minimal vectors can
+be units.
+\end{problem}
+
+\begin{problem}\label{pr:layers}
+Sharpen Lemma~\ref{lem:master} in the principal case: count distinct elements $\omega^tM\omega$
+rather than matrices, and bound their norms using that they are polynomials in units.
+\end{problem}
+
+\begin{problem}\label{pr:odlyzko}
+Replace the GRH bounds of Section~\ref{sec:numbers} by unconditional ones of the same strength, or
+accept GRH; and for the degrees in which the bounds do not meet, list the principal fields below
+the bound.
+\end{problem}
+
+\begin{problem}\label{pr:nonprincipal}
+In the non-principal case, prove condition (N) with respect to the ideal $\mathfrak b$ of
+Section~\ref{sec:nonprincipal}, or bound the number of self-minimal elements of $\OKd$ of trace at most
+$r_d$ by a quantity of smaller order than $|\Delta_K|^{1/2}$.
+\end{problem}
+
+Problem~\ref{pr:nonprincipal} is the heart of the matter: it is the place where principality is used,
+and the class identity of \file{notes/etype-zeta.pdf} removes it only when $m(K)=r_d$, which by the
+remark after Corollary~\ref{cor:finite} is a rare situation in large degree.
+
+\begin{thebibliography}{LMFDB}
+
+\bibitem[Ar]{Ar}
+J.~V. Armitage, On a theorem of Hecke in number fields and function fields,
+Invent. Math. 2 (1967), 238--246.
+
+\bibitem[CS]{CS}
+J.~H. Conway, N.~J.~A. Sloane,
+\emph{Sphere Packings, Lattices and Groups}, 3rd ed., Grundlehren Math. Wiss. 290,
+Springer, 1999.
+
+\bibitem[KL]{KL}
+D.~Kim, S.~H. Lee, Lifting problem for universal quadratic forms over totally real cubic number
+fields, arXiv:2307.07118.
+
+\bibitem[KM]{KM}
+V.~Kala, M.~Melistas, Universal quadratic forms and Dedekind zeta functions, arXiv:2311.12911.
+
+\bibitem[KY1]{KY1}
+V.~Kala, P.~Yatsyna, Lifting problem for universal quadratic forms,
+Adv. Math. 377 (2021), 107497.
+
+\bibitem[KY2]{KY2}
+V.~Kala, P.~Yatsyna, Even better sums of squares over quintic and cyclotomic fields,
+arXiv:2402.03850.
+
+\bibitem[LMFDB]{LMFDB}
+The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}.
+
+\bibitem[Od]{Od}
+A.~M. Odlyzko, Bounds for discriminants and related estimates for class numbers, regulators and
+zeros of zeta functions: a survey of recent results, S\'em. Th\'eor. Nombres Bordeaux (2) 2 (1990),
+119--141.
+
+\bibitem[RS]{RS}
+E.~M. Rains, N.~J.~A. Sloane, The shadow theory of modular and unimodular lattices,
+J. Number Theory 73 (1998), 359--389.
+
+\end{thebibliography}
+
+\end{document}

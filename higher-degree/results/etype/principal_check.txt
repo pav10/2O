@@ -1,0 +1,7 @@
+[0;31m  ***   domain error in setdebug: p-qetype_zeta.gpprincipal_check.gp</dev/null:Theorem3.1andCorollary3.3ofnotes/roadmap-d43.texonthefieldssatisfying(1.1) not a valid debug domain[0m
+... skipping file 'src/principal_check.gp'
+x^2 - x - 1 disc=5  det G=1  min G=1  #norm-1 pairs=2 (units: 2)  #T_1=2  |D|^{3/2} zeta(2;[O]) / A_d = 2.000000
+x^3 - x^2 - 2*x + 1 disc=49  det G=1  min G=1  #norm-1 pairs=3 (units: 3)  #T_1=3  |D|^{3/2} zeta(2;[O]) / A_d = 3.000000
+x^4 - x^3 - 3*x^2 + x + 1 disc=725  det G=1  min G=1  #norm-1 pairs=4 (units: 4)  #T_1=4  |D|^{3/2} zeta(2;[O]) / A_d = 4.000000
+x^4 - x^3 - 4*x^2 + 4*x + 1 disc=1125  det G=1  min G=1  #norm-1 pairs=4 (units: 4)  #T_1=8  |D|^{3/2} zeta(2;[O]) / A_d = 8.000000
+x^5 - x^4 - 4*x^3 + 3*x^2 + 3*x - 1 disc=14641  det G=1  min G=1  #norm-1 pairs=5 (units: 5)  #T_1=5  |D|^{3/2} zeta(2;[O]) / A_d = 5.000000

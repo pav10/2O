@@ -290,3 +290,22 @@ the **principal codifferent** hypothesis from their discriminant bounds.
 | `src/etype_estimates.gp`, `src/etype_constants.gp` | Lemmas 4.1–4.3 on sample fields; Table 1 for all d ≤ 43 |
 | `src/etype_census.gp`, `src/etype_census.sh` | census drivers (field lists from `pav10/variance/data/fields`) |
 | `results/etype/` | outputs of all of the above |
+
+## Towards degree 43 (`notes/roadmap-d43.pdf`)
+
+Programme for all degrees d ≤ 43 (the range of Kitaoka's E-type theorem).
+
+* **Siegel as a counting problem** (Lemma 2.1): for every totally real K,
+  |Δ|^{3/2} ζ_K(2)/(4π²)^d ≤ Σ_ℓ |b_ℓ(2d)| #T_ℓ σ*((ℓ/d)^d |Δ|). Any bound #T_ℓ = o(|Δ|^{1/2}) bounds |Δ|.
+* **Principal codifferent** (Theorem 3.1): O^∨ = δ₀O with δ₀ ∈ T_{m(K)}; L = (O, Tr(δ₀xy)) is unimodular
+  with min m(K); its minimal vectors are units and #T_{m(K)} = |Min L|/2; T_ℓ ⊆ δ₀·{ωᵗMω : M ⪰ 0
+  half-integral, Tr(MG) = ℓ}. Hence a rank-independent bound |Δ| ≤ B(d) for every d ≤ 43 (Cor. 3.2).
+* **Exact identity** (Cor. 3.3): for d ∈ {2,3,4,5,7}, |Δ|^{3/2} ζ(2;[O]) = d (2d−1)! ζ(2d); this leaves
+  Q(√5), Q(ζ₇)⁺, 725, 14641 and kills degree 7 (checked to 30 digits, `results/etype/principal_check.txt`).
+  Q(ζ₁₅)⁺ (disc 1125) has #T₁ = 8 ≠ 4 pairs of minimal vectors, so no universal ℤ-form.
+* **Numbers** (§4): GRH lower bounds for root discriminants via Poitou–Odlyzko (`src/odlyzko_bounds.gp`,
+  40.06 at d = 43) against the bound for L ≅ ℤ^d (`src/psdcount.c`, `src/principal_model.gp`):
+  classical forms come within 0–26% of GRH for 30 ≤ d ≤ 43 and go below it at d = 42; all forms are off
+  by ≈ 1.7 (`results/etype/principal_vs_odlyzko.txt`).
+* **Open** (§6): is L ≅ ℤ^d? sharper layer counts; unconditional discriminant bounds; and the
+  non-principal case (condition (N) over the Hecke square root 𝔟 of the codifferent class).

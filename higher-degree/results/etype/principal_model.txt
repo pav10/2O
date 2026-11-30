@@ -1,0 +1,42 @@
+d= 2 r_d=1  root-disc bound: classical forms 2.351, all forms 2.351
+d= 3 r_d=1  root-disc bound: classical forms 3.713, all forms 3.713
+d= 4 r_d=1  root-disc bound: classical forms 5.220, all forms 5.220
+d= 5 r_d=1  root-disc bound: classical forms 6.832, all forms 6.832
+d= 6 r_d=2  root-disc bound: classical forms 18.257, all forms 21.528
+d= 7 r_d=1  root-disc bound: classical forms 10.310, all forms 10.310
+d= 8 r_d=2  root-disc bound: classical forms 22.979, all forms 26.030
+d= 9 r_d=2  root-disc bound: classical forms 25.525, all forms 28.523
+d=10 r_d=2  root-disc bound: classical forms 28.348, all forms 31.334
+d=11 r_d=2  root-disc bound: classical forms 31.315, all forms 34.304
+d=12 r_d=3  root-disc bound: classical forms 25.436, all forms 32.224
+d=13 r_d=2  root-disc bound: classical forms 37.775, all forms 40.809
+d=14 r_d=3  root-disc bound: classical forms 29.051, all forms 35.590
+d=15 r_d=3  root-disc bound: classical forms 31.037, all forms 37.444
+d=16 r_d=3  root-disc bound: classical forms 32.904, all forms 39.346
+d=17 r_d=3  root-disc bound: classical forms 34.885, all forms 41.345
+d=18 r_d=4  root-disc bound: classical forms 29.879, all forms 40.856
+d=19 r_d=3  root-disc bound: classical forms 39.196, all forms 45.691
+d=20 r_d=4  root-disc bound: classical forms 32.710, all forms 43.404
+d=21 r_d=4  root-disc bound: classical forms 34.278, all forms 44.795
+d=22 r_d=4  root-disc bound: classical forms 35.735, all forms 46.244
+d=23 r_d=4  root-disc bound: classical forms 37.265, all forms 47.742
+d=24 r_d=5  root-disc bound: classical forms 33.076, all forms 48.802
+d=25 r_d=4  root-disc bound: classical forms 40.511, all forms 50.961
+d=26 r_d=5  root-disc bound: classical forms 35.399, all forms 50.765
+d=27 r_d=5  root-disc bound: classical forms 36.687, all forms 51.831
+d=28 r_d=5  root-disc bound: classical forms 37.877, all forms 52.962
+d=29 r_d=5  root-disc bound: classical forms 39.124, all forms 54.122
+d=30 r_d=6  root-disc bound: classical forms 35.568, all forms 56.473
+d=31 r_d=5  root-disc bound: classical forms 41.727, all forms 56.612
+d=32 r_d=6  root-disc bound: classical forms 37.533, all forms 57.985
+d=33 r_d=6  root-disc bound: classical forms 38.623, all forms 58.808
+d=34 r_d=6  root-disc bound: classical forms 39.626, all forms 59.696
+d=35 r_d=6  root-disc bound: classical forms 40.679, all forms 60.604
+d=36 r_d=7  root-disc bound: classical forms 37.610, all forms 63.942
+d=37 r_d=6  root-disc bound: classical forms 42.850, all forms 62.565
+d=38 r_d=7  root-disc bound: classical forms 39.310, all forms 65.089
+d=39 r_d=7  root-disc bound: classical forms 40.254, all forms 65.719
+d=40 r_d=7  root-disc bound: classical forms 41.118, all forms 66.414
+d=41 r_d=7  root-disc bound: classical forms 42.030, all forms 67.123
+d=42 r_d=8  root-disc bound: classical forms 39.345, all forms n/a
+d=43 r_d=7  root-disc bound: classical forms 43.890, all forms 68.673
