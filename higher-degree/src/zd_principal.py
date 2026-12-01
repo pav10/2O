@@ -1,0 +1,201 @@
+# Principal codifferent, twisted trace lattice L = Z^d: upper bounds for |Delta_K|^{1/d} from Siegel's formula,
+# the pair lower bound with congruences, and the box covering over the numbers of small prime ideals.
+# Run from higher-degree/:
+#   python3 src/zd_principal.py table            -> results/etype/zd_bounds.txt
+#   python3 src/zd_principal.py cover DEGREES MODES QS   (e.g. cover 17,18 1 2,3,4,5,7)
+# Notation and proofs: notes/roadmap-d43.tex, Sections 2, 5 and 6.  Everything is exact or rounded in the safe direction:
+# the LP is solved in rational arithmetic and its value is certified by an explicit dual solution.
+import sys, math
+from fractions import Fraction as Fr
+from math import comb
+import numpy as np
+from scipy.special import roots_genlaguerre
+from mpmath import mp, mpf, log, sqrt, ceil, pi as mpi
+mp.dps = 60
+ROWS = 'results/etype/siegel_rows/exrel_{}.txt'     # a_n = sum_j c_nj a_j on M_{2d}, n = 0 and n > r_d (src/siegel_rows.gp)
+COUNTS = 'results/etype/psd_counts.txt'              # c_k(l): mode 1 classical, mode 2 half-integral (src/psdcount*.c)
+LMAX = 48
+
+counts = {}
+for line in open(COUNTS):
+    mode, l, k, c = map(int, line.split()); counts[(mode, l, k)] = c
+def Ncount(mode, d, l):                                  # #S_l(Z^d) = sum_k binom(d,k) c_k(l), or None if not computed
+    if all((mode, l, k) in counts for k in range(1, min(l, d) + 1)):
+        return sum(comb(d, k) * counts[(mode, l, k)] for k in range(1, min(l, d) + 1))
+    return None
+_rows = {}
+def rows(d):
+    if d not in _rows:
+        R = {}
+        for line in open(ROWS.format(d)):
+            p = line.split(); R[int(p[0])] = [Fr(x) for x in p[1:]]
+        _rows[d] = R
+    return _rows[d]
+
+# ---------- divisor factor ----------
+def primepowers(N):
+    out = []
+    for p in range(2, N):
+        if all(p % q for q in range(2, int(p ** 0.5) + 1)):
+            q, f = p, 1
+            while q < N: out.append((q, p, f)); q *= p; f += 1
+    return sorted(out)
+PP = primepowers(6000)
+PF = {q: (p, f) for q, p, f in PP}
+def seq_box(d, QS, lo, hi):
+    """Sorted list of prime-ideal norms (with multiplicity) containing the norms of the prime ideals of every field of
+    degree d whose number of prime ideals of norm q lies in [lo_q, hi_q] for q in QS."""
+    used = {}
+    for i, q in enumerate(QS):
+        p, f = PF[q]; used[p] = used.get(p, 0) + f * lo[i]
+    seq = []
+    for q, p, f in PP:
+        m = hi[QS.index(q)] if q in QS else (d - used.get(p, 0)) // f
+        seq += [q] * max(m, 0)
+    return seq
+def Hbar(seq, X):
+    """X^{1/2} sup_{Y >= X} Ht(Y) Y^{-1/2}, where Ht(Y) = max prod (1 + 1/q) over sub-multisets of seq with product <= Y
+    (the greedy initial segment).  Hbar >= Ht and Hbar(X)/X^{1/2} is nonincreasing."""
+    X = max(mpf(X), mpf(1))
+    lX = log(X); s = mpf(0); P = mpf(1); k = 0
+    while k < len(seq) and s + log(seq[k]) <= lX: s += log(seq[k]); P *= 1 + mpf(1) / seq[k]; k += 1
+    best = P / sqrt(X); Pj, sj = P, s
+    for j in range(k, len(seq)):                       # values at the later jump points Y = q_1...q_j
+        Pj *= 1 + mpf(1) / seq[j]; sj += log(seq[j]); v = Pj / mp.e ** (sj / 2); best = max(best, v)
+        if seq[j] > 2 and v < best * mpf(10) ** -6: break   # (1+1/q)/sqrt(q) < 1 for q >= 3: decreasing from here
+    return sqrt(X) * best
+
+# ---------- exact LP with dual certificate ----------
+def simplex_max(c, A, b):
+    """max c.x s.t. A x <= b, x >= 0, with b >= 0; exact, Bland's rule.  Returns b.y for a verified dual solution y."""
+    m, n = len(A), len(c)
+    T = [row[:] + [b[i]] for i, row in enumerate(A)]
+    obj = [-ci for ci in c] + [Fr(0)]
+    basis = [n + i for i in range(m)]; nonb = list(range(n))
+    while True:
+        cand = [(nonb[j], j) for j in range(n) if obj[j] < 0]
+        if not cand: break
+        _, jj = min(cand); best = None
+        for i in range(m):
+            if T[i][jj] > 0:
+                key = (T[i][n] / T[i][jj], basis[i])
+                if best is None or key < best[0]: best = (key, i)
+        if best is None: raise ValueError('unbounded LP')
+        ii = best[1]; piv = T[ii][jj]
+        rowp = [x / piv for x in T[ii]]; rowp[jj] = 1 / piv
+        for i in range(m):
+            if i != ii and T[i][jj] != 0:
+                f = T[i][jj]; Ti = T[i]
+                for k in range(n + 1): Ti[k] -= f * rowp[k]
+                Ti[jj] = -f / piv
+        f = obj[jj]
+        for k in range(n + 1): obj[k] -= f * rowp[k]
+        obj[jj] = -f / piv
+        T[ii] = rowp; basis[ii], nonb[jj] = nonb[jj], basis[ii]
+    y = [Fr(0)] * m
+    for j in range(n):
+        if nonb[j] >= n: y[nonb[j] - n] = obj[j]
+    assert all(v >= 0 for v in y)
+    for j in range(n): assert sum(A[i][j] * y[i] for i in range(m)) >= c[j]
+    return sum(b[i] * y[i] for i in range(m))
+def U(mode, d, l, D, seq):          # upper bound for a_l / zeta_K(2), l >= 2: #S_l * X * Hbar(X), X = (l/d)^d D
+    N = Ncount(mode, d, l)
+    if N is None: return None
+    X = (mpf(l) / d) ** d * D
+    if X < 1: return Fr(0)
+    return Fr(int(ceil(N * X * Hbar(seq, X) * (1 + mpf(10) ** -40))))
+def value(mode, d, D, seq, use_lp):
+    """Upper bound for (-1)^d a_0 / zeta_K(2) = |Delta|^{3/2}/(4 pi^2)^d over all admissible coefficient vectors."""
+    R = rows(d); r = len(R[0]); s = (-1) ** d
+    Us = [Fr(d)]                                       # a_1 = d (T_1 = {delta_0 w_i^2}, sigma = 1), divided by zeta_K(2) >= 1
+    for l in range(2, r + 1):
+        u = U(mode, d, l, D, seq)
+        if u is None: return None
+        Us.append(u)
+    if not use_lp: return sum(abs(R[0][j]) * Us[j] for j in range(r))
+    c = [s * R[0][j] * Us[j] for j in range(r)]        # variables x_j = a_j / Us_j in [0, 1]
+    A, b = [], []
+    for j in range(r):
+        e = [Fr(0)] * r; e[j] = Fr(1); A.append(e); b.append(Fr(1))
+    for n in range(r + 1, LMAX + 1):
+        row = [R[n][j] * Us[j] for j in range(r)]
+        A.append([-x for x in row]); b.append(Fr(0))   # a_n >= 0
+        u = U(mode, d, n, D, seq)
+        if u is not None: A.append(row); b.append(u)   # a_n <= #S_n X_n Hbar(X_n)
+    return simplex_max(c, A, b)
+def excluded(mode, d, t, seq, use_lp=True):
+    """True if Siegel's identity is violated for every D >= e^t (monotone in D, see the notes)."""
+    D = mp.e ** t; v = value(mode, d, D, seq, use_lp)
+    if v is None: return None
+    return mpf(v.numerator) / v.denominator < D ** mpf(1.5) / (4 * mpi ** 2) ** d
+def threshold(mode, d, seq, use_lp):
+    lo, hi = 0.0, d * math.log(5000.0)
+    if excluded(mode, d, hi, seq, use_lp) is None: return None
+    assert excluded(mode, d, hi, seq, use_lp)
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if excluded(mode, d, mid, seq, use_lp): hi = mid
+        else: lo = mid
+    return math.exp(hi / d)
+
+# ---------- lower bound: pairs w_i +- w_j with congruences ----------
+def logc(d, a):
+    """log max over unit r in R^d of prod_i r_i^{2a/d} prod_{i<j} |r_i^2 - r_j^2|^{2(1-a)/(d(d-1))}; the maximiser is
+    given by the zeros of the Laguerre polynomial L_d^{(alpha)}, alpha = a(d-1)/(1-a) - 1 (Stieltjes).  +1e-9 margin."""
+    b = 1 - a; al = a * (d - 1) / b - 1
+    z, _ = roots_genlaguerre(d, al); t = np.sort(z) / z.sum()
+    s = (a / d) * np.log(t).sum()
+    ti, tj = np.meshgrid(t, t, indexing='ij'); iu = np.triu_indices(d, 1)
+    s += (2 * b / (d * (d - 1))) * np.log(np.abs(ti - tj)[iu]).sum()
+    return s + 1e-9
+def classes(q): return q - 1 if q % 2 == 0 else (q - 1) // 2
+def mpairs(d, h):                                      # min number of pairs within one class, d units in h classes
+    base, r = divmod(d, h); return r * comb(base + 1, 2) + (h - r) * comb(base, 2)
+def logL(d, QS, k):
+    gain = sum(k[i] * (2 if q % 2 == 0 else 1) * mpairs(d, classes(q)) * math.log(q) for i, q in enumerate(QS))
+    gain *= 2 / (d * d * (d - 1))
+    f = lambda a: -logc(d, a) + (1 - a) * gain
+    lo, hi = 1e-4, 1 - 1e-4; g = (math.sqrt(5) - 1) / 2
+    x1, x2 = hi - g * (hi - lo), lo + g * (hi - lo); f1, f2 = f(x1), f(x2)
+    for _ in range(70):
+        if f1 > f2: hi, x2, f2 = x2, x1, f1; x1 = hi - g * (hi - lo); f1 = f(x1)
+        else: lo, x1, f1 = x1, x2, f2; x2 = lo + g * (hi - lo); f2 = f(x2)
+    return f((lo + hi) / 2)                            # any a gives a valid bound
+
+# ---------- box covering over the numbers k_q of prime ideals of norm q ----------
+def maxk(d, q):
+    p, f = PF[q]; return 1 if q == 2 else d // f       # at most one prime ideal of norm 2 (Lemma 4.3)
+def cover(mode, d, QS, lo, hi, stats):
+    stats[0] += 1
+    ex = excluded(mode, d, logL(d, QS, lo) * d, seq_box(d, QS, lo, hi))
+    if ex is None: return 'n/a'
+    if ex: return None
+    if lo == hi: return lo
+    i = max(range(len(QS)), key=lambda j: hi[j] - lo[j]); mid = (lo[i] + hi[i]) // 2
+    a_hi = list(hi); a_hi[i] = mid; b_lo = list(lo); b_lo[i] = mid + 1
+    r = cover(mode, d, QS, lo, a_hi, stats)
+    return r if r is not None else cover(mode, d, QS, b_lo, hi, stats)
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'table':
+        grh = {int(l.split()[0]): float(l.split()[1]) for l in open('results/etype/odlyzko_bounds.txt')}
+        print("# Principal codifferent, L = Z^d.  rho_d: pair lower bound for |Delta|^{1/d} (no congruences).")
+        print("# Upper bounds for |Delta|^{1/d}: Siegel's identity with the divisor factor over all prime-ideal norms")
+        print("# (at most one of norm 2), without and with the linear programme.  n/a: counts missing.")
+        print("# d     GRH    rho_d | classical: Siegel      LP | all forms: Siegel      LP")
+        for d in range(2, 44):
+            seq = seq_box(d, [2], [1], [1]); out = [f"{d:3d} {grh[d]:7.3f} {math.exp(logL(d, [2], [0])):8.3f} |"]
+            for mode in (1, 2):
+                for use in (False, True):
+                    v = threshold(mode, d, seq, use); out.append("    n/a" if v is None else f"{v:7.2f}")
+                out.append("|")
+            print(" ".join(out), flush=True)
+    elif sys.argv[1] == 'cover':
+        QS = [int(x) for x in sys.argv[4].split(',')]
+        for d in [int(x) for x in sys.argv[2].split(',')]:
+            out = [f"d={d:2d} QS={sys.argv[4]}"]
+            for mode in [int(m) for m in sys.argv[3].split(',')]:
+                stats = [0]
+                r = cover(mode, d, QS, [0] * len(QS), [maxk(d, q) for q in QS], stats)
+                out.append(f"{'classical' if mode == 1 else 'all forms'}: " + ("EXCLUDED" if r is None else f"open at k={r}") + f" ({stats[0]} boxes)")
+            print("  ".join(out), flush=True)

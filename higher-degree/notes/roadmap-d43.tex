@@ -25,22 +25,26 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\p}{\mathfrak{p}}
 \newcommand{\file}[1]{\texttt{#1}}
 
 \title{The lifting problem up to degree 43: the principal codifferent case and a programme}
-\date{Draft notes, November 2026. Code and data: \file{higher-degree/} in \url{https://github.com/pav10/2O}}
+\date{Draft notes, second version, December 2026. Code and data: \file{higher-degree/} in
+\url{https://github.com/pav10/2O}}
 
 \begin{document}
 
 \begin{abstract}
 We set out a route towards the lifting problem for universal quadratic forms in every degree up to
 $43$, the range in which Kitaoka's theorem on lattices of E-type is available.  Siegel's formula
-reduces the problem to counting totally positive elements of small trace in the codifferent.  When the
-codifferent is principal, the trace form twisted by a suitable generator is a unimodular lattice whose
-minimal vectors are units, and every element of small trace comes from a positive semidefinite
-half-integral matrix of small trace.  This gives a discriminant bound in every degree up to $43$ that
-does not depend on the rank of the form, and an exact identity for $\zeta_K(2)$ in degrees $2$, $3$,
-$4$, $5$ and $7$.  We compare the resulting bounds with Odlyzko's bounds and record what remains open.
+reduces the problem to bounding divisor sums over totally positive elements of small trace in the
+codifferent.  When the codifferent is principal, the trace form twisted by a suitable generator is a
+unimodular lattice whose minimal vectors are units, and this lattice is $\Z^d$ in degree $d\le8$.  For
+every totally real field whose twisted trace form is $\Z^d$ we prove a lower bound for the root
+discriminant that grows like $1.6d$ and is attained by $\Q(\sqrt5)$ in degree $2$.  Combined with
+Siegel's formula and congruences for units, it shows that no totally real field of degree $16\le d\le43$
+with principal codifferent and twisted trace form $\Z^d$ admits a classical universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -64,43 +68,83 @@ minimizing property of \cite[Lemma~4.6]{KY1} says nothing about them.
 
 The programme has four parts.
 \begin{enumerate}[label=(\Alph*)]
-\item Siegel's formula bounds $|\Delta_K|^{1/2}$ by the numbers $\#T_\ell$, $\ell\le r_d$
-  (Lemma~\ref{lem:master}).  This holds for every totally real field.
+\item Siegel's formula bounds $|\Delta_K|^{1/2}$ by the numbers $\#T_\ell$, $\ell\le r_d$, and the
+  divisor sums of their elements (Lemma~\ref{lem:master}).  This holds for every totally real field.
 \item If $\OKd$ is principal, a universal $\Z$-form bounds every $\#T_\ell$ in terms of a unimodular
-  lattice of rank $d$ (Theorem~\ref{thm:principal}).  This gives a rank-independent bound for
-  $|\Delta_K|$ in every degree $d\le43$ (Corollary~\ref{cor:finite}).
-\item For large $d$ such a bound has to be compared with lower bounds for root discriminants
-  (Section~\ref{sec:numbers}); for small $d$ the remaining fields have to be listed.
+  lattice $L$ of rank $d$ (Theorem~\ref{thm:principal}), and $L\cong\Z^d$ if $d\le8$
+  (Proposition~\ref{prop:Zd8}).
+\item If $L\cong\Z^d$, the root discriminant is at least about $1.6d$ (Theorem~\ref{thm:pairs}), while
+  Siegel's formula bounds it from above.  For classical forms the two bounds are incompatible in every
+  degree $16\le d\le43$ (Theorem~\ref{thm:classical}).
 \item If $\OKd$ is not principal, the sets $T_\ell$ are not values of the form, and a different
   argument is needed (Section~\ref{sec:nonprincipal}).
 \end{enumerate}
-Parts (A) and (B) are proved here.  Part (C) is quantified, with the outcome recorded in
-Table~\ref{tab:model}.  Part (D) is open; we state it as a precise problem.
+Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
+open, and we state it as a precise problem in Section~\ref{sec:programme}.
+
+The first version of these notes bounded the divisor sum $\sigma(\nu\Dif)$ by the divisor sum of the
+integer $\N(\nu\Dif)$, following the proof of \cite[Lemma~2.3]{KM}.  That inequality is false
+(Remark~\ref{rem:KM}), and the upper bounds for the root discriminant in Table~1 of the first version
+were too small by a factor of up to $3$.  All numbers below use Lemma~\ref{lem:divisor} instead.
 
 \section{Siegel's formula as a counting problem}\label{sec:master}
 
-For $X\ge1$ let $\sigma^\ast(X)$ be the largest divisor sum of a positive integer $n\le X$.  For
-$X\ge3$ it is at most $e^{\gamma}X\log\log X+0.6483X/\log\log X$, by Robin's inequality
-\cite[\S2]{KM} for $X\ge16$, where this expression is increasing, and by a direct check below $16$.
+In this section we will bound the left side of Siegel's formula by the numbers $\#T_\ell$ and a factor
+that accounts for the prime ideals of small norm.  For a nonzero integral ideal $\mathfrak a$ of a
+number field $K$ let $\sigma(\mathfrak a)$ be the sum of the norms of the integral ideals dividing
+$\mathfrak a$.
 
-\begin{lemma}\label{lem:master}
-Let $K$ be a totally real field of degree $d\ge2$, and put $\sigma^\ast(X)=0$ for $X<1$.  Then
+\begin{lemma}\label{lem:divisor}
+For every nonzero integral ideal $\mathfrak a$ of a number field $K$,
 \[
-  \frac{|\Delta_K|^{3/2}\zeta_K(2)}{(4\pi^2)^d}\ \le\ \sum_{\ell=1}^{r_d}|b_\ell(2d)|\,\#T_\ell\,
-  \sigma^\ast\bigl((\ell/d)^d|\Delta_K|\bigr).
+  \sigma(\mathfrak a)\le\N\mathfrak a\cdot\zeta_K(2)\prod_{\p\mid\mathfrak a}\bigl(1+\N\p^{-1}\bigr).
 \]
 \end{lemma}
 
 \begin{proof}
-By Siegel's formula and the functional equation, the left side is
-$|\sum_\ell b_\ell(2d)\sum_{\nu\in T_\ell}\sigma(\nu\Dif)|$, where $\sigma(\mathfrak a)$ is the sum of
-the norms of the divisors of $\mathfrak a$.  As in \cite[Lemma~2.3]{KM}, $\sigma(\nu\Dif)$ is at most
-the divisor sum of the integer $\N(\nu\Dif)=\N(\nu)|\Delta_K|$, and $\N(\nu)\le(\ell/d)^d$ by the
-inequality of arithmetic and geometric means.
+By multiplicativity, $\sigma(\mathfrak a)/\N\mathfrak a$ is the product over $\p^e\parallel\mathfrak a$
+of $1+\N\p^{-1}+\dots+\N\p^{-e}<(1-\N\p^{-1})^{-1}=(1+\N\p^{-1})(1-\N\p^{-2})^{-1}$, and
+$\prod_{\p\mid\mathfrak a}(1-\N\p^{-2})^{-1}\le\zeta_K(2)$.
 \end{proof}
 
-(If $(\ell/d)^d|\Delta_K|<1$, then $T_\ell$ is empty, because $\N(\nu\Dif)\ge1$.)  So every upper bound
-for the numbers $\#T_\ell$ that grows more slowly than $|\Delta_K|^{1/2}$ bounds $|\Delta_K|$.  By
+\begin{remark}\label{rem:KM}
+The proof of \cite[Lemma~2.3]{KM} bounds $\sigma(\alpha\OK)$ by the classical divisor sum of the
+integer $\N(\alpha)$, because the norm of every divisor of $\alpha\OK$ divides $\N(\alpha)$.  Distinct
+divisors can have the same norm, and the inequality fails: in $\Q(\sqrt5)$ the prime $11$ splits, and
+$\sigma(11\OK)=1+11+11+121=144$, while the divisor sum of $121$ is $133$.  If $2$ splits completely in
+$K$, then $\sigma(2\OK)/\N(2\OK)=(3/2)^d$, whereas the divisor sum of an integer $n\ge3$ is less than
+$e^{\gamma}n\log\log n+0.6483\,n/\log\log n$ by Robin's inequality.  The finiteness statement
+\cite[Theorem~1.2]{KM} is not affected, since Lemma~\ref{lem:divisor} gives
+$\sigma(\mathfrak a)\le\N\mathfrak a^{1+o(1)}$ for fields of fixed degree.
+\end{remark}
+
+For a number field $K$ and $X\ge1$ let $H_K(X)$ be the largest value of
+$\prod_{\p\in S}(1+\N\p^{-1})$ over all finite sets $S$ of prime ideals of $K$ with
+$\prod_{\p\in S}\N\p\le X$.  Since at most $d$ prime ideals lie over each rational prime, Mertens'
+theorem bounds $H_K(X)$ by a power of $\log\log X$ that depends only on the degree $d$.  In the other
+direction, $H_K(2^d)=(3/2)^d$ if $2$ splits completely in $K$.
+
+\begin{lemma}\label{lem:master}
+Let $K$ be a totally real field of degree $d\ge2$, and put $X_\ell=(\ell/d)^d|\Delta_K|$.  Then
+\[
+  \frac{|\Delta_K|^{3/2}}{(4\pi^2)^d}\ \le\ \sum_{\ell=1}^{r_d}|b_\ell(2d)|\,\#T_\ell\,
+  X_\ell H_K(X_\ell).
+\]
+\end{lemma}
+
+\begin{proof}
+By Siegel's formula and the functional equation (see \cite[Theorem~2.2 and (2)]{KM}),
+\[
+  \frac{|\Delta_K|^{3/2}\zeta_K(2)}{(4\pi^2)^d}=\Bigl|\sum_{\ell=1}^{r_d}b_\ell(2d)\sum_{\nu\in T_\ell}\sigma(\nu\Dif)\Bigr|.
+\]
+For
+$\nu\in T_\ell$ we have $\N(\nu\Dif)=\N(\nu)|\Delta_K|\le X_\ell$ by the inequality of arithmetic and
+geometric means, so the prime ideals dividing $\nu\Dif$ have product of norms at most $X_\ell$, and
+Lemma~\ref{lem:divisor} gives $\sigma(\nu\Dif)\le\zeta_K(2)X_\ell H_K(X_\ell)$.
+\end{proof}
+
+If $X_\ell<1$, then $T_\ell$ is empty, because $\N(\nu\Dif)\ge1$.  So every upper bound for the numbers
+$\#T_\ell$ of order $|\Delta_K|^{1/2-\varepsilon}$ bounds $|\Delta_K|$.  By
 \file{notes/etype-zeta.pdf}, Lemma~4.2, $\#T_\ell=O(|\Delta_K|^{1/2})$ for every field, and in the
 fields we computed $\#T_1$ is close to $|\Delta_K|^{1/2}/(d-1)!$ (Section~6 there).
 
@@ -197,62 +241,271 @@ discriminant $1125$, principal codifferent and satisfies condition (1.1) of
 \file{notes/etype-zeta.pdf}, we have $\#T_1=8$, while $L$ has only $4$ pairs of minimal vectors.  By
 Theorem~\ref{thm:principal}\ref{it:units} this field has no universal $\Z$-form.
 
+\section{The twisted trace lattice}\label{sec:lattice}
+
+In this section we will show that $L\cong\Z^d$ in degree at most $8$ and collect the properties of
+$\Z^d$ that the later sections use.
+
+\begin{proposition}\label{prop:Zd8}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with $d\le8$.  Then $L\cong\Z^d$.
+\end{proposition}
+
+\begin{proof}
+The unimodular lattices of rank at most $8$ are $\Z^d$ and $E_8$ \cite[Chapter~16]{CS}.  Assume that
+$d=8$ and $L\cong E_8$.  Then $m(K)=2=r_8$, every element of $T_2$ is $\delta_0w^2$ with a unit $w$ by
+Theorem~\ref{thm:principal}\ref{it:units}, and $\#T_2=120$.  The class identity of
+\file{notes/etype-zeta.pdf} (Proposition~3.2 there) and $b_2(16)=1/146880$ give
+$120/146880=|\Delta_K|^{3/2}\zeta(2;[\OK])/(4\pi^2)^8$, so $|\Delta_K|<2.86\cdot10^6$.  The smallest
+discriminant of a totally real octic field is $282{,}300{,}416$ \cite{LMFDB}.
+\end{proof}
+
+\begin{lemma}\label{lem:Zd}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}}, and assume that $L\cong\Z^d$.  Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:basis} $m(K)=1$, and $L$ has an orthonormal basis $w_1=1,w_2,\dots,w_d$ consisting of
+  units, $T_1=\{\delta_0w_i^2\}$, and $\delta_0(w_1^2+\dots+w_d^2)=1$.
+\item\label{it:cong} If $\p$ is a prime ideal of $K$ and $w_i\equiv\pm w_j\pmod\p$ for some $i<j$,
+  then $w_i+w_j$ or $w_i-w_j$ lies in $\p$, and both do if $\N\p$ is even.
+\item\label{it:two} At most one prime ideal of $K$ has norm $2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{it:basis} The minimal vectors of $\Z^d$ are $\pm e_1,\dots,\pm e_d$, so the first two claims
+follow from Theorem~\ref{thm:principal}\ref{it:units}, and $1$ is minimal since $\Tr(\delta_0)=m(K)$.
+For the last claim let $\sigma_1,\dots,\sigma_d$ be the real embeddings and
+$E_{si}=\sigma_s(\delta_0)^{1/2}\sigma_s(w_i)$.  Then $E^tE$ is the Gram matrix $I$, so $EE^t=I$, and
+the diagonal entries of $EE^t$ are $\sigma_s(\delta_0\sum_iw_i^2)$.
+
+\ref{it:cong} If $w_i\equiv\varepsilon w_j$ with $\varepsilon=\pm1$, then $w_i-\varepsilon w_j\in\p$,
+and $-1\equiv1$ when $\N\p$ is even.
+
+\ref{it:two} The residue field of a prime ideal $\p$ of norm $2$ is $\F_2$, so every unit is $\equiv1
+\pmod\p$, and $\sum_ix_iw_i\in\p$ for all $x\in\Z^d$ with $\sum_ix_i$ even.  If $\p_1,\dots,\p_k$ are
+the prime ideals of norm $2$, the sublattice $\{x:\sum_ix_i\equiv0\pmod 2\}$ of index $2$ in $L$ lies
+in $\p_1\cdots\p_k$, which has index $2^k$ in $\OK$.  So $k\le1$.
+\end{proof}
+
+\begin{remark}\label{rem:higher}
+For $9\le d\le11$ the unimodular lattices of rank $d$ are $\Z^d$ and $E_8\perp\Z^{d-8}$, and from
+$d=12$ on there are more \cite[Chapter~16]{CS}.  Theorem~\ref{thm:pairs} below extends to a lattice
+$L=\Z^k\perp L'$ with $k\ge2$ and $m(K)=1$, whose vectors of norm $1$ are units by
+Theorem~\ref{thm:principal}\ref{it:units}: in its proof, replace the rows $u_s$ by their projections
+to $\Z^k\otimes\R$, whose squared lengths sum to $k$.  This gives
+$|\Delta_K|^{1/d}\ge(d/k)\,c_k(a)^{-1}$.
+\end{remark}
+
+\section{A lower bound for the root discriminant}\label{sec:lower}
+
+In this section we will show that a twisted trace form isometric to $\Z^d$ forces a large
+discriminant.  The idea is that the conjugates of the elements $w_i\pm w_j$ cannot all be small, since
+their norms are nonzero integers.  The simplest case needs only two elements of $T_\ell$ and holds for
+every totally real field.
+
+\begin{lemma}\label{lem:twopoints}
+Let $K$ be a totally real field of degree $d$, and assume that $T_\ell$ has at least two elements.
+Then $|\Delta_K|^{1/d}\ge\frac{\sqrt5}2\cdot\frac d\ell$.  Equality holds for $K=\Q(\sqrt5)$ and
+$\ell=1$.
+\end{lemma}
+
+\begin{proof}
+For real $p,q\ge0$ we have $(pq)^{2/5}|p-q|^{1/5}\le(p+q)/\sqrt5$.  Indeed, both sides are homogeneous
+of degree $1$, and for $p=1+t$, $q=1-t$ with $0\le t\le1$ the left side $(1-t^2)^{2/5}(2t)^{1/5}$ is
+largest at $t^2=1/5$, where it equals $2/\sqrt5$.  Let $\nu\ne\nu'$ be elements of $T_\ell$ and apply
+the inequality to $p=\sigma_s(\nu)$, $q=\sigma_s(\nu')$ for every embedding $\sigma_s$.  Multiplying,
+and using the inequality of arithmetic and geometric means for $\sum_s\sigma_s(\nu+\nu')=2\ell$, we get
+\[
+  \N(\nu)^{2/5}\N(\nu')^{2/5}|\N(\nu-\nu')|^{1/5}\le5^{-d/2}(2\ell/d)^d.
+\]
+The elements $\nu$, $\nu'$ and $\nu-\nu'$ of $\OKd$ are nonzero, so each norm is at least
+$|\Delta_K|^{-1}$.  Hence $|\Delta_K|\ge(\sqrt5\,d/(2\ell))^d$.  In $\Q(\sqrt5)$ the set $T_1$ has two
+elements, and $|\Delta|=5=(\sqrt5\cdot2/2)^2$.
+\end{proof}
+
+When $L\cong\Z^d$ we can use all the elements $w_i\pm w_j$ at once.  For $0<a<1$ let $c_d(a)$ be the
+largest value of
+\[
+  F_a(u)=\prod_{i=1}^du_i^{2a/d}\prod_{1\le i<j\le d}|u_i^2-u_j^2|^{2(1-a)/(d(d-1))}
+\]
+over unit vectors $u\in\R^d$.  On each chamber $u_1^2<\dots<u_d^2$ of the simplex $\sum_iu_i^2=1$ the
+function $\log F_a$ is strictly concave, and its critical point equations are those of Stieltjes'
+electrostatic interpretation of the zeros of Laguerre polynomials \cite[\S6.7]{Sz}.  So the maximum is
+attained where $(u_1^2,\dots,u_d^2)$ is proportional to the zeros of $L_d^{(\alpha)}$ with
+$\alpha=a(d-1)/(1-a)-1$.  For a prime ideal $\p$ let $h(\p)$ be the number of classes of
+$(\OK/\p)^\times$ modulo $\pm1$, let $e(\p)=2$ if $\N\p$ is even and $e(\p)=1$ otherwise, and let
+$m_h(d)$ be the least value of $\sum_c\binom{n_c}2$ over $n_1+\dots+n_h=d$.
+
+\begin{theorem}\label{thm:pairs}
+Let $K$ be a totally real field of degree $d\ge2$ with $\OKd=\delta_0\OK$ for a totally positive
+$\delta_0$, and assume that the lattice $(\OK,\Tr(\delta_0xy))$ has an orthonormal basis of units.  Let
+$P$ be a finite set of prime ideals of $K$.  Then for every $0<a<1$,
+\[
+  |\Delta_K|^{1/d}\ \ge\ c_d(a)^{-1}\prod_{\p\in P}\N\p^{\,2(1-a)e(\p)m_{h(\p)}(d)/(d^2(d-1))}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $w_1,\dots,w_d$ be the basis, and define the matrix $E$ as in the proof of
+Lemma~\ref{lem:Zd}\ref{it:basis}.  It is orthogonal, so its rows $u_1,\dots,u_d$ are unit vectors.  For
+$x\in\Z^d\setminus\{0\}$ the element $\omega_x=\sum_ix_iw_i$ is a nonzero integer of $K$, and
+\[
+  \prod_s(u_s\cdot x)^2=\N(\delta_0)\N(\omega_x)^2=|\Delta_K|^{-1}\N(\omega_x)^2.
+\]
+We take the product of these identities over $x=e_i$ with exponent $a/d$ and over $x=e_i\pm e_j$,
+$i<j$, with exponent $(1-a)/(d(d-1))$.  Since $(u\cdot(e_i+e_j))(u\cdot(e_i-e_j))=u_i^2-u_j^2$, the
+left side becomes $\prod_sF_a(u_s)\le c_d(a)^d$.  Since $\N(w_i)=\pm1$, the right side is
+\[
+  |\Delta_K|^{-1}\prod_{i<j}|\N(w_i+w_j)\N(w_i-w_j)|^{2(1-a)/(d(d-1))}.
+\]
+
+It remains to bound the product of norms from below.  Fix $\p\in P$.  The units $w_i$ fall into $h(\p)$
+classes of $(\OK/\p)^\times$ modulo $\pm1$, so at least $m_{h(\p)}(d)$ pairs $i<j$ lie in a common
+class.  For each of them $\p$ divides $w_i+w_j$ or $w_i-w_j$, and divides both if $\N\p$ is even, by
+the argument of Lemma~\ref{lem:Zd}\ref{it:cong}.  Distinct prime ideals dividing an element contribute
+independently to its norm, so
+\[
+  \prod_{i<j}|\N(w_i+w_j)\N(w_i-w_j)|\ \ge\ \prod_{\p\in P}\N\p^{\,e(\p)m_{h(\p)}(d)}.
+\]
+Combining the three displays and taking $d$-th roots gives the theorem.
+\end{proof}
+
+By Theorem~\ref{thm:principal}\ref{it:units} the hypothesis holds whenever $K$ is as in
+Theorem~\ref{thm:principal} and $L\cong\Z^d$.  Lattices $(\OK,\Tr(\delta_0xy))\cong\Z^d$ are examples of the
+algebraic rotated $\Z^n$ lattices of \cite{BOV}, and the theorem bounds their minimum product distance
+$|\Delta_K|^{-1/2}$.  With $P=\emptyset$ let $\rho_d$ be the best bound over
+$a$.  We computed it from the Laguerre zeros with $60$ digits in PARI/GP
+(\file{src/pair\_bound.gp}, \file{results/etype/pair\_bound.txt}):
+\[
+\begin{array}{c|ccccccccc}
+d & 2 & 3 & 4 & 5 & 6 & 10 & 20 & 30 & 43\\\hline
+\rho_d & 2.236 & 3.591 & 5.019 & 6.496 & 8.009 & 14.28 & 30.65 & 47.40 & 69.42\\
+\rho_d/d & 1.118 & 1.197 & 1.255 & 1.299 & 1.335 & 1.428 & 1.532 & 1.580 & 1.614
+\end{array}
+\]
+For comparison, the fields $\Q(\zeta_7+\zeta_7^{-1})$, the quartic field of discriminant $725$, the
+quintic field of discriminant $14641$ and the sextic compositum of $\Q(\sqrt5)$ and
+$\Q(\zeta_7+\zeta_7^{-1})$ have $L\cong\Z^d$ and root discriminants $3.659$, $5.189$, $6.821$ and
+$8.183$.  A prime ideal of norm $3$ raises the bound by the factor $3^{(1-a)/d}$, so in degree $43$ a
+field with $43$ such prime ideals has root discriminant at least $192$.
+
 \section{Numbers}\label{sec:numbers}
 
-For large $d$ an upper bound for $|\Delta_K|^{1/d}$ is useful only if it is smaller than the least
-root discriminant of a totally real field of degree $d$.  We computed lower bounds for the latter in
-two ways (\file{src/odlyzko\_bounds.gp}): under GRH, from Poitou's explicit formula with Odlyzko's test
-function; and unconditionally, from Stark's inequality
+In this section we will compare the lower bound of Theorem~\ref{thm:pairs} with upper bounds from
+Siegel's formula when $L\cong\Z^d$, and prove the following.
+
+\begin{theorem}\label{thm:classical}
+Let $K$ be a totally real field of degree $16\le d\le43$ with principal codifferent that admits a
+classical universal $\Z$-form.  Then the twisted trace lattice $L$ of
+Theorem~\textup{\ref{thm:principal}} is not isometric to $\Z^d$.
+\end{theorem}
+
+\medskip
+
+\emph{Lower bounds for all fields.}  We computed lower bounds for root discriminants of totally real
+fields in two ways (\file{src/odlyzko\_bounds.gp}): under GRH, from Poitou's explicit formula with
+Odlyzko's test function; and unconditionally, from Stark's inequality
 $\log|\Delta_K|\ge d(\log\pi-\psi(s/2))-2/s-2/(s-1)$.  The GRH values lie below the true minima in
 degrees $2$ to $8$ ($2.228$ against $\sqrt5$, $11.042$ against $11.385$ in degree $8$), and are $40.06$
-in degree $43$.  Stark's inequality gives only $11.35$ there.  Odlyzko's published unconditional
-bounds are larger than Stark's \cite{Od}; we could not access his tables from this session.
+in degree $43$.  Stark's inequality gives only $11.35$ there.  For fields with $L\cong\Z^d$, the bound
+$\rho_d$ of Theorem~\ref{thm:pairs} exceeds the GRH bound in every degree $d\ge8$ and is unconditional.
 
-Theorem~\ref{thm:principal} leaves the lattice $L$ open.  To see what the method can give we
-evaluated Lemma~\ref{lem:master} in the case $L\cong\Z^d$, where $m(K)=1$, $\#T_1=d$ and
-$\sigma(\delta_0w^2\Dif)=1$ for the elements of $T_1$.  For $L\cong\Z^d$ a matrix in
-$\mathcal S_\ell(L)$ is supported on at most $\ell$ indices, so
+\medskip
+
+\emph{Siegel's formula as a linear programme.}  Assume that $K$ is as in Theorem~\ref{thm:principal}
+with $L\cong\Z^d$.  Put $a_n=\zeta_K(2)^{-1}\sum_{\nu\in T_n}\sigma(\nu\Dif)$ for $n\ge1$ and
+$a_0=(-1)^d|\Delta_K|^{3/2}/(4\pi^2)^d$.  The series $\sum_{n\ge0}a_nq^n$ is a constant multiple of
+the restriction of Hecke's Eisenstein series of parallel weight $2$ to the diagonal, a modular form of
+weight $2d$ for $\mathrm{SL}_2(\Z)$, and Siegel's formula \cite[Theorem~2.2]{KM} is the resulting
+relation for $a_0$.  So $a_0$ and every $a_n$ with $n>r_d$
+are fixed rational combinations of $a_1,\dots,a_{r_d}$.  By Lemma~\ref{lem:Zd}\ref{it:basis},
+$0\le a_1\le d$.  For $n\ge2$, Theorem~\ref{thm:principal}\ref{it:layers} and the proof of
+Lemma~\ref{lem:master} give
 \[
-  \#T_\ell\le\#\mathcal S_\ell(\Z^d)=\sum_{k\le\ell}\binom dk c_k(\ell),
+  0\le a_n\le\#\mathcal S_n(\Z^d)\,X_n\,\bar H(X_n),\qquad
+  \#\mathcal S_n(\Z^d)=\sum_{k\le n}\binom dk c_k(n),
 \]
-where $c_k(\ell)$ is the number of positive semidefinite $k\times k$ matrices with positive integral
-diagonal, trace $\ell$, and off-diagonal entries in $\Z$ (classical forms) or $\frac12\Z$ (all
-forms).  We enumerated $c_k(\ell)$ for $\ell\le8$ (all of them for classical forms, and up to $\ell=7$
-for all forms; \file{src/psdcount.c}).  For example $c_7(7)=10299$ in the classical case, the number of
-signed set partitions, and $c_7(7)=208{,}706{,}153$ in general.  Table~\ref{tab:model} lists the
-resulting upper bound for $|\Delta_K|^{1/d}$.
+where $c_k(n)$ is the number of positive semidefinite $k\times k$ matrices with positive integral
+diagonal, trace $n$, and off-diagonal entries in $\Z$ (classical forms) or $\frac12\Z$ (all forms), and
+$\bar H\ge H_K$ is defined below.  Maximizing $(-1)^da_0$ under these constraints for $n\le48$ is a
+linear programme in $r_d\le8$ variables.  If its value is less than $|\Delta_K|^{3/2}/(4\pi^2)^d$, the
+field does not exist.
+
+We solved these programmes in exact rational arithmetic in Python and certified each value by an
+explicit dual solution (\file{src/zd\_principal.py}).  The relations among the $a_n$ were computed
+exactly with PARI/GP (\file{src/siegel\_rows.gp}).  We enumerated $c_k(n)$ for $n\le11$ for classical
+forms and for $n\le8$ for all forms (\file{src/psdcount.c}, \file{src/psdcount\_split.c},
+\file{results/etype/psd\_counts.txt}), for example $c_8(8)=29{,}528{,}460{,}993$ for all forms.  For
+$\bar H$ we list the norms of prime ideals that $K$ may have: by Lemma~\ref{lem:Zd}\ref{it:two} the norm
+$2$ at most once, and every other prime power $p^f$ at most $\lfloor d/f\rfloor$ times.  Let $H(X)$ be
+the product of the factors $1+q^{-1}$ over the longest initial segment $q_1\le\dots\le q_k$ of this
+list with $q_1\cdots q_k\le X$.  Exchanging a norm for a smaller unused one shows that $H\ge H_K$.  We
+put $\bar H(X)=X^{1/2}\sup_{Y\ge X}H(Y)Y^{-1/2}$, so that $\bar H\ge H$ and $\bar H(X)/X^{1/2}$ is
+nonincreasing.
+
+The last property makes the method monotone in the discriminant: if the programme with discriminant
+$D_1$ has value less than $D_1^{3/2}/(4\pi^2)^d$, the same holds for every $D_2\ge D_1$.  Indeed, all
+constraints are homogeneous except the upper bounds, which grow by a factor of at most
+$(D_2/D_1)^{3/2}$, so the value grows by at most this factor.  Table~\ref{tab:model} lists the
+resulting upper bounds for $|\Delta_K|^{1/d}$.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{rrrrrr}
+\begin{tabular}{rrrrrrr}
 \toprule
-$d$ & $r_d$ & GRH lower bound & bound for $L\cong\Z^d$, classical & bound for $L\cong\Z^d$, all forms\\
+& & & \multicolumn{2}{c}{classical forms} & \multicolumn{2}{c}{all forms}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$d$ & GRH bound & $\rho_d$ & Siegel & linear programme & Siegel & linear programme\\
 \midrule
-7 & 1 & 9.617 & 10.310 & 10.310\\
-8 & 2 & 11.042 & 22.979 & 26.030\\
-12 & 3 & 16.250 & 25.436 & 32.224\\
-20 & 4 & 24.608 & 32.710 & 43.404\\
-30 & 6 & 32.444 & 35.568 & 56.473\\
-36 & 7 & 36.238 & 37.610 & 63.942\\
-42 & 8 & 39.549 & 39.345 & n/a\\
-43 & 7 & 40.061 & 43.890 & 68.673\\
+6 & 8.148 & 8.009 & 29.45 & 29.38 & 36.52 & 36.52\\
+8 & 11.042 & 11.110 & 41.09 & 36.17 & 46.28 & 46.28\\
+12 & 16.250 & 17.499 & 52.19 & 48.17 & 69.91 & 69.91\\
+16 & 20.726 & 24.032 & 71.32 & 58.69 & 89.08 & 89.01\\
+20 & 24.608 & 30.649 & 76.15 & 67.24 & 108.40 & 108.37\\
+30 & 32.444 & 47.401 & 89.22 & 84.32 & 160.95 & 160.95\\
+36 & 36.238 & 57.538 & 98.00 & 91.81 & 189.46 & 189.46\\
+43 & 40.061 & 69.416 & 115.72 & 100.11 & 204.29 & 204.29\\
 \bottomrule
 \end{tabular}
-\caption{Upper bounds for the root discriminant from Lemma~\ref{lem:master} when the twisted trace
-lattice is $\Z^d$, against the GRH lower bound.  All degrees are in
-\file{results/etype/principal\_vs\_odlyzko.txt}.}
+\caption{Lower bounds for $|\Delta_K|^{1/d}$ (GRH for all totally real fields, $\rho_d$ for $L\cong\Z^d$)
+against upper bounds when $L\cong\Z^d$, from Lemma~\ref{lem:master} and from the linear programme.
+All degrees are in \file{results/etype/zd\_bounds.txt}.}
 \label{tab:model}
 \end{table}
 
-For classical forms and $L\cong\Z^d$, the ratio of the upper bound to the GRH bound lies between
-$0.99$ and $1.26$ for $30\le d\le43$; it is below $1.1$ for $d=30$, $d=36$ and $38\le d\le43$, and
-below $1$ for $d=42$.  For all forms the gap is a factor of about $1.7$.  The
-losses are visible.  First, Lemma~\ref{lem:master} bounds the norm of every element of $T_\ell$ by
-$(\ell/d)^d$, the value at the centre of the simplex.  Second, $\#\mathcal S_\ell$ counts matrices, and
-different matrices may give the same element.  Third, the half-integral counts are large.  A
-rearrangement argument, which uses that only few points of $\OKd$ lie near the centre, lowered the
-bounds by at most $1.2\%$ for $6\le d\le39$: near the bound the codifferent is dense on the scale of
-the simplex, so all $\#\mathcal S_\ell$ points may lie near the centre.
+For $d=6$ and $d\ge8$ the upper bounds exceed $\rho_d$ by a factor between $1.44$ and $4.56$.  The linear programme
+lowers the classical bounds by up to $32\%$.  The gain comes from the upper bounds for $a_n$ with $n$
+just above $r_d$, and the constraints $a_n\ge0$ were never active.  For all forms the counts stop at
+$n=8$, and the programme gains almost nothing.
+
+\medskip
+
+\emph{Small prime ideals.}  The factor $\bar H$ is large only when $K$ has many prime ideals of small
+norm, and these raise the bound of Theorem~\ref{thm:pairs}.  To use both effects we split by the
+numbers $k_q$ of prime ideals of norm $q$ for $q$ in a finite set $Q$ of prime powers.  For a box of
+vectors $(k_q)_{q\in Q}$ we take the lower bound of Theorem~\ref{thm:pairs} at its least vector,
+maximized over $a$, and run the linear programme at that discriminant, with the norm $q\in Q$ listed
+as often as the largest vector of the box allows.  A power $p^f\notin Q$ is listed
+$\lfloor(d-\sum_{p^g\in Q}g\,k_{p^g})/f\rfloor$ times, with $k$ the least vector.  If the programme
+fails, every field in the box is excluded, by monotonicity in both the discriminant and the list.
+Otherwise we bisect the box.
+
+\begin{proof}[Proof of Theorem~$\ref{thm:classical}$]
+Assume that $L\cong\Z^d$.  By Theorem~\ref{thm:principal} and Lemma~\ref{lem:Zd}, the field satisfies
+the constraints above, with $\mathcal S_n(\Z^d)$ the classical counts.  For $17\le d\le43$ boxes for
+$Q=\{2,3,4,5,7\}$ cover all vectors with $k_2\le1$ and $k_{p^f}\le d/f$, using between $9$ and $515$
+boxes.  For $d=16$ we took $Q=\{2,3,4,5,7,8,9,11,13\}$ and $4833$ boxes
+(\file{results/etype/zd\_cover.txt}).  In every box the programme fails.  The lower bounds of
+Theorem~\ref{thm:pairs} were evaluated in double precision from the Laguerre zeros, with a margin of
+$10^{-9}$ in $\log c_d(a)$.  They agree with the $60$-digit values of \file{src/pair\_bound.gp} to $15$
+digits.
+\end{proof}
+
+For $d\le15$ and $Q=\{2,3,4,5,7\}$ the box with $k_q=0$ for all $q\in Q$ is not excluded: a field
+without prime ideals of small norm has a small factor $\bar H$, but Theorem~\ref{thm:pairs} gives
+only $\rho_d$ for it.  This box is excluded for $13\le d\le15$ when $Q$ contains all prime powers up
+to $23$, and for $d=12$ with those up to $47$, but we have not completed the coverings of the other
+boxes for these larger sets.  For all forms the box with $k_q=0$ fails in every degree for
+$Q=\{2,3,4,5,7\}$, and with all prime powers up to $31$ in $Q$ it is excluded for $d\in\{40,41,43\}$.
 
 \section{The non-principal case}\label{sec:nonprincipal}
 
@@ -278,7 +531,8 @@ self-minimal elements of trace $m(K)$ form a single orbit $\delta_0\{u^2\}$.  In
 points of $\OKd$ in the normal cone at $1$ of the convex hull of the totally positive integers.  This
 cone is a fundamental domain for the action of $U^+$ on the positive orthant when all totally
 positive units are vertices of that hull, and heuristically, for a field with large regulator, most
-elements of $T_\ell$ are then self-minimal.
+elements of $T_\ell$ are then self-minimal.  Lemma~\ref{lem:twopoints} holds for every field, so the
+lower-bound side of Section~\ref{sec:lower} does not need principality in its simplest form.
 
 \section{Programme}\label{sec:programme}
 
@@ -287,20 +541,18 @@ intend to attack them.
 
 \begin{problem}\label{pr:Zd}
 In the principal case, is the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}}
-always isometric to $\Z^d$?  It is for $d\le7$, and for the four fields of Corollary~\ref{cor:exact}.
-If not, bound $\#\mathcal S_\ell(L)$ for the unimodular lattices of rank $d$ whose minimal vectors can
-be units.
+always isometric to $\Z^d$?  It is for $d\le8$ (Proposition~\ref{prop:Zd8}).  If not, extend
+Theorem~\ref{thm:pairs} and the counts $\#\mathcal S_\ell(L)$ to the unimodular lattices of rank $d$
+whose minimal vectors can be units, starting with $E_8\perp\Z^{d-8}$ for $9\le d\le11$
+(Remark~\ref{rem:higher}).
 \end{problem}
 
-\begin{problem}\label{pr:layers}
-Sharpen Lemma~\ref{lem:master} in the principal case: count distinct elements $\omega^tM\omega$
-rather than matrices, and bound their norms using that they are polynomials in units.
-\end{problem}
-
-\begin{problem}\label{pr:odlyzko}
-Replace the GRH bounds of Section~\ref{sec:numbers} by unconditional ones of the same strength, or
-accept GRH; and for the degrees in which the bounds do not meet, list the principal fields below
-the bound.
+\begin{problem}\label{pr:allforms}
+Extend Theorem~\ref{thm:classical} to all forms and to classical forms in degrees $9\le d\le15$.  For
+all forms the bottleneck is the number of half-integral matrices: even if at most one prime ideal of
+each norm $q\le7$ could divide $\nu\Dif$, the linear programme would give $82.8$ against
+$\rho_{43}=69.4$.  Counting distinct elements $\omega^tM\omega$ rather than matrices, or bounding the
+divisor sums $\sigma(\nu\Dif)$ through the congruences of Lemma~\ref{lem:Zd}, would help in both cases.
 \end{problem}
 
 \begin{problem}\label{pr:nonprincipal}
@@ -318,6 +570,11 @@ remark after Corollary~\ref{cor:finite} is a rare situation in large degree.
 \bibitem[Ar]{Ar}
 J.~V. Armitage, On a theorem of Hecke in number fields and function fields,
 Invent. Math. 2 (1967), 238--246.
+
+\bibitem[BOV]{BOV}
+E.~Bayer-Fluckiger, F.~Oggier, E.~Viterbo, New algebraic constructions of rotated
+$\Z^n$-lattice constellations for the Rayleigh fading channel, IEEE Trans. Inform. Theory 50 (2004),
+702--714.
 
 \bibitem[CS]{CS}
 J.~H. Conway, N.~J.~A. Sloane,
@@ -342,14 +599,13 @@ arXiv:2402.03850.
 \bibitem[LMFDB]{LMFDB}
 The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}.
 
-\bibitem[Od]{Od}
-A.~M. Odlyzko, Bounds for discriminants and related estimates for class numbers, regulators and
-zeros of zeta functions: a survey of recent results, S\'em. Th\'eor. Nombres Bordeaux (2) 2 (1990),
-119--141.
-
 \bibitem[RS]{RS}
 E.~M. Rains, N.~J.~A. Sloane, The shadow theory of modular and unimodular lattices,
 J. Number Theory 73 (1998), 359--389.
+
+\bibitem[Sz]{Sz}
+G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. 23, Amer.
+Math. Soc., Providence, RI, 1975.
 
 \end{thebibliography}
 

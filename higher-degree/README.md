@@ -293,19 +293,31 @@ the **principal codifferent** hypothesis from their discriminant bounds.
 
 ## Towards degree 43 (`notes/roadmap-d43.pdf`)
 
-Programme for all degrees d ≤ 43 (the range of Kitaoka's E-type theorem).
+Programme for all degrees d ≤ 43 (the range of Kitaoka's E-type theorem).  Second version: the first
+version bounded divisor sums σ(νD) by those of the integer N(νD), following the proof of Kala–Melistas,
+Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)), see Remark 2.2.
 
-* **Siegel as a counting problem** (Lemma 2.1): for every totally real K,
-  |Δ|^{3/2} ζ_K(2)/(4π²)^d ≤ Σ_ℓ |b_ℓ(2d)| #T_ℓ σ*((ℓ/d)^d |Δ|). Any bound #T_ℓ = o(|Δ|^{1/2}) bounds |Δ|.
+* **Siegel as a counting problem** (Lemmas 2.1, 2.3): σ(a) ≤ N(a) ζ_K(2) ∏_{p|a}(1 + 1/Np), and
+  |Δ|^{3/2}/(4π²)^d ≤ Σ_ℓ |b_ℓ(2d)| #T_ℓ X_ℓ H_K(X_ℓ), X_ℓ = (ℓ/d)^d|Δ|, where H_K(X) is the largest
+  ∏(1 + 1/Np) over sets of prime ideals with ∏ Np ≤ X.
 * **Principal codifferent** (Theorem 3.1): O^∨ = δ₀O with δ₀ ∈ T_{m(K)}; L = (O, Tr(δ₀xy)) is unimodular
   with min m(K); its minimal vectors are units and #T_{m(K)} = |Min L|/2; T_ℓ ⊆ δ₀·{ωᵗMω : M ⪰ 0
   half-integral, Tr(MG) = ℓ}. Hence a rank-independent bound |Δ| ≤ B(d) for every d ≤ 43 (Cor. 3.2).
 * **Exact identity** (Cor. 3.3): for d ∈ {2,3,4,5,7}, |Δ|^{3/2} ζ(2;[O]) = d (2d−1)! ζ(2d); this leaves
   Q(√5), Q(ζ₇)⁺, 725, 14641 and kills degree 7 (checked to 30 digits, `results/etype/principal_check.txt`).
-  Q(ζ₁₅)⁺ (disc 1125) has #T₁ = 8 ≠ 4 pairs of minimal vectors, so no universal ℤ-form.
-* **Numbers** (§4): GRH lower bounds for root discriminants via Poitou–Odlyzko (`src/odlyzko_bounds.gp`,
-  40.06 at d = 43) against the bound for L ≅ ℤ^d (`src/psdcount.c`, `src/principal_model.gp`):
-  classical forms come within 0–26% of GRH for 30 ≤ d ≤ 43 and go below it at d = 42; all forms are off
-  by ≈ 1.7 (`results/etype/principal_vs_odlyzko.txt`).
-* **Open** (§6): is L ≅ ℤ^d? sharper layer counts; unconditional discriminant bounds; and the
-  non-principal case (condition (N) over the Hecke square root 𝔟 of the codifferent class).
+* **The lattice L** (§4): L ≅ ℤ^d for d ≤ 8 (E₈ excluded by the class identity: |Δ| < 2.86·10⁶).
+  If L ≅ ℤ^d: orthonormal basis of units w₁ = 1, …, w_d with δ₀ Σ w_i² = 1, and at most one prime
+  ideal of norm 2.
+* **Lower bound** (§5, `src/pair_bound.gp`, `results/etype/pair_bound.txt`): two elements of T_ℓ force
+  |Δ|^{1/d} ≥ (√5/2) d/ℓ in every totally real field (equality for Q(√5)).  If L ≅ ℤ^d, the units
+  w_i ± w_j give |Δ|^{1/d} ≥ ρ_d (Laguerre zeros, Stieltjes), ρ_d/d from 1.118 (d = 2) to 1.614
+  (ρ₄₃ = 69.42), above the GRH bound for every d ≥ 8; each prime ideal of norm q raises it (congruences
+  w_i ≡ ±w_j mod p).
+* **Numbers** (§6, `src/zd_principal.py`, `src/siegel_rows.gp`, `src/psdcount_split.c`): Siegel's
+  identity as an exact rational LP with dual certificates; corrected upper bounds for L ≅ ℤ^d in
+  `results/etype/zd_bounds.txt` (classical 100.1, all forms 204.3 at d = 43).  Splitting by the numbers
+  of prime ideals of norm 2, 3, 4, 5, 7 (box covering, `results/etype/zd_cover.txt`):
+  **no field of degree 16 ≤ d ≤ 43 with principal codifferent, L ≅ ℤ^d and a classical universal
+  ℤ-form** (Theorem 6.1, unconditional).
+* **Open** (§8): is L ≅ ℤ^d for d ≥ 9? all forms and classical 9 ≤ d ≤ 15 (half-integral counts);
+  the non-principal case (condition (N) over the Hecke square root 𝔟 of the codifferent class).
