@@ -335,6 +335,18 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   have 2β = Σx_k², Σx_k ∈ 2O (Mordell–Ko, as in `sos2.gp`).  **Corollary 4.4:** Q(ζ_p)⁺ has no universal
   ℤ-form for every prime 11 ≤ p ≤ 103 (β = 2 − ω, δ = β/p, Tr(δβ) = 3; `src/cyclotomic_check.gp`,
   `results/etype/cyclotomic.txt`; KY2, Prop. 7.3, for p ≥ 29, which is stated for p ≥ 7 but fails at p = 7).
+* **Exact test when r_d = 2** (§7, Prop. 7.1; `src/siegel_T2.gp`, `results/etype/siegel_T2_abelian.txt`): in the
+  principal case with L = ℤ^k ⊥ L₀ (min L₀ ≥ 2), a universal ℤ-form forces T₁ = δ₀{w_i²} and
+  T₂ = δ₀·I₂ (explicit: 2w_i², w_i²+w_j²+c w_iw_j, x² for |x|² = 2), so Siegel's identity becomes
+  |Δ|^{3/2}ζ_K(2)/(4π²)^d·(−1)^d − b₁k = b₂ Σ_{I₂} σ.  No enumeration of T_ℓ.  All 36 principal abelian
+  fields of degree 9, 10, 11, 13 and conductor ≤ 200 with a totally positive generator fail it for all
+  forms (S₂ integral to 40 digits, ratio S₂/Σ_{I₂}σ from 1.8 to 5·10⁶); 4 of them have L = ℤ^k ⊥ E₈, so
+  L ≅ ℤ^d is not automatic for d ≥ 9.
+* **Census in degree ≤ 8** (`src/principal_census.gp`, `results/etype/principal_census_abelian.txt`): of 128
+  totally real abelian fields of conductor ≤ 100, only Q(√5) and Q(ζ₇)⁺ pass Theorem 3.1 and the Prop. 4.3
+  witness search (8 runs of degree 7–8 hit a precision limit).
+* **Twisted windows** (Prop. 8.1, all fields, d ≤ 43): for δ ∈ O^∨ totally positive and μ = min Tr(δx²),
+  Tr(δβ) < 3μ/2 forces β to be a square (d ≤ 19), and Tr(δβ) < c_d μ forces 2β = Σx_k², Σx_k ∈ 2O.
 * **Numbers** (§6, `src/zd_principal.py`, `src/siegel_rows.gp`, `src/psdcount_split.c`): Siegel's
   identity as an exact rational LP with dual certificates; corrected upper bounds for L ≅ ℤ^d in
   `results/etype/zd_bounds.txt` (classical 100.1, all forms 204.3 at d = 43).  Splitting by the numbers

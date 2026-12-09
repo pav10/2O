@@ -1,0 +1,129 @@
+#fields: 128
+n=5 d=2 disc=5 | ["m=1 #T_m=2 min vectors units: 1 L=Z^d: 1", "no witness up to l=5"] | 5ms
+n=7 d=3 disc=49 | ["m=1 #T_m=3 min vectors units: 1 L=Z^d: 1", "no witness up to l=5"] | 96ms
+n=8 d=2 disc=8 | ["m=1 #T_m=3 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 0ms
+n=9 d=3 disc=81 | ["m=1 #T_m=4 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1ms
+n=11 d=5 disc=14641 | ["m=1 #T_m=5 min vectors units: 1 L=Z^d: 1", "WITNESS l=2 beta=Mod(x^3 - 3*x + 2, x^5 - x^4 - 4*x^3 + 3*x^2 + 3*x - 1)"] | 107ms
+n=12 d=2 disc=12 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=13 d=2 disc=13 | ["m=1 #T_m=4 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1ms
+n=13 d=3 disc=169 | ["m=1 #T_m=6 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1ms
+n=13 d=6 disc=371293 | ["m=1 #T_m=6 min vectors units: 1 L=Z^d: 1", "WITNESS l=2 beta=Mod(8*x^5 - 3*x^4 - 41*x^3 + 5*x^2 + 48*x + 11, x^6 - x^5 - 5*x^4 + 4*x^3 + 6*x^2 - 3*x - 1)"] | 1332ms
+n=15 d=4 disc=1125 | ["m=1 #T_m=8 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 3ms
+n=16 d=4 disc=2048 | ["m=1 #T_m=7 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 2ms
+n=17 d=2 disc=17 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=17 d=4 disc=4913 | ["m=1 #T_m=12 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 3ms
+n=17 d=8 disc=410338673 | ["m=1 #T_m=8 min vectors units: 1 L=Z^d: 1", "WITNESS l=2 beta=Mod(-2*x^6 - x^5 + 11*x^4 + 6*x^3 - 15*x^2 - 7*x + 7, x^8 - x^7 - 7*x^6 + 6*x^5 + 15*x^4 - 10*x^3 - 10*x^2 + 4*x + 1)"] | 215680ms
+n=19 d=3 disc=361 | ["m=1 #T_m=9 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 2ms
+n=20 d=4 disc=2000 | ["m=1 #T_m=10 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 3ms
+n=21 d=2 disc=21 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=21 d=6 disc=453789 | ["m=2, no generator of the codifferent in T_m"] | 1373ms
+n=24 d=2 disc=24 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=24 d=4 disc=2304 | ["m=1 #T_m=9 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 3ms
+n=25 d=5 disc=390625 | ["m=1 #T_m=26 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 17ms
+n=28 d=2 disc=28 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=28 d=6 disc=1075648 | ["m=1, no generator of the codifferent in T_m"] | 31ms
+n=29 d=2 disc=29 | ["m=1 #T_m=6 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1ms
+n=29 d=7 disc=594823321 | ["m=1 #T_m=63 min vectors units: 0 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1138ms
+n=31 d=3 disc=961 | ["m=1, no generator of the codifferent in T_m"] | 2ms
+n=31 d=5 disc=923521 | ["m=1 #T_m=45 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 33ms
+n=32 d=8 disc=2147483648 | ["m=1 #T_m=15 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1495ms
+n=33 d=2 disc=33 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=35 d=4 disc=6125 | ["m=1 #T_m=16 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 5ms
+n=35 d=6 disc=300125 | ["m=1 #T_m=6 min vectors units: 1 L=Z^d: 1", "WITNESS l=2 beta=Mod(-12*x^5 + 3*x^4 + 86*x^3 + 41*x^2 - 52*x - 14, x^6 - x^5 - 7*x^4 + 2*x^3 + 7*x^2 - 2*x - 1)"] | 1373ms
+n=36 d=6 disc=1259712 | ["m=1, no generator of the codifferent in T_m"] | 36ms
+n=37 d=2 disc=37 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=37 d=3 disc=1369 | ["m=1 #T_m=18 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 2ms
+n=37 d=6 disc=69343957 | ["m=1 #T_m=72 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 303ms
+n=39 d=4 disc=19773 | ["m=1, no generator of the codifferent in T_m"] | 5ms
+n=40 d=2 disc=40 | ["m=1 #T_m=7 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1ms
+n=40 d=4 disc=8000 | ["m=1 #T_m=18 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 3ms
+n=40 d=4 disc=1600 | ["m=1 #T_m=6 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 5ms
+n=40 d=8 disc=1024000000 | ["m=1 #T_m=10 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1040ms
+n=41 d=2 disc=41 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=41 d=4 disc=68921 | ["m=1, no generator of the codifferent in T_m"] | 7ms
+n=41 d=5 disc=2825761 | ["m=1, no generator of the codifferent in T_m"] | 60ms
+n=43 d=3 disc=1849 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=43 d=7 disc=6321363049 | ["m=1 #T_m=119 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 3514ms
+n=44 d=2 disc=44 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=45 d=6 disc=820125 | ["m=1 #T_m=8 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 43ms
+n=48 d=4 disc=18432 | ["m=1 #T_m=23 min vectors units: 0 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 4ms
+n=48 d=8 disc=1358954496 | ["m=1 #T_m=9 min vectors units: 0 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1087ms
+n=49 d=7 disc=13841287201 | ["ERROR e_PREC"] | 15ms
+n=52 d=4 disc=35152 | ["m=1 #T_m=36 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 6ms
+n=53 d=2 disc=53 | ["m=1 #T_m=8 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 0ms
+n=55 d=4 disc=15125 | ["m=1, no generator of the codifferent in T_m"] | 4ms
+n=56 d=2 disc=56 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=56 d=4 disc=12544 | ["m=1, no generator of the codifferent in T_m"] | 3ms
+n=56 d=6 disc=8605184 | ["m=1, no generator of the codifferent in T_m"] | 79ms
+n=56 d=6 disc=1229312 | ["m=1 #T_m=9 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 39ms
+n=57 d=2 disc=57 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=57 d=6 disc=66854673 | ["m=1, no generator of the codifferent in T_m"] | 270ms
+n=60 d=2 disc=60 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=60 d=4 disc=3600 | ["m=1 #T_m=14 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 7ms
+n=60 d=8 disc=324000000 | ["m=1 #T_m=8 min vectors units: 1 L=Z^d: 1", "WITNESS l=2 beta=Mod(10*x^7 + 6*x^6 - 64*x^5 - 38*x^4 + 102*x^3 + 58*x^2 - 21*x - 6, x^8 - 7*x^6 + 14*x^4 - 8*x^2 + 1)"] | 146344ms
+n=61 d=2 disc=61 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=61 d=3 disc=3721 | ["m=1, no generator of the codifferent in T_m"] | 2ms
+n=61 d=5 disc=13845841 | ["m=1, no generator of the codifferent in T_m"] | 97ms
+n=61 d=6 disc=844596301 | ["m=1, no generator of the codifferent in T_m"] | 986ms
+n=63 d=3 disc=3969 | ["m=1 #T_m=31 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 2ms
+n=63 d=3 disc=3969 | ["nonprincipal codifferent"] | 2ms
+n=63 d=6 disc=330812181 | ["nonprincipal codifferent"] | 6ms
+n=63 d=6 disc=330812181 | ["nonprincipal codifferent"] | 6ms
+n=63 d=6 disc=6751269 | ["m=1, no generator of the codifferent in T_m"] | 74ms
+n=65 d=2 disc=65 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=65 d=4 disc=274625 | ["m=1, no generator of the codifferent in T_m"] | 11ms
+n=65 d=4 disc=274625 | ["m=1, no generator of the codifferent in T_m"] | 12ms
+n=65 d=4 disc=4225 | ["m=1 #T_m=12 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 3ms
+n=65 d=6 disc=46411625 | ["m=1 #T_m=72 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 237ms
+n=65 d=6 disc=3570125 | ["m=1 #T_m=24 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 73ms
+n=65 d=8 disc=75418890625 | ["ERROR e_PREC"] | 13ms
+n=67 d=3 disc=4489 | ["m=1, no generator of the codifferent in T_m"] | 2ms
+n=69 d=2 disc=69 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=71 d=5 disc=25411681 | ["m=1 #T_m=205 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 137ms
+n=71 d=7 disc=128100283921 | ["ERROR e_PREC"] | 7ms
+n=72 d=6 disc=10077696 | ["m=1, no generator of the codifferent in T_m"] | 70ms
+n=72 d=6 disc=3359232 | ["m=1 #T_m=18 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 48ms
+n=73 d=2 disc=73 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=73 d=3 disc=5329 | ["m=1, no generator of the codifferent in T_m"] | 2ms
+n=73 d=4 disc=389017 | ["m=1, no generator of the codifferent in T_m"] | 14ms
+n=73 d=6 disc=2073071593 | ["m=1, no generator of the codifferent in T_m"] | 1571ms
+n=76 d=2 disc=76 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=76 d=6 disc=158470336 | ["m=1, no generator of the codifferent in T_m"] | 465ms
+n=77 d=2 disc=77 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=77 d=6 disc=22370117 | ["m=1, no generator of the codifferent in T_m"] | 147ms
+n=79 d=3 disc=6241 | ["m=1 #T_m=39 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 2ms
+n=80 d=4 disc=256000 | ["m=1, no generator of the codifferent in T_m"] | 9ms
+n=80 d=4 disc=256000 | ["m=1, no generator of the codifferent in T_m"] | 8ms
+n=80 d=4 disc=51200 | ["m=1 #T_m=39 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 5ms
+n=80 d=8 disc=65536000000 | ["ERROR e_PREC"] | 10ms
+n=80 d=8 disc=2621440000 | ["m=1 #T_m=14 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1441ms
+n=84 d=4 disc=7056 | ["m=1 #T_m=16 min vectors units: 0 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 5ms
+n=84 d=6 disc=4148928 | ["m=1, no generator of the codifferent in T_m"] | 86ms
+n=85 d=2 disc=85 | ["m=1 #T_m=10 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 1ms
+n=85 d=4 disc=122825 | ["m=1, no generator of the codifferent in T_m"] | 10ms
+n=85 d=4 disc=7225 | ["m=1, no generator of the codifferent in T_m"] | 4ms
+n=85 d=8 disc=256461670625 | ["ERROR e_PREC"] | 9ms
+n=85 d=8 disc=15085980625 | ["ERROR e_PREC"] | 9ms
+n=87 d=4 disc=219501 | ["m=1 #T_m=80 min vectors units: 0 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 10ms
+n=88 d=2 disc=88 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=88 d=4 disc=30976 | ["m=1 #T_m=31 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 4ms
+n=89 d=2 disc=89 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=89 d=4 disc=704969 | ["m=1, no generator of the codifferent in T_m"] | 17ms
+n=91 d=3 disc=8281 | ["nonprincipal codifferent"] | 1ms
+n=91 d=3 disc=8281 | ["nonprincipal codifferent"] | 1ms
+n=91 d=4 disc=107653 | ["m=1 #T_m=60 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 8ms
+n=91 d=6 disc=891474493 | ["nonprincipal codifferent"] | 5ms
+n=91 d=6 disc=891474493 | ["nonprincipal codifferent"] | 8ms
+n=91 d=6 disc=5274997 | ["m=1 #T_m=30 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 81ms
+n=92 d=2 disc=92 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=93 d=2 disc=93 | ["m=1, no generator of the codifferent in T_m"] | 0ms
+n=93 d=6 disc=772987077 | ["m=1, no generator of the codifferent in T_m"] | 925ms
+n=95 d=4 disc=45125 | ["m=1, no generator of the codifferent in T_m"] | 6ms
+n=95 d=6 disc=16290125 | ["m=1 #T_m=42 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 146ms
+n=96 d=8 disc=173946175488 | ["ERROR e_PREC"] | 6ms
+n=97 d=2 disc=97 | ["m=1, no generator of the codifferent in T_m"] | 1ms
+n=97 d=3 disc=9409 | ["m=1 #T_m=48 min vectors units: 1 L=Z^d: 1", "#T_m != |Min L|/2 (Theorem 3.1(2))"] | 2ms
+n=97 d=4 disc=912673 | ["m=1, no generator of the codifferent in T_m"] | 19ms
+n=97 d=6 disc=8587340257 | ["m=1, no generator of the codifferent in T_m"] | 3223ms
+n=97 d=8 disc=80798284478113 | ["ERROR e_PREC"] | 19ms
+n=99 d=6 disc=26198073 | ["m=1, no generator of the codifferent in T_m"] | 166ms

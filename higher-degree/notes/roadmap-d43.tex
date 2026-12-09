@@ -558,6 +558,57 @@ to $23$, and for $d=12$ with those up to $47$, but we have not completed the cov
 boxes for these larger sets.  For all forms the box with $k_q=0$ fails in every degree for
 $Q=\{2,3,4,5,7\}$, and with all prime powers up to $31$ in $Q$ it is excluded for $d\in\{40,41,43\}$.
 
+\section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
+
+In this section we will show that Siegel's identity decides, field by field, whether the layer $T_2$ is
+as small as Theorem~\ref{thm:principal} requires, for every unimodular lattice $L$.  The degrees
+with $r_d=2$ are $d=6,8,9,10,11,13$, and the test is new for $d\in\{9,10,11,13\}$.
+
+Every unimodular lattice is $L=\Z^k\perp L_0$ with $\min L_0\ge2$, where $k$ is the number of pairs
+of vectors of norm $1$.  For $K$ as in Theorem~\ref{thm:principal} with $m(K)\le2$, let
+$w_1,\dots,w_k$ be an orthonormal basis of the summand $\Z^k$ and put
+\[
+  I_2=\{2w_i^2\}\cup\{w_i^2+w_j^2+c\,w_iw_j:\ i<j,\ c\in\{0,\pm1\}\}\cup\{x^2:\ x\in L,\ \Tr(\delta_0x^2)=2\},
+\]
+and $I_2^{\mathrm{cl}}$ the same set with $c=0$ only.
+
+\begin{proposition}\label{prop:T2}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}}, with $r_d=2$, and put $S_\ell=\sum_{\nu\in T_\ell}
+\sigma(\nu\Dif)$.  Then $S_1=k$ and $T_2=\delta_0I_2$; if the universal form is classical, then
+$T_2=\delta_0I_2^{\mathrm{cl}}$.  Consequently
+\[
+  \frac{(-1)^d|\Delta_K|^{3/2}\zeta_K(2)}{(4\pi^2)^d}-b_1(2d)\,k\ =\ b_2(2d)\sum_{\beta\in I_2}\sigma(\beta\OK),
+\]
+with $I_2^{\mathrm{cl}}$ in place of $I_2$ for classical forms.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:principal}\ref{it:units}, $T_1=\{\delta_0w_i^2\}$ and $\sigma(\delta_0w_i^2\Dif)=1$,
+so $S_1=k$.  By Theorem~\ref{thm:principal}\ref{it:layers}, every $\nu\in T_2$ is $\delta_0\omega^tM\omega$
+with $M\in\mathcal S_2(L)$, and conversely every such element lies in $T_2$.  Write $M$ in blocks for
+$\Z^k\perp L_0$.  The block $M_0$ on $L_0$ is positive semidefinite, $2M_0$ is the Gram matrix of an even
+lattice, and $2\Tr(M_0G_0)$ is the norm of a tensor in that lattice $\otimes\,L_0$, whose rank $s$ is
+the rank of $M_0$.  Lemmas~3.2 and~9.2 of \file{notes/degrees6-7.pdf} give
+$\Tr(M_0G_0)\ge2s/\gamma_s^2$, which is $\ge3$ if $s\ge2$.  So either $M_0=0$, or $M_0$ has rank $1$
+and $\Tr(M_0G_0)=2$; then the other blocks vanish, and $M_0=uu^t$ with $u$ primitive of norm $2$, since
+$2M_0=c\,uu^t$ with even diagonal forces $c$ even.  If $M_0=0$, then $M$ lives on $\Z^k$ with trace $2$,
+which gives the first two sets (and $(w_i\pm w_j)^2$, which are squares of vectors of norm $2$).  For a
+classical form $M$ is integral, so $c$ is even.  Siegel's identity, in the form used in the proof of
+Lemma~\ref{lem:master}, gives the last display.
+\end{proof}
+
+The left side involves only $\zeta_K(2)$ and $k$, and the right side only explicit elements, so the
+test needs no enumeration of $T_1$ or $T_2$.  We computed it in PARI/GP for every totally real abelian
+field of degree $9$, $10$, $11$ or $13$ and conductor at most $200$ (\file{src/siegel\_T2.gp},
+\file{results/etype/siegel\_T2\_abelian.txt}; class groups from \texttt{bnfinit}, so assuming GRH, and
+$\zeta_K(2)$ to $80$ digits).  The value of $S_2$ obtained from the identity is an integer to $40$
+digits in all $36$ cases where it was computed.  Of the $50$ fields, $5$ have non-principal codifferent and $9$ have a
+principal codifferent without a totally positive generator, so they fail \cite[Corollary~4.5]{KY1}.
+In each of the remaining $36$ the identity fails already for all forms: $S_2$ exceeds the sum over
+$I_2$ by a factor between $1.8$ (conductor $19$) and $5\cdot10^6$.  Four of them have
+$L\cong\Z^k\perp E_8$ with $k\in\{1,2\}$ (conductors $25$, $27$, $189$, $200$), so $L$ is not
+always $\Z^d$.
+
 \section{The non-principal case}\label{sec:nonprincipal}
 
 By Hecke's theorem the class of $\Dif$ is a square in the class group (see \cite{Ar} and
@@ -585,17 +636,48 @@ positive units are vertices of that hull, and heuristically, for a field with la
 elements of $T_\ell$ are then self-minimal.  Lemma~\ref{lem:twopoints} holds for every field, so the
 lower-bound side of Section~\ref{sec:lower} does not need principality in its simplest form.
 
+The per-field tests of Section~\ref{sec:T2} and Proposition~\ref{prop:threshold} use an orthonormal
+basis of $L$.  The following version needs no principality.
+
+\begin{proposition}\label{prop:windows}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, let $\delta\in\OKd$
+be totally positive, and put $\mu=\min\{\Tr(\delta x^2):x\in\OK\setminus\{0\}\}$.  Let $\beta\in\OK^+$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:winsq} If $d\le19$ and $\Tr(\delta\beta)<\frac32\mu$, then $\beta$ is a square in $\OK$.
+\item\label{it:winsos} If $\Tr(\delta\beta)<c_d\,\mu$, where $c_d$ is the least lower bound for
+  $s/\gamma_s^2$, $6\le s\le d$, given by Lemma~9.2 of \file{notes/degrees6-7.pdf} ($c_d=\infty$ for $d\le5$), then
+  $2\beta=\sum_kx_k^2$ with $x_k\in\OK$ and $\sum_kx_k\in2\OK$.
+\end{enumerate}
+If $\delta\in T_{m(K)}$, then $\mu=m(K)$.
+\end{proposition}
+
+\begin{proof}
+Write $2\beta=Q_{L'}(v)$ with $L'$ even and $v=\sum_kf_k\otimes\omega_k$ as in
+\file{notes/degrees6-7.pdf}, \S3.  Then $2\Tr(\delta\beta)$ is the norm of $v$ in $L'\otimes(\OK,\Tr(\delta xy))$,
+and the tensor rank $s$ of $v$ is the rank of the Gram matrix of the $f_k$.  The tensor floor gives
+$\Tr(\delta\beta)\ge(s/\gamma_s^2)\mu$.  In \ref{it:winsq}, $s/\gamma_s^2\ge\frac32$ for $2\le s\le19$, so $s=1$,
+$v=e\otimes y$ and $\beta=\frac12Q_{L'}(e)\,y^2=ky^2$ with $k\ge1$ an integer; then
+$\Tr(\delta\beta)\ge k\mu$ forces $k=1$.  In \ref{it:winsos} the rank is at most $5$, and the theorem of
+Mordell and Ko applies as in Proposition~\ref{prop:threshold}.  Finally $\Tr(\delta x^2)\ge m(K)$ for
+$x\ne0$, with equality at $x=1$ when $\delta\in T_{m(K)}$.
+\end{proof}
+
+For $m(K)=1$ the windows are empty, so the proposition helps only for fields with $m(K)\ge3$, or with
+other $\delta$.  The repository's rigidity results (\file{notes/degrees6-7.pdf}, \S\S3 and 8) are the
+analogue with uniform weights on $\OK/\Z$; the proof above works for every positive weight vector.
+
 \section{Programme}\label{sec:programme}
 
 The following problems would complete the proof for $d\le43$; we list them in the order in which we
 intend to attack them.
 
 \begin{problem}\label{pr:Zd}
-In the principal case, is the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}}
-always isometric to $\Z^d$?  It is for $d\le8$ (Proposition~\ref{prop:Zd8}).  If not, extend
-Theorem~\ref{thm:pairs} and the counts $\#\mathcal S_\ell(L)$ to the unimodular lattices of rank $d$
-whose minimal vectors can be units, starting with $E_8\perp\Z^{d-8}$ for $9\le d\le11$
-(Remark~\ref{rem:higher}).
+In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
+for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
+and $10$ (Section~\ref{sec:T2}).  Proposition~\ref{prop:T2} treats every $L$ field by field when
+$r_d=2$.  Find a uniform argument: either show that the identity of Proposition~\ref{prop:T2} fails for
+every field of such a degree except those already known, or extend Theorem~\ref{thm:pairs} to
+$\Z^k\perp L_0$ (Remark~\ref{rem:higher}).
 \end{problem}
 
 \begin{problem}\label{pr:allforms}
@@ -607,6 +689,8 @@ divisor sums $\sigma(\nu\Dif)$ through the congruences of Lemma~\ref{lem:Zd}, wo
 second route: a single $\beta$ with $\Tr(\delta_0\beta)\le5$ such that $2\beta$ is not a sum of
 squares with $\sum_kx_k\in2\OK$ excludes the field for all forms, as for real cyclotomic fields
 (Corollary~\ref{cor:cyclotomic}).
+In degrees with $r_d=2$, Proposition~\ref{prop:T2} gives a third route, which needs no witness
+and applies to every $L$.
 \end{problem}
 
 \begin{problem}\label{pr:nonprincipal}
