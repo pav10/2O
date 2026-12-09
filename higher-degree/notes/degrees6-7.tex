@@ -177,6 +177,8 @@ $\rk\LamK=d-1$, so Lemma~\ref{lem:tensor} applies whenever $d\le9$.  This is the
 where the degree enters; all statements of \S\S\ref{sec:tensor}--\ref{sec:bounds} below that
 assume $d\le9$ hold for that reason (degrees $6,7,8$ are proved in this note; $d=9$ is
 discussed in \S\ref{sec:status}).
+Lemma~\ref{lem:floor43} in \S\ref{sec:status} extends this range to $d\le44$, and to $d\le20$ for the
+statements that use the factor $\frac32$.
 
 \begin{proposition}[budget--cost]\label{prop:budget}
 Let $d\le9$ and suppose $K$ admits a universal $\Z$-form.  Then $\tau(\alpha)\ge\nu(K)$ for
@@ -889,7 +891,51 @@ $\nu(K)\le(13+\sqrt{153})/4\approx6.34$ (refined per trace class: $\nu\le6$, \fi
 \end{itemize}
 \end{remark}
 
+\subsection*{Beyond degree nine}
+Lemma~\ref{lem:tensor} is the only place where the degree enters, and it needs only lower
+bounds for $s/\gamma_s^2$.
+
+\begin{lemma}\label{lem:floor43}
+We have $s/\gamma_s^2\ge1$ for $1\le s\le43$, and $s/\gamma_s^2\ge\frac32$ for $2\le s\le19$.
+\end{lemma}
+
+\begin{proof}
+For $s\le8$ this is the list in the proof of Lemma~\ref{lem:tensor}.  For $s\ge9$ we use
+Blichfeldt's bound $\gamma_s\le\frac2\pi\Gamma(2+\frac s2)^{2/s}$ \cite{Bl}.  The resulting
+lower bounds for $s/\gamma_s^2$ decrease from $1.793$ at $s=9$ through $1.518$ at $s=19$ and
+$1.489$ at $s=20$ to $1.010$ at $s=43$ and $0.996$ at $s=44$ (\file{hermite\_floor.gp},
+\file{results/hermite\_floor.txt}).
+\end{proof}
+
+The bound $43$ is also the range of Kitaoka's theorem on lattices of E-type used in
+\cite[\S4]{KY1}.  With the same proofs, Lemma~\ref{lem:floor43} gives:
+\begin{itemize}[leftmargin=*]
+\item for $d\le44$: budget--cost (Proposition~\ref{prop:budget}), the inequality part of
+  Proposition~\ref{prop:relative}, Lemma~\ref{lem:quadfilter}, and
+  Corollaries~\ref{cor:nubound} and~\ref{cor:relbound}, so that
+  $\nu(K)\le\frac14\bigl((d+4)+\sqrt{(d+4)^2-16}\bigr)$;
+\item for $d\le20$: rigidity (Proposition~\ref{prop:rigidity}) and its relative version,
+  Lemma~\ref{lem:sqshape}, the sharpened rigidity and square dichotomy
+  (Proposition~\ref{prop:sharp}), and the rung split (Lemma~\ref{lem:rung}).
+\end{itemize}
+None of these statements assumes anything about the codifferent.  Proposition~\ref{prop:oh} is
+different: it needs an $n$-universal lattice for $n=d$, and is stated only for $d\le8$.
+
+So from degree $9$ on the obstacle is the size of the enumeration, not the theory.  In degree
+$9$, mode X, the subtrees $(a_1,a_2)=(0,-11),(0,-12),(0,-13)$, with $S=22,24,26$, have
+$29\,836$, $333\,456$ and $3\,269\,769$ leaves, about ten times more for each increase of $S$ by
+$2$, while $S=9\nu$ runs up to $54$.  Hermite's inequality for $\LamK$, whose determinant is
+$|d_K|/d$, gives $d\nu(K)\le\gamma_{d-1}(|d_K|/d)^{1/(d-1)}$, so in degree $9$ the subtrees with
+$S\ge28$ concern only fields with $|d_K|\ge9\cdot14^8$, that is root discriminant at least
+$13.3$.  An upper bound of this size for the discriminant of a nonic field with a universal
+$\Z$-form would bring Case A within reach.  The smallest root discriminant of a totally real
+nonic field is $12.87$ \cite{LMFDB}.
+
 \begin{thebibliography}{KY2}
+
+\bibitem[Bl]{Bl}
+H.~F. Blichfeldt, The minimum value of quadratic forms, and the closest packing of spheres,
+Math. Ann. 101 (1929), 605--608.
 
 \bibitem[CS]{CS}
 J.~H. Conway, N.~J.~A. Sloane,
@@ -916,6 +962,9 @@ arXiv:2402.03850v2.
 J.~McKee, C.~Smyth, Salem numbers of trace $-2$ and traces of totally positive algebraic
 integers, in \emph{Algorithmic Number Theory}, Lecture Notes in Comput. Sci. 3076,
 Springer, 2004, 327--337.
+
+\bibitem[LMFDB]{LMFDB}
+The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}.
 
 \bibitem[Mo]{Mo}
 L.~J. Mordell, The representation of a definite quadratic form as a sum of two others,

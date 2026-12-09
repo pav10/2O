@@ -286,6 +286,57 @@ the prime ideals of norm $2$, the sublattice $\{x:\sum_ix_i\equiv0\pmod 2\}$ of 
 in $\p_1\cdots\p_k$, which has index $2^k$ in $\OK$.  So $k\le1$.
 \end{proof}
 
+In an orthonormal basis the trace of the matrix in Theorem~\ref{thm:principal}\ref{it:layers} is
+the twisted trace of the element.  This bounds its rank independently of $d$, and the tools of
+\cite{KY2} and \file{notes/degrees6-7.pdf} apply to every element of small twisted trace.  Let
+$\Phi_8=\frac12Q_{E_8\perp D_8}$, the $\Z$-form of \file{notes/degrees6-7.pdf}, Proposition~8.1.
+
+\begin{proposition}\label{prop:threshold}
+Let $K$ be a totally real field, and assume that there is a totally positive $\delta\in K$ such
+that $(\OK,\Tr(\delta xy))$ is isometric to $\Z^d$.  Assume that $K$ admits a universal
+$\Z$-form, and let $\beta\in\OK^+$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:oh} If $\Tr(\delta\beta)\le8$, then $\beta$ is represented by $\Phi_8$ over $\OK$.
+\item\label{it:sos} If $\Tr(\delta\beta)\le5$, then $2\beta=\sum_kx_k^2$ with $x_k\in\OK$ and
+  $\sum_kx_k\in2\OK$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $w$ be an orthonormal basis.  By \cite[Proposition~3.1]{KY1}, $\beta=w^tMw$ with $M\succeq0$,
+$M_{ii}\in\Z$ and $2M_{ij}\in\Z$, and then $\Tr(\delta\beta)=\Tr M$.  The matrix $2M$ is
+positive semidefinite with even diagonal entries summing to $2\Tr(\delta\beta)$, and its rows with
+zero diagonal entry vanish.  So $2M$ is the Gram matrix of a family of vectors spanning an even
+lattice of rank at most $\Tr(\delta\beta)$.  For \ref{it:oh}, this lattice embeds into the
+$8$-universal lattice $E_8\perp I_8$ \cite[Theorem~3.1]{Oh}, hence into its even part
+$E_8\perp D_8$, as in \file{notes/degrees6-7.pdf}, Proposition~8.1.  For \ref{it:sos}, the rank
+is at most $5$, so $2M=U^tU$ with $U$ integral by the theorem of Mordell and Ko \cite{Ko,Mo}, and
+$x=Uw$ works: $\sum_kU_{ki}\equiv\sum_kU_{ki}^2=2M_{ii}\equiv0\pmod2$.
+\end{proof}
+
+If $\delta\in T_1$, then $\Tr(\delta\beta)$ is at most the largest conjugate of $\beta$, so
+Proposition~\ref{prop:threshold}\ref{it:sos} applies to every totally positive integer whose
+conjugates are all at most $5$.  The proposition does not need $d\le43$.
+
+\begin{corollary}\label{cor:cyclotomic}
+For every prime $11\le p\le103$, the field $\Q(\zeta_p+\zeta_p^{-1})$ admits no universal
+$\Z$-form.
+\end{corollary}
+
+\begin{proof}
+Put $\omega=\zeta_p+\zeta_p^{-1}$, $\alpha=2-\omega$ and $\delta=\alpha/p$.  We checked with PARI/GP that
+$\delta$ is totally positive, that $(\OK,\Tr(\delta xy))$ is unimodular with $2d$ vectors of norm
+$1$, hence isometric to $\Z^d$, and that $\Tr(\delta\alpha)=3$ (\file{src/cyclotomic\_check.gp},
+\file{results/etype/cyclotomic.txt}).  By Proposition~\ref{prop:threshold}\ref{it:sos}, $2\alpha$
+would be a sum of squares in $\OK$.  It is not: for $p\ge29$ this is \cite[Proposition~7.3]{KY2},
+and for $11\le p\le23$ an exhaustive search over the squares $x^2\preceq2\alpha$ confirms it.
+\end{proof}
+
+Proposition~7.3 of \cite{KY2} is stated for $p\ge7$, but for $p=7$ our search writes $2\alpha$ as a
+sum of squares, as it must be, since $\Q(\zeta_7+\zeta_7^{-1})$ admits a universal $\Z$-form.  The
+statement and its use for \cite[Theorem~1.3]{KY2} concern $p\ge11$.  We have not checked whether
+the follow-up papers listed in \cite{KY2} contain Corollary~\ref{cor:cyclotomic}.
+
 \begin{remark}\label{rem:higher}
 For $9\le d\le11$ the unimodular lattices of rank $d$ are $\Z^d$ and $E_8\perp\Z^{d-8}$, and from
 $d=12$ on there are more \cite[Chapter~16]{CS}.  Theorem~\ref{thm:pairs} below extends to a lattice
@@ -552,7 +603,10 @@ Extend Theorem~\ref{thm:classical} to all forms and to classical forms in degree
 all forms the bottleneck is the number of half-integral matrices: even if at most one prime ideal of
 each norm $q\le7$ could divide $\nu\Dif$, the linear programme would give $82.8$ against
 $\rho_{43}=69.4$.  Counting distinct elements $\omega^tM\omega$ rather than matrices, or bounding the
-divisor sums $\sigma(\nu\Dif)$ through the congruences of Lemma~\ref{lem:Zd}, would help in both cases.
+divisor sums $\sigma(\nu\Dif)$ through the congruences of Lemma~\ref{lem:Zd}, would help in both cases.  Proposition~\ref{prop:threshold} offers a
+second route: a single $\beta$ with $\Tr(\delta_0\beta)\le5$ such that $2\beta$ is not a sum of
+squares with $\sum_kx_k\in2\OK$ excludes the field for all forms, as for real cyclotomic fields
+(Corollary~\ref{cor:cyclotomic}).
 \end{problem}
 
 \begin{problem}\label{pr:nonprincipal}
@@ -581,6 +635,10 @@ J.~H. Conway, N.~J.~A. Sloane,
 \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Grundlehren Math. Wiss. 290,
 Springer, 1999.
 
+\bibitem[Ko]{Ko}
+C.~Ko, On the representation of a quadratic form as a sum of squares of linear forms,
+Q. J. Math. 1 (1937), 81--98.
+
 \bibitem[KL]{KL}
 D.~Kim, S.~H. Lee, Lifting problem for universal quadratic forms over totally real cubic number
 fields, arXiv:2307.07118.
@@ -598,6 +656,14 @@ arXiv:2402.03850.
 
 \bibitem[LMFDB]{LMFDB}
 The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}.
+
+\bibitem[Mo]{Mo}
+L.~J. Mordell, The representation of a definite quadratic form as a sum of two others,
+Ann. of Math. 38 (1937), 751--757.
+
+\bibitem[Oh]{Oh}
+B.-K. Oh, Universal $\Z$-lattices of minimal rank, Proc. Amer. Math. Soc. 128 (2000),
+683--689.
 
 \bibitem[RS]{RS}
 E.~M. Rains, N.~J.~A. Sloane, The shadow theory of modular and unimodular lattices,

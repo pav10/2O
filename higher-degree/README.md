@@ -258,6 +258,17 @@ after the integrality refinement.
   rung test, which cannot be applied higher in the tree. Degree 9 needs a new theoretical
   restriction in Case A.
 
+## Beyond degree 9 (`notes/degrees6-7.pdf`, end of §9)
+
+* **Tensor floor up to rank 43** (Lemma "floor43", `src/hermite_floor.gp`, `results/hermite_floor.txt`):
+  with Blichfeldt's bound for γ_s, s/γ_s² ≥ 1 for s ≤ 43 and ≥ 3/2 for 2 ≤ s ≤ 19.  So budget–cost,
+  downspread (ν(K) ≤ ((d+4)+√((d+4)²−16))/4), the quadratic filter and the relative inequalities hold
+  for d ≤ 44; rigidity, sharpened rigidity, square dichotomy and the rung split for d ≤ 20.  No assumption
+  on the codifferent.
+* **The obstacle is the enumeration.** Degree 9, Case A, mode X: S = 22, 24, 26 give 29,836, 333,456 and
+  3,269,769 leaves (×10 per ΔS = 2), with S up to 54.  By Hermite, S ≥ 28 needs root discriminant ≥ 13.3;
+  a discriminant bound of that size for nonic fields with a universal ℤ-form would make Case A feasible.
+
 ## Siegel's formula by ideal classes (`notes/etype-zeta.pdf`)
 
 A separate line of attack, following Kala–Yatsyna's E-type argument and Kala–Melistas, that removes
@@ -313,6 +324,11 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   w_i ± w_j give |Δ|^{1/d} ≥ ρ_d (Laguerre zeros, Stieltjes), ρ_d/d from 1.118 (d = 2) to 1.614
   (ρ₄₃ = 69.42), above the GRH bound for every d ≥ 8; each prime ideal of norm q raises it (congruences
   w_i ≡ ±w_j mod p).
+* **Fixed-threshold certificates** (Prop. 4.3): if (O_K, Tr(δxy)) ≅ ℤ^d for some δ ≫ 0, a universal
+  ℤ-form forces every β with Tr(δβ) ≤ 8 to be represented by ½(E₈⊥D₈), and every β with Tr(δβ) ≤ 5 to
+  have 2β = Σx_k², Σx_k ∈ 2O (Mordell–Ko, as in `sos2.gp`).  **Corollary 4.4:** Q(ζ_p)⁺ has no universal
+  ℤ-form for every prime 11 ≤ p ≤ 103 (β = 2 − ω, δ = β/p, Tr(δβ) = 3; `src/cyclotomic_check.gp`,
+  `results/etype/cyclotomic.txt`; KY2, Prop. 7.3, for p ≥ 29, which is stated for p ≥ 7 but fails at p = 7).
 * **Numbers** (§6, `src/zd_principal.py`, `src/siegel_rows.gp`, `src/psdcount_split.c`): Siegel's
   identity as an exact rational LP with dual certificates; corrected upper bounds for L ≅ ℤ^d in
   `results/etype/zd_bounds.txt` (classical 100.1, all forms 204.3 at d = 43).  Splitting by the numbers
