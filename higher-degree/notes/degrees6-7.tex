@@ -931,6 +931,15 @@ $13.3$.  An upper bound of this size for the discriminant of a nonic field with 
 $\Z$-form would bring Case A within reach.  The smallest root discriminant of a totally real
 nonic field is $12.87$ \cite{LMFDB}.
 
+Voight enumerated all totally real nonic fields with root discriminant at most $14$; there are
+$11$ \cite{Vo}.  Each of them fails the square dichotomy: in each, a shortest vector $x$ of $\LamK$
+or a vector with $\Var(x)\le\nu(K)+4$ has a rung $x-n$ or $n'-x$ with
+$\tau<\min(\frac32\nu,\nu+\frac34)$ that is not a square in $\OK$ (\file{voight9.gp},
+\file{results/d9/voight\_rd14.txt}; for example $x+2$ in the field of discriminant
+$16\,240\,385\,609$, with $\nu=14/9$ and $\tau=19/9$).  So no totally real nonic field with root
+discriminant at most $14$ admits a universal $\Z$-form.  This does not shorten Case A, since a
+large root discriminant does not bound $S$ from below.
+
 \begin{thebibliography}{KY2}
 
 \bibitem[Bl]{Bl}
@@ -965,6 +974,11 @@ Springer, 2004, 327--337.
 
 \bibitem[LMFDB]{LMFDB}
 The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}.
+
+\bibitem[Vo]{Vo}
+J.~Voight, Enumeration of totally real number fields of bounded root discriminant, in
+\emph{Algorithmic Number Theory (ANTS VIII)}, Lecture Notes in Comput. Sci. 5011, Springer, 2008,
+268--281; errata 2014.
 
 \bibitem[Mo]{Mo}
 L.~J. Mordell, The representation of a definite quadratic form as a sum of two others,

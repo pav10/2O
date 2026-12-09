@@ -268,6 +268,12 @@ after the integrality refinement.
 * **The obstacle is the enumeration.** Degree 9, Case A, mode X: S = 22, 24, 26 give 29,836, 333,456 and
   3,269,769 leaves (×10 per ΔS = 2), with S up to 54.  By Hermite, S ≥ 28 needs root discriminant ≥ 13.3;
   a discriminant bound of that size for nonic fields with a universal ℤ-form would make Case A feasible.
+* **Nonic fields with root discriminant ≤ 14** (Voight's complete list of 11 fields; `src/voight9.gp`,
+  `results/d9/voight_rd14.txt`): each fails the square dichotomy at a rung element of a short vector of
+  Λ_K, so none admits a universal ℤ-form.
+* **Upper bounds for the root discriminant in degree 9 are far from 13.3:** about 25.8 (classical) and 45.7
+  (all forms) in the principal case with L ≅ ℤ⁹, from the linear programme combined with the lower
+  bound over all small-prime configurations; nothing usable for E₈⊥ℤ or a non-principal codifferent.
 
 ## Siegel's formula by ideal classes (`notes/etype-zeta.pdf`)
 
