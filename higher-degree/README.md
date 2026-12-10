@@ -353,5 +353,24 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   of prime ideals of norm 2, 3, 4, 5, 7 (box covering, `results/etype/zd_cover.txt`):
   **no field of degree 16 ≤ d ≤ 43 with principal codifferent, L ≅ ℤ^d and a classical universal
   ℤ-form** (Theorem 6.1, unconditional).
-* **Open** (§8): is L ≅ ℤ^d for d ≥ 9? all forms and classical 9 ≤ d ≤ 15 (half-integral counts);
-  the non-principal case (condition (N) over the Hecke square root 𝔟 of the codifferent class).
+* **Factorization length** (Lemma 8.2, Cor. 8.3, all fields, d ≤ 43; `src/factorlen.gp`): by KY1, Lemma 4.6,
+  a product γ of j non-units has Tr(δγ) ≥ μ(δ) + j, μ(δ) = min Tr(δ·) on O⁺.  Hence every integer n is a
+  product of at most (n−1)m(K) ≤ (n−1)r_d non-units; if m(K) = 1 then 2 is irreducible (inert if h = 1).
+  For r_d = 2 a reducible 2 forces m(K) = r_d, where `notes/etype-zeta.pdf` bounds |Δ| for every class of
+  the codifferent.  Census (`results/etype/factorlen_abelian.txt`, 403 abelian fields, 2 ≤ d ≤ 15,
+  conductor ≤ 200): 220 lack units of some signature; of the other 183, 50 have j₂ > r_d and 16 more
+  j₃ > 2r_d; 117 survive (among them Q(√5), Q(ζ₇)⁺ and their compositum).
+* **Reduction to self-minimal elements** (Prop. 8.4): Siegel's formula for the class C = [𝔇] counts pairs
+  (δ, α), δα ∈ T_ℓ, with weight N(δ𝔇), and gives |Δ|^{1/2} ≤ (4π²)^d Σ_μ n_μ (μ/d)^d Σ_{ℓ≥μ} |b_ℓ| a_d(ℓ/μ),
+  where n_μ is the number of U⁺-orbits of self-minimal δ ∈ O^∨ of trace μ (points of O^∨ in the normal
+  cone at 1 of conv O⁺, a fundamental domain for U⁺, since the vertices of conv O⁺ are the totally
+  positive units).  Sharp in order of magnitude; recovers Cor. 3.2 in the principal case.  Exact form for
+  r_d = 2, m(K) = 1 (not implemented).  Theorem 5.2 (P = ∅) holds for (𝔟, Tr(λxy)) ≅ ℤ^d.
+* **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
+  5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
+  h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
+  x³−8x²+15x−7, conductor 19, or 2−ζ₉−ζ₉⁻¹), confirmed at every conjugate.  With Prop. 7.1, none of the
+  50 abelian fields of degree 9, 10, 11, 13 and conductor ≤ 200 has a universal ℤ-form.
+* **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms and classical 9 ≤ d ≤ 15 (half-integral counts);
+  the non-principal case: condition (N) over the Hecke square root 𝔟 of the codifferent class, or
+  n_μ = o(|Δ|^{1/2}) (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible).

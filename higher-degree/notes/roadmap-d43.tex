@@ -77,7 +77,9 @@ The programme has four parts.
   Siegel's formula bounds it from above.  For classical forms the two bounds are incompatible in every
   degree $16\le d\le43$ (Theorem~\ref{thm:classical}).
 \item If $\OKd$ is not principal, the sets $T_\ell$ are not values of the form, and a different
-  argument is needed (Section~\ref{sec:nonprincipal}).
+  argument is needed.  Siegel's formula for the class of $\Dif$ reduces this case to counting the
+  self-minimal elements of $\OKd$ (Proposition~\ref{prop:selfmin}), and a reducible $2$ forces
+  $m(K)\ge2$ (Corollary~\ref{cor:length}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
@@ -602,8 +604,9 @@ test needs no enumeration of $T_1$ or $T_2$.  We computed it in PARI/GP for ever
 field of degree $9$, $10$, $11$ or $13$ and conductor at most $200$ (\file{src/siegel\_T2.gp},
 \file{results/etype/siegel\_T2\_abelian.txt}; class groups from \texttt{bnfinit}, so assuming GRH, and
 $\zeta_K(2)$ to $80$ digits).  The value of $S_2$ obtained from the identity is an integer to $40$
-digits in all $36$ cases where it was computed.  Of the $50$ fields, $5$ have non-principal codifferent and $9$ have a
-principal codifferent without a totally positive generator, so they fail \cite[Corollary~4.5]{KY1}.
+digits in all $36$ cases where it was computed.  Of the $50$ fields, $5$ have non-principal codifferent (they fail condition~(N), see
+Section~\ref{sec:nonprincipal}) and $9$ have a principal codifferent without a totally positive
+generator, so they fail \cite[Corollary~4.5]{KY1}.
 In each of the remaining $36$ the identity fails already for all forms: $S_2$ exceeds the sum over
 $I_2$ by a factor between $1.8$ (conductor $19$) and $5\cdot10^6$.  Four of them have
 $L\cong\Z^k\perp E_8$ with $k\in\{1,2\}$ (conductors $25$, $27$, $189$, $200$), so $L$ is not
@@ -630,10 +633,10 @@ $\delta\in\OKd$ \emph{self-minimal}, that is, $\Tr(\delta)\le\Tr(\delta\beta')$ 
 positive $\beta'\in\OK$.  For each $\delta$ the factors $\beta$ with $\Tr(\delta\beta)\le\ell$ are
 controlled as in Theorem~\ref{thm:principal}\ref{it:layers}.  When $\OKd$ is principal, the
 self-minimal elements of trace $m(K)$ form a single orbit $\delta_0\{u^2\}$.  In general they are the
-points of $\OKd$ in the normal cone at $1$ of the convex hull of the totally positive integers.  This
-cone is a fundamental domain for the action of $U^+$ on the positive orthant when all totally
-positive units are vertices of that hull, and heuristically, for a field with large regulator, most
-elements of $T_\ell$ are then self-minimal.  Lemma~\ref{lem:twopoints} holds for every field, so the
+points of $\OKd$ in the normal cone at $1$ of the convex hull of the totally positive integers, which
+is a fundamental domain for the action of $U^+$ on the positive orthant (see after
+Proposition~\ref{prop:selfmin}).  Heuristically, for a field with large regulator, most elements of
+$T_\ell$ are self-minimal.  Lemma~\ref{lem:twopoints} holds for every field, so the
 lower-bound side of Section~\ref{sec:lower} does not need principality in its simplest form.
 
 The per-field tests of Section~\ref{sec:T2} and Proposition~\ref{prop:threshold} use an orthonormal
@@ -666,6 +669,172 @@ For $m(K)=1$ the windows are empty, so the proposition helps only for fields wit
 other $\delta$.  The repository's rigidity results (\file{notes/degrees6-7.pdf}, \S\S3 and 8) are the
 analogue with uniform weights on $\OK/\Z$; the proof above works for every positive weight vector.
 
+\subsection*{Factorization length}
+
+Lemma~4.6 of \cite{KY1} also limits how far a totally positive integer of small twisted trace can
+factor.  For a totally positive $\delta\in\OKd$ put $\mu(\delta)=\min\{\Tr(\delta\alpha):\alpha\in\OK^+\}$.
+The values of $\Tr(\delta\,\cdot)$ on $\OK^+$ are positive integers, so the minimum is attained.
+
+\begin{lemma}\label{lem:length}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, and let
+$\delta\in\OKd$ be totally positive.  If $\gamma\in\OK^+$ is a product of $j$ non-units of $\OK$, then
+$\Tr(\delta\gamma)\ge\mu(\delta)+j$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Corollary~4.5]{KY1} there are units of every signature.  Multiplying each of the first
+$j-1$ factors by a unit of its own signature, and the last factor by the inverse of the product of
+these units, we may write $\gamma=\alpha_1\cdots\alpha_j$ with totally positive non-units $\alpha_i$.
+Put $\delta_0=\delta$ and $\delta_i=\delta_{i-1}\alpha_i$; these are totally positive elements of
+$\OKd$.  Since $\alpha_i\OK^+\subseteq\OK^+$, we have $\mu(\delta_i)\ge\mu(\delta_{i-1})$.  If equality
+held, then for a minimizer $\beta$ of $\Tr(\delta_i\,\cdot)$ the element $\alpha_i\beta$ would minimize
+$\Tr(\delta_{i-1}\,\cdot)$, so $\alpha_i\beta$, and with it $\alpha_i$, would be a unit by
+\cite[Lemma~4.6]{KY1}.  Hence $\mu(\delta_i)\ge\mu(\delta_{i-1})+1$ for $i<j$.  By the same lemma the
+non-unit $\alpha_j$ does not minimize $\Tr(\delta_{j-1}\,\cdot)$, so
+$\Tr(\delta\gamma)=\Tr(\delta_{j-1}\alpha_j)\ge\mu(\delta_{j-1})+1\ge\mu(\delta)+j$.
+\end{proof}
+
+\begin{corollary}\label{cor:length}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form.  Every integer
+$n\ge2$ is a product of at most $(n-1)\,m(K)\le(n-1)\,r_d$ non-units of $\OK$.  In particular, if
+$m(K)=1$, then $2$ is irreducible in $\OK$, and if moreover $\OK$ is a principal ideal domain, then
+$2$ is inert in $K$.
+\end{corollary}
+
+\begin{proof}
+Let $\delta\in T_{m(K)}$.  Every $\delta\beta$ with $\beta\in\OK^+$ lies in some $T_\ell$ with
+$\ell\ge m(K)=\Tr\delta$, so $\mu(\delta)=m(K)$, and Lemma~\ref{lem:length} with $\gamma=n$ gives
+$nm(K)\ge m(K)+j$.  Siegel's formula gives $m(K)\le r_d$ (\file{notes/etype-zeta.pdf}, after Proposition~2.1).  In a
+principal ideal domain an irreducible element generates a prime ideal.
+\end{proof}
+
+In $\Q(\sqrt5)$ and $\Q(\zeta_7+\zeta_7^{-1})$ the prime $2$ is inert, as it must be.  The corollary
+needs no hypothesis on $\Dif$, and it has two consequences for the programme.  First, in the
+principal case $m(K)=\min L$ by Theorem~\ref{thm:principal}\ref{it:unimod}, and this is $1$ whenever
+$L$ has a vector of norm $1$, in particular for $d\le11$ by Proposition~\ref{prop:Zd8} and
+Remark~\ref{rem:higher}.
+Then $2$ is irreducible, and for class number $1$ it is inert, which is far more than
+Lemma~\ref{lem:Zd}\ref{it:two}.  Second, let $r_d=2$, that is
+$d\in\{6,8,9,10,11,13\}$.  If $2$ is reducible in $\OK$, then $m(K)=2=r_d$, and Theorem~1.1 of
+\file{notes/etype-zeta.pdf} bounds $|\Delta_K|$ whatever the class of $\Dif$.  In these degrees the
+non-principal case is therefore reduced to fields with $m(K)=1$, in which $2$ is irreducible.
+
+The test of Corollary~\ref{cor:length} only needs the class group and the decomposition of small
+primes: the largest number $j_p$ of non-unit factors of $p$ is the largest number of blocks in a
+partition of the prime ideals above $p$, counted with multiplicity, into blocks with principal
+product.  We computed $j_2$ and $j_3$
+for the $403$ totally real abelian fields of degree $2\le d\le15$ and conductor at most $200$
+(\file{src/factorlen.gp}, \file{results/etype/factorlen\_abelian.txt}; class groups assuming GRH).
+Of these, $220$ lack units of some signature.  Of the other $183$, Corollary~\ref{cor:length}
+excludes $66$: $50$ have $j_2>r_d$, and $16$ more have $j_3>2r_d$.  The $117$ survivors include
+$\Q(\sqrt5)$, $\Q(\zeta_7+\zeta_7^{-1})$ and their compositum, and $18$ fields with $j_2\ge2$, hence
+$m(K)\ge2$; for the $13$ of them in degrees $6$, $8$ and $10$ this means $m(K)=r_d$.  The two tests
+overlap: $92$ of the $220$ fields without units of every signature also have $j_2>r_d$ or $j_3>2r_d$.
+
+\subsection*{A reduction to self-minimal elements}
+
+In this notation $\delta$ is self-minimal if and only if $\Tr\delta=\mu(\delta)$.  For
+a positive definite lattice $L$ of rank $d$ with Gram matrix $G$ and for $t>0$, let $a(L,t)$ be the
+number of positive semidefinite $M\in\Sym_d(\Q)$ with $M_{ii}\in\Z$, $2M_{ij}\in\Z$ and
+$\Tr(MG)\le t\min L$.  This number does not depend on the basis, since these $M$ are the
+integer-valued quadratic forms on $L$.  Let $a_d(t)$ be the supremum of $a(L,t)$ over all positive
+definite lattices of rank $d$.  It is finite: in an LLL-reduced basis \cite{LLL} the Gram--Schmidt
+coefficients are at most $\frac12$ in absolute value and the Gram--Schmidt norms are at least
+$2^{1-d}\min L$, which gives $G\succeq c_d(\min L)\,I$ with $c_d>0$ depending only on $d$, hence
+$\Tr M\le t/c_d$.
+
+\begin{proposition}\label{prop:selfmin}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, and for
+$1\le\mu\le r_d$ let $n_\mu$ be the number of orbits of $U^+$ on the totally positive $\delta\in\OKd$
+with $\mu(\delta)=\mu$.  Each of these orbits contains a self-minimal element of trace $\mu$, and
+\[
+  |\Delta_K|^{1/2}\ \le\ (4\pi^2)^d\sum_{\mu=1}^{r_d}n_\mu\Bigl(\frac\mu d\Bigr)^d
+  \sum_{\ell=\mu}^{r_d}|b_\ell(2d)|\,a_d(\ell/\mu).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\delta$ be totally positive in $\OKd$.  A minimizer of $\Tr(\delta\,\cdot)$ on $\OK^+$ is a unit
+by \cite[Lemma~4.6]{KY1}, hence the square $u^2$ of a unit by \cite[Corollary~4.5]{KY1}, and $\delta u^2$
+is self-minimal of trace $\mu(\delta)$.  In particular $U^+=U^2$.  Let $R$ be a set of self-minimal
+representatives of the orbits of $U^+$.  For $\delta\in R$ the lattice $L_\delta=(\OK,\Tr(\delta xy))$ is
+integral with minimum $\mu(\delta)=\Tr\delta$, attained at $x=1$.
+
+We use the class version of Siegel's formula (\file{notes/etype-zeta.pdf}, Proposition~2.1) for the
+class $C=[\Dif]$, whose right side is $(-1)^d|\Delta_K|^{3/2}\zeta(2;[\OK])/(4\pi^2)^d$, and
+$\zeta(2;[\OK])\ge1$.  On the left, $a_C(\nu)$ is the sum of $\N\mathfrak b$ over the divisors $\mathfrak b$ of
+$\nu\Dif$ in the class of $\Dif$.  Writing $\nu\Dif=\mathfrak b\,\alpha\OK$ with $\alpha$ totally positive,
+which is possible because there are units of every signature, and $\delta=\nu/\alpha$, we get a
+bijection between these pairs $(\nu,\mathfrak b)$ with $\nu\in T_\ell$ and the pairs $(\delta,\alpha)$ of
+totally positive $\delta\in\OKd$ and $\alpha\in\OK$ with $\Tr(\delta\alpha)=\ell$, modulo
+$(\delta,\alpha)\sim(\delta\varepsilon,\alpha\varepsilon^{-1})$ for $\varepsilon\in U^+$; moreover
+$\N\mathfrak b=\N(\delta\Dif)$.  Taking $\delta\in R$ in each class, we obtain
+\[
+  \sum_{\nu\in T_\ell}a_{[\Dif]}(\nu)=\sum_{\delta\in R}\N(\delta\Dif)\,A_\ell(\delta),\qquad
+  A_\ell(\delta)=\#\{\alpha\in\OK^+:\Tr(\delta\alpha)=\ell\}.
+\]
+Here $A_\ell(\delta)=0$ for $\ell<\Tr\delta$, and $\N(\delta\Dif)=\N(\delta)|\Delta_K|\le(\Tr\delta/d)^d|\Delta_K|$
+by the inequality of arithmetic and geometric means.  By \cite[Proposition~3.1]{KY1}, as in the
+proof of Theorem~\ref{thm:principal}\ref{it:layers}, every $\alpha$ counted by $A_\ell(\delta)$ is
+$\omega^tM\omega$ with $M$ as in the definition of $a(L_\delta,\ell/\Tr\delta)$, so
+$A_\ell(\delta)\le a_d(\ell/\Tr\delta)$.  Bounding the left side of Siegel's formula by its terms
+with $(-1)^db_\ell(2d)>0$ gives the inequality.
+\end{proof}
+
+If $\OKd=\delta_0\OK$, the self-minimal elements of trace $\mu$ are of the form $\delta_0\omega^tM\omega$
+with $M\in\mathcal S_\mu(L)$, so $n_\mu\le\#\mathcal S_\mu(L)$ is bounded in terms of $d$, and the
+proposition gives Corollary~\ref{cor:finite} again, without Lemma~\ref{lem:divisor}.  In general
+Lemma~\ref{lem:length} limits only the elements $\alpha$, and the numbers $n_\mu$ are the issue.  They
+have a geometric meaning.  By \cite[Lemma~4.6]{KY1} the vertices of the convex hull of $\OK^+$ are
+exactly the totally positive units: the convex hull is a locally finite polyhedron, a vertex is the unique minimizer of $\Tr(\delta\,\cdot)$ for all
+$\delta$ in an open cone, which contains points of $\OKd$, and $1$ is a vertex since
+$\Tr\alpha\ge d\,\N(\alpha)^{1/d}>d$ for $\alpha\in\OK^+\setminus\{1\}$.  So the normal cone $N$ at the
+vertex $1$ is a fundamental domain for the action of $U^+$ on the positive orthant, the self-minimal
+elements are the points of $\OKd$ in $N$, and $n_\mu$ is the number of points of trace $\mu$, up to
+identifications on the boundary of $N$.  Heuristically this number is about
+$\mathrm{vol}_{d-1}(N\cap\{\Tr=\mu\})\,|\Delta_K|^{1/2}/\sqrt d$, which is of the same order as the left side
+of the proposition.  The reduction is therefore sharp in order of magnitude, and it can succeed only
+if a universal form makes $\OKd\cap N$ sparse, as condition~(N) does in the principal case.
+
+The same argument gives an exact identity when $r_d=2$ and $m(K)=1$.  For $\nu\in T_1$ the lattice
+$L_\nu$ is $\Z^{k(\nu)}\perp L_0$ with $\min L_0\ge2$, and the proof of Proposition~\ref{prop:T2} shows
+that $A_1(\nu)=k(\nu)$ and $A_2(\nu)=\#I_2(\nu)$, where $I_2(\nu)$ is the set $I_2$ of
+Section~\ref{sec:T2} formed with an orthonormal basis of $\Z^{k(\nu)}$.  For a self-minimal $\delta$ of
+trace $2$ the elements counted by $A_2(\delta)$ are the units $u^2$ with $u\in\Min L_\delta$.  Since
+every orbit meets $T_1$, or the self-minimal part $T_2^{\mathrm{sm}}$ of $T_2$, in elements of equal
+norm,
+\[
+  \sum_{\nu\in T_1}\N(\nu\Dif)\Bigl(b_1(2d)+b_2(2d)\frac{\#I_2(\nu)}{k(\nu)}\Bigr)
+  +b_2(2d)\sum_{\nu\in T_2^{\mathrm{sm}}}\N(\nu\Dif)=\frac{(-1)^d|\Delta_K|^{3/2}\zeta(2;[\OK])}{(4\pi^2)^d}.
+\]
+In the principal case it is a variant of Proposition~\ref{prop:T2} with $\zeta(2;[\OK])$ in place
+of $\zeta_K(2)$.  For a non-principal field it is a test in the same spirit, but it needs $T_1$ and $T_2^{\mathrm{sm}}$, and we have not
+implemented it: for the nonic fields below, $T_1$ alone is cut out of about $10^7$ points of a ball in the
+trace-$1$ slice of $\OKd$.
+
+\subsection*{The lower bound for ideal lattices}
+
+The lower-bound side of Section~\ref{sec:lower} does not need principality.  If the unimodular
+lattice $(\mathfrak b,\Tr(\lambda xy))$ above has an orthonormal basis $b_1,\dots,b_d$, then
+$\lambda b_i^2\in T_1$ and $\lambda\sum_ib_i^2=1$ as in Lemma~\ref{lem:Zd}\ref{it:basis}, so $m(K)=1$.
+In the proof of Theorem~\ref{thm:pairs} with $P=\emptyset$, the identity $\N(\delta_0)\N(\omega_x)^2=|\Delta_K|^{-1}\N(\omega_x)^2$
+becomes $\N(\lambda)\N(b_x)^2=|\Delta_K|^{-1}\N(b_x\mathfrak b^{-1})^2$ with $b_x=\sum_ix_ib_i$, and
+$\N(b_x\mathfrak b^{-1})\ge1$ replaces $|\N(w_i)|=1$.  Hence $|\Delta_K|^{1/d}\ge\rho_d$ whenever
+$(\mathfrak b,\Tr(\lambda xy))\cong\Z^d$, which holds for $d\le7$.  The upper-bound side is what is
+missing: it would need condition~(N) over $\mathfrak b$.
+
+\subsection*{Nonic abelian fields}
+
+The five fields of Section~\ref{sec:T2} with non-principal codifferent are the nonic abelian fields of
+conductors $133$ (two fields), $171$ (two fields) and $189$ (one field).  All have class group
+$\Z/3\Z$, units of every signature and $j_2=1$, so the tests above do not exclude them, but each contains a
+cubic subfield with an element that fails condition~(N) in the nonic field: the element of trace $8$
+with minimal polynomial $x^3-8x^2+15x-7$ in the cubic field of conductor $19$ (conductors $133$ and
+$171$), and $2-\zeta_9-\zeta_9^{-1}$ (conductor $189$).  This was decided by the exhaustive search of
+\file{src/condN.gp} and confirmed at every Galois conjugate (\file{src/nonprincipal\_check.gp},
+\file{results/etype/nonprincipal\_nonic.txt}).  So none of the $50$ fields of Section~\ref{sec:T2}
+admits a universal $\Z$-form.
+
 \section{Programme}\label{sec:programme}
 
 The following problems would complete the proof for $d\le43$; we list them in the order in which we
@@ -695,8 +864,9 @@ and applies to every $L$.
 
 \begin{problem}\label{pr:nonprincipal}
 In the non-principal case, prove condition (N) with respect to the ideal $\mathfrak b$ of
-Section~\ref{sec:nonprincipal}, or bound the number of self-minimal elements of $\OKd$ of trace at most
-$r_d$ by a quantity of smaller order than $|\Delta_K|^{1/2}$.
+Section~\ref{sec:nonprincipal}, or show that the numbers $n_\mu$, $\mu\le r_d$, of
+Proposition~\ref{prop:selfmin} are of smaller order than $|\Delta_K|^{1/2}$.  When $r_d=2$ it suffices
+to do this for fields with $m(K)=1$, in which $2$ is irreducible (Corollary~\ref{cor:length}).
 \end{problem}
 
 Problem~\ref{pr:nonprincipal} is the heart of the matter: it is the place where principality is used,
@@ -737,6 +907,10 @@ Adv. Math. 377 (2021), 107497.
 \bibitem[KY2]{KY2}
 V.~Kala, P.~Yatsyna, Even better sums of squares over quintic and cyclotomic fields,
 arXiv:2402.03850.
+
+\bibitem[LLL]{LLL}
+A.~K. Lenstra, H.~W. Lenstra, Jr., L.~Lov\'asz, Factoring polynomials with rational coefficients,
+Math. Ann. 261 (1982), 515--534.
 
 \bibitem[LMFDB]{LMFDB}
 The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}.

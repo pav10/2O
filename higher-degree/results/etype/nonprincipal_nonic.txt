@@ -1,0 +1,7 @@
+\\ Abelian nonic fields of conductor <= 200 with non-principal codifferent (from siegel_T2_abelian.txt).
+\\ npwitness: class group (GRH), unit signature rank, an element failing condition (N) (condN.gp), rechecked at all conjugates.
+[x^9 - x^8 - 46*x^7 + 7*x^6 + 572*x^5 - 72*x^4 - 2281*x^3 + 770*x^2 + 1050*x - 77, ["h=3 cyc=[3]", "codifferent principal: 0", "sign rank 9/9 (all signatures)"], "witness Tr=24 minpoly x^3 - 8*x^2 + 15*x - 7 (N) fails at 9/9 conjugates"]
+[x^9 - x^8 - 46*x^7 + 7*x^6 + 572*x^5 + 460*x^4 - 1483*x^3 - 1757*x^2 + 385*x + 721, ["h=3 cyc=[3]", "codifferent principal: 0", "sign rank 9/9 (all signatures)"], "witness Tr=24 minpoly x^3 - 8*x^2 + 15*x - 7 (N) fails at 9/9 conjugates"]
+[x^9 - 57*x^7 - 38*x^6 + 855*x^5 + 228*x^4 - 4902*x^3 + 1710*x^2 + 9063*x - 7201, ["h=3 cyc=[3]", "codifferent principal: 0", "sign rank 9/9 (all signatures)"], "witness Tr=24 minpoly x^3 - 8*x^2 + 15*x - 7 (N) fails at 9/9 conjugates"]
+[x^9 - 57*x^7 - 38*x^6 + 855*x^5 + 1254*x^4 - 3192*x^3 - 7524*x^2 - 4275*x - 703, ["h=3 cyc=[3]", "codifferent principal: 0", "sign rank 9/9 (all signatures)"], "witness Tr=24 minpoly x^3 - 8*x^2 + 15*x - 7 (N) fails at 9/9 conjugates"]
+[x^9 - 63*x^7 + 1323*x^5 - 10290*x^3 + 21609*x - 5831, ["h=3 cyc=[3]", "codifferent principal: 0", "sign rank 9/9 (all signatures)"], "witness Tr=18 minpoly x^3 - 6*x^2 + 9*x - 3 (N) fails at 9/9 conjugates"]
