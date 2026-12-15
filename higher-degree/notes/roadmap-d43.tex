@@ -83,7 +83,9 @@ The programme has four parts.
   $|\Delta_K|^{1/2}$ when no subfield has small discriminant (Proposition~\ref{prop:nmu}), and a
   universal form gives condition~(N) over a square root $\mathfrak g$ of the class of $\Dif^{-1}$ up to
   a denominator $\eta(K)$ (Theorem~\ref{thm:denominator}).  So only fields with large $\eta(K)$
-  remain (Corollary~\ref{cor:denominator}).
+  remain (Corollary~\ref{cor:denominator}).  If $\mathfrak g$ can be taken prime of degree $1$ and norm $p$,
+  condition~(N) over $\mathfrak g$ holds for traces below $d/p$ (Theorem~\ref{thm:glue}); for $p\le3$ and
+  $17\le d\le33$ this excludes classical forms when the lattice is $\Z^d$ (Corollary~\ref{cor:glue}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
@@ -1214,6 +1216,70 @@ replaces the mean of $\prod_j\sigma_j(\nu)$ over the trace simplex by its maximu
 $d^d(d-1)!/(2d-1)!$, that is $0.044$ for $d=9$ and $9\cdot10^{-5}$ for $d=25$), and for $d\ge34$ the
 Hermite floors $f_2(d)$ close to $1$, which make Lemma~\ref{lem:cross} inapplicable.
 
+\subsection*{Condition (N) over a prime of degree one}
+
+When the square-root class contains a prime ideal of degree $1$, condition~(N) over it follows from
+universality for all traces below $d/p$.  The point is that the glue between $\mathfrak g$ and $\OK$
+is isotropic, and condition~(1.1) spreads it over all coordinates.
+
+\begin{theorem}\label{thm:glue}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form $Q$ of rank $r$,
+with $Q(x)=B(x,x)$, and let $\p$ be a prime ideal of degree $1$ and norm $p$ such that $\p^2\Dif$ is
+principal.  Let $\kappa$ and $\lambda$ be as in Theorem~\textup{\ref{thm:denominator}} for $\mathfrak g=\p$,
+and assume that $(\p,\Tr(\lambda xy))$ has an orthonormal basis $c_1,\dots,c_d$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:gl1} No $c_j$ lies in $\p^2$.
+\item\label{it:gl2} Let $\nu\in T_\ell$ with $\ell<d/p$.  Every $v\in\OK^r$ with $Q(v)=\kappa\nu$ lies in $\p^r$.
+  Hence $\kappa\nu=c^tMc$ with $M$ positive semidefinite, integer-valued, integral if $Q$ is classical,
+  and $\Tr M=\ell$.
+\end{enumerate}
+In particular $T_\ell\subseteq\lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d)\}$ for $\ell<d/p$, and
+$T_1=\{\lambda c_1^2,\dots,\lambda c_d^2\}$ if $p<d$.
+\end{theorem}
+
+\begin{proof}
+\ref{it:gl1} The elements $\nu_j=\lambda c_j^2$ lie in $T_1$, so $m(K)=1$.  We have
+$\nu_j\Dif=c_j^2\p^{-2}$.  If $c_j\in\p^2$, then $c_j\OK$ is a principal divisor of $\nu_j\Dif$ other than
+$\OK$, because $c_j\in\p$ is not a unit, and this contradicts condition~(1.1)
+(\file{notes/etype-zeta.pdf}, Lemma~3.1).
+
+\ref{it:gl2} Write $\langle x,y\rangle=\Tr(\lambda xy)$, and fix $x_0\in\OK\setminus\p$, so that
+$\OK=\Z x_0+\p$.  Since $px_0\in\p$, the numbers $\langle x_0,c_j\rangle$ lie in $\frac1p\Z$.  If
+$\langle x_0,c_j\rangle\in\Z$, then $\langle y,c_j\rangle\in\Z$ for all $y\in\OK$, so $\lambda c_j\in\OKd$ and
+$c_j\in\lambda^{-1}\OKd=\p^2$, which \ref{it:gl1} excludes.  So $a_j=p\langle x_0,c_j\rangle$ is prime to $p$
+for every $j$.  Write $v=x_0e+w$ with $e\in\Z^r$ and $w\in\p^r=\bigoplus_jc_j\Z^r$, say
+$w=\sum_jc_jw_j$.  Then $v=\sum_jc_je_j$ with $e_j=\frac{a_j}pe+w_j$, and
+\[
+  \ell=\Tr(\lambda Q(v))=\sum_{j,k}B(e_j,e_k)\langle c_j,c_k\rangle=\sum_jQ(e_j).
+\]
+Suppose $e\notin p\Z^r$.  The terms of $Q(v)-x_0^2Q(e)$ lie in $\p$, and $Q(v)=\kappa\nu\in\p^2$, so
+$Q(e)\in\p\cap\Z=p\Z$.  The vector $z_j=pe_j=a_je+pw_j$ is not in $p\Z^r$, and
+$Q(z_j)\equiv a_j^2Q(e)\equiv0\pmod p$, so $Q(z_j)\ge p$ and $Q(e_j)\ge1/p$.  Then $\ell\ge d/p$.  Hence
+$e\in p\Z^r$, so $x_0e\in\p^r$ and $v\in\p^r$, and then all $e_j\in\Z^r$, $\kappa\nu=\sum B(e_j,e_k)c_jc_k$ and
+$\Tr M=\sum_jQ(e_j)=\ell$.  Finally $\mathcal S_1(\Z^d)$ consists of the matrices $E_{jj}$.
+\end{proof}
+
+\begin{corollary}\label{cor:glue}
+Let $K$ be a totally real field of degree $17\le d\le33$ with non-principal codifferent.  Suppose
+that a prime ideal $\p$ of degree $1$ and norm $p\in\{2,3\}$ is such that $\p^2\Dif$ has a totally
+positive generator $\kappa$ and $(\p,\Tr(\kappa^{-1}xy))\cong\Z^d$.  Then $K$ admits no classical universal
+$\Z$-form.  The same holds for $p=5$ when $d\in\{21,22,23,25,31\}$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:glue}, the hypothesis of Corollary~\ref{cor:conditional} holds for all traces
+$\ell\le L=\min(12,\lceil d/p\rceil-1)$, and $L\ge r_d$ in the cases listed.  With these counts the linear
+programme gives the upper bound $\rho_d$ for $|\Delta_K|^{1/d}$, as in the proof of
+Corollary~\ref{cor:conditional}.  The computation is in \file{src/zd\_nonprincipal.py}, mode
+\texttt{glue}, with output in \file{results/etype/zd\_nonprincipal\_glue.txt}.
+\end{proof}
+
+The hypotheses concern one prime ideal of small norm and the isometry class of one unimodular
+lattice; no list of fields is needed.  The lattice depends only on the class of $\p$.  A totally
+positive generator of $\p^2\Dif$ exists whenever $K$ has units of every signature, which a universal
+form forces.  For $d\le16$ and $d\ge34$ the corollary gives nothing, because even with $E=1$ the bound
+stays above $\rho_d$; for $d=16$ it is $24.18$ against $24.03$.
+
 \subsection*{Nonic abelian fields}
 
 The five fields of Section~\ref{sec:T2} with non-principal codifferent are the nonic abelian fields of
@@ -1258,7 +1324,9 @@ In the non-principal case, prove condition (N) over an integral ideal $\mathfrak
 the totally positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$, that is, exclude
 representations all of whose reductions modulo $\mathfrak g$ are nonzero isotropic vectors.  By
 Corollary~\ref{cor:conditional} this settles classical forms for $17\le d\le33$ when the lattice is
-$\Z^d$.  Alternatively, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
+$\Z^d$.  Theorem~\ref{thm:glue} does this when the class of $\mathfrak g$ contains a prime of degree $1$
+and small norm (Corollary~\ref{cor:glue}); the open cases are classes whose primes of small norm have
+degree at least $2$ or norm at least $5$, and the extension of Theorem~\ref{thm:glue} to such primes.  Alternatively, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
 Theorem~\ref{thm:denominator} in terms of $d$, or prove condition (N) with respect to the ideal
 $\mathfrak b$ of Section~\ref{sec:nonprincipal} for the totally positive $\beta\in\mathfrak b^2$ with
 $\Tr(\lambda\beta)\le r_d$; by Corollary~\ref{cor:denominator} each of these gives finiteness.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of

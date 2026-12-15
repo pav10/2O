@@ -256,6 +256,28 @@ def conditional_table():
             vals.append("   n/a  " if v is None else f"{v:8.2f}" + ("*" if v <= rho * (1 + 1e-9) else " "))
         p(f"{d:4d} {rho:7.2f} " + "".join(vals))
 
+def glue_table():
+    """Theorem 8.15 of the notes: if g = p is a prime ideal of degree 1 and norm p with p^2 D principal and
+    (p, Tr(lambda xy)) = Z^d, condition (N) over p holds for all twisted traces l < d/p.  Run the conditional LP
+    with L = min(12, largest integer < d/p) and list the primes p for which classical forms are excluded."""
+    out = open('results/etype/zd_nonprincipal_glue.txt', 'w')
+    def p_(t): print(t, flush=True); out.write(t + '\n')
+    p_("# Theorem 8.15 + conditional LP: degrees d and norms p of a degree-1 prime p in a class whose square is [D]^{-1},")
+    p_("# with (p, Tr(lambda xy)) = Z^d, for which no classical universal Z-form exists (src/zd_nonprincipal.py glue).")
+    p_("# L = min(12, largest integer < d/p) must be >= r_d.  Entries: p:bound for |Delta|^{1/d} (excluded if = rho_d).")
+    orig = U_cls
+    for d in range(6, 44):
+        seq = Z.seq_box(d, [], [], []); rho = math.exp(Z.logL(d, [], [])); r = len(Z.rows(d)[0]); row = []
+        for p in (2, 3, 5, 7, 11, 13):
+            L = min(12, -(-d // p) - 1)
+            if L < r: continue
+            globals()['U_cls'] = (lambda L_: (lambda mode, d_, l, D, s_, E: orig(mode, d_, l, D, s_, E) if l <= L_ else None))(L)
+            v = threshold_cls(1, d, seq, 1.0); globals()['U_cls'] = orig
+            row.append(f"{p}:{v:.2f}" + ("*" if v <= rho * (1 + 1e-9) else ""))
+        p_(f"{d:3d} rho_d={rho:6.2f} r_d={r}  " + "  ".join(row))
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'glue':
+    glue_table(); sys.exit()
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'conditional':
     conditional_table(); sys.exit()
 if __name__ == '__main__':
