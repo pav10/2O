@@ -394,8 +394,9 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   lattice of minimum μ is bounded by an exact Delsarte LP for integral antipodal codes, C(d; μ, ℓ)
   (sharp: 6, 24, 240 for d = 2, 4, 8; C(16;2,2) = 480 = |D₁₆ roots|, C(16;2,3) ≈ 5157).  For d = 16, E = 1.5
   this replaces A₂₃ ≤ #T₃ ≈ 1.2·10⁵ by ≈ 2658.  Classical, E = 1.5: |Δ|^{1/d} ≤ 29.2 (d = 9), 33.4 (12),
-  38.4 (16), 49.6 (20), 58.6 (25, only 1.50 ρ_d), 110 (30), 238 (43); d = 16, E = 4: 507 (first version 5203).
-  No exclusions (1.5–4.8× ρ_d at E = 1.5).  For d ≥ 36 the Hermite floor is too close to 1 and nothing changes.
+  38.4 (16), 49.6 (20), 58.6 (25), 110 (30), 238 (43), but E < 2 cannot occur (Lemma 8.11); at E = 2 the
+  bounds are 2.5–13.7× ρ_d (d ≤ 37).  d = 16, E = 4: 507 (first version 5203).  No exclusions.  For d ≥ 36 the
+  Hermite floor is too close to 1 and nothing changes.
   New classical counts c_k(12).  The nonic fields of conductor 133, 171 have (𝔤, Tr λxy) ≅ ℤ⁹ (189: ℤ ⊥ E₈);
   three have η = 6.285 → |Δ|^{1/9} ≤ 1640.
 * **Where the gap is** (Lemma 8.11, Cor. 8.14; `results/etype/zd_nonprincipal_conditional.txt`, mode `conditional`):
