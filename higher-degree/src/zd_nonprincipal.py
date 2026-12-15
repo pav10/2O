@@ -160,8 +160,8 @@ def U_cls(mode, d, l, D, seq, E):
     b2 = mpf(Ns[-1]) * X(l)
     for m in range(1, l):
         if X(m) < 1: continue
-        A = I2max(d, mode) if (m, l) == (1, 2) and d <= 19 else Ns[-1]
-        b2 += mpf(Ns[m - 1]) * A * X(m)
+        A = cross_A(d, mode, m, l, Ns[-1])
+        b2 += mpf(Ns[m - 1]) * mpf(A.numerator) / A.denominator * X(m)
     return up(min(b1, b2))
 def value_cls(mode, d, D, seq, E):
     R = Z.rows(d); r = len(R[0]); s = (-1) ** d
@@ -197,6 +197,46 @@ def threshold_cls(mode, d, seq, E, rdmax=1e6):
         if ex(mid): hi = mid
         else: lo = mid
     return math.exp(hi / d)
+
+# ---------- Delsarte bounds for integral spherical codes ----------
+def gegenbauer(d, K, t):
+    """P_0..P_K at t (exact rationals), normalised P_k(1) = 1, for the sphere S^{d-1}."""
+    P = [Fr(1), Fr(t)]
+    for k in range(1, K):
+        P.append(((2 * k + d - 2) * t * P[k] - k * P[k - 1]) / (k + d - 2))
+    return P
+@lru_cache(None)
+def code_bound(d, mu, l, K=40):
+    """Upper bound (exact, certified by the dual of the LP) for the number of vectors of norm l in an integral lattice
+    of rank d and minimum mu (l >= mu).  Distinct vectors y, y' (y' != -y) satisfy |<y, y'>| <= l - mu/2, so the set
+    is an antipodal spherical code with inner products in {j/l : |j| <= l - mu/2} and -1.  Delsarte's LP with the
+    antipodal symmetry: maximise 2 sum_{a>0} z_a + z_0 subject to 2 + sum z_a (P_k(a) + P_k(-a)) + z_0 P_k(0) >= 0
+    for even k <= K; then the number of vectors is at most 2 + the maximum."""
+    js = [j for j in range(0, l) if 2 * j <= 2 * l - mu]
+    pts = [Fr(j, l) for j in js]
+    vals = {a: gegenbauer(d, K, a) for a in pts}
+    c = [Fr(1) if a == 0 else Fr(2) for a in pts]
+    A, b = [], []
+    for k in range(2, K + 1, 2):
+        A.append([-(vals[a][k] if a == 0 else 2 * vals[a][k]) for a in pts]); b.append(Fr(2))
+    return 2 + Z.simplex_max(c, A, b)
+FLOOR = {int(l.split()[0]): Fr(l.split()[1]) for l in open('results/hermite_floor.txt') if not l.startswith('#')}
+def floor_min(d, s0):
+    """Least lower bound for s/gamma_s^2 over s0 <= s <= d (results/hermite_floor.txt, rounded down to 4 digits)."""
+    return min(FLOOR[s] for s in range(s0, d + 1)) if d >= s0 else Fr(10 ** 9)
+def cross_A(d, mode, mu, l, Tl):
+    """Bound for A_l(delta) = #{alpha in O^+ : Tr(delta alpha) = l}, delta self-minimal of trace mu < l.
+    Write alpha = omega^t M omega with M of rank s; the tensor floor gives l >= (s/gamma_s^2) mu.
+    If l/mu < min_{2<=s<=d} s/gamma_s^2 and l < 2mu, then s = 1 and alpha = y^2 with y in L_delta of norm l.
+    If 2l = 3mu and l/mu < min_{3<=s<=d} s/gamma_s^2, then also s = 2 occurs, exactly for alpha = y1^2 - y1 y2 + y2^2
+    with minimal vectors y1, y2 of L_delta, <y1, y2> = mu/2, one alpha for each hexagonal plane; summed over the
+    orbits of trace mu these are at most #T_mu C(mu, mu)/6.  For (mu, l) = (1, 2) and d <= 19, Proposition 7.1."""
+    best = Fr(Tl)
+    q = Fr(l, mu)
+    if (mu, l) == (1, 2) and d <= 19: best = min(best, Fr(I2max(d, mode)))
+    if l < 2 * mu and q < floor_min(d, 2): best = min(best, code_bound(d, mu, l) / 2)
+    elif 2 * l == 3 * mu and q < floor_min(d, 3): best = min(best, code_bound(d, mu, l) / 2 + code_bound(d, mu, mu) / 6)
+    return best
 
 if __name__ == '__main__':
     out = open('results/etype/zd_nonprincipal.txt', 'w')

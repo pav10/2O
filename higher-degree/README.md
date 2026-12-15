@@ -383,18 +383,21 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   (η ≤ n(K)², n(K) = least integer in such 𝔤).  Principal case: η = 1 (Cor. 3.2).  Universal fields with
   |Δ| → ∞ need η(K) → ∞.  Census: the 16 non-principal abelian fields with all unit signatures
   (d ≤ 15, conductor ≤ 200, all h = 3) have n(K) ∈ {2, 3, 7} and η(K) ≤ 9.
-* **Explicit bounds** (Theorem 8.10, Prop. 8.11, Table 2; `src/zd_nonprincipal.py`, `results/etype/zd_nonprincipal.txt`):
-  if moreover (𝔤, Tr(λxy)) ≅ ℤ^d and g ∈ 𝔤 has max σ_j(g)² = E, then ν ↦ g²ν maps T_ℓ injectively to
-  λ{cᵗMc : Tr M ≤ Eℓ}, so #T_ℓ ≤ Σ_{t≤Eℓ} #S_t(ℤ^d), m(K) = 1 and |Δ|^{1/d} ≥ ρ_d.  Prop. 8.11 uses Siegel's
-  formula for the class of 𝔇 via the pairs (δ, α) of Prop. 8.4: S_ℓ ≤ #T_ℓX_ℓ + Σ_{μ<ℓ} #T_μ A_{μℓ} X_μ with
-  A₁₂ = I_d (Prop. 7.1 for L_δ, d ≤ 19; I₉ = 189, classical 121) and A_{μℓ} = #T_ℓ otherwise (α ↦ δα is
-  injective), or S_ℓ ≤ #T_ℓ X_ℓ ∏(1−1/Np)⁻¹.  No divisor factor on the main terms.  The exact LP of §6 takes the
-  smaller of this and the all-classes version.  Classical, E = 1.5: |Δ|^{1/d} ≤ 30.2 (d = 9), 49.8 (12),
-  51.1 (16), 97.7 (20), 212 (30), 238 (43); d = 9 for E = 2…6: 49.5, 126, 306, 718, 1639.  Gain over the
-  first version 4.7–12.7× for r_d = 2, 1.4–5.5× at E = 1.5 for r_d ≥ 3.  No exclusions: 2.1–4.5× ρ_d at
-  E = 1.5.  For r_d ≥ 3 the cross terms μ = ℓ−1 dominate (d = 16: 11× the main term).  The coefficient a₁
-  was not the loss (< 0.3%).  New classical counts c_k(12).  The nonic fields of conductor 133, 171 have
-  (𝔤, Tr λxy) ≅ ℤ⁹ (189: ℤ ⊥ E₈); three have η = 6.285 → |Δ|^{1/9} ≤ 1640.
+* **Explicit bounds** (Theorem 8.10, Prop. 8.11, Lemma 8.12, Table 2; `src/zd_nonprincipal.py`,
+  `results/etype/zd_nonprincipal.txt`): if moreover (𝔤, Tr(λxy)) ≅ ℤ^d and g ∈ 𝔤 has max σ_j(g)² = E, then
+  ν ↦ g²ν maps T_ℓ injectively to λ{cᵗMc : Tr M ≤ Eℓ}, so #T_ℓ ≤ Σ_{t≤Eℓ} #S_t(ℤ^d), m(K) = 1 and
+  |Δ|^{1/d} ≥ ρ_d.  Prop. 8.11 uses Siegel's formula for the class of 𝔇 via the pairs (δ, α) of Prop. 8.4:
+  S_ℓ ≤ #T_ℓX_ℓ + Σ_{μ<ℓ} #T_μ A_{μℓ} X_μ (no divisor factor), or S_ℓ ≤ #T_ℓ X_ℓ ∏(1−1/Np)⁻¹.
+  **Lemma 8.12 (cross terms):** for δ self-minimal of trace μ, the α with Tr(δα) = ℓ are y² (y ∈ L_δ of norm ℓ)
+  when ℓ < 2μ and ℓ/μ < min_{2≤s≤d} s/γ_s²; at ℓ = 3μ/2 also y₁² − y₁y₂ + y₂² for hexagonal planes of minimal
+  vectors (rank-2 case forced by det B ≥ 3/4, det G ≥ 3μ²/4).  The number of norm-ℓ vectors of an integral
+  lattice of minimum μ is bounded by an exact Delsarte LP for integral antipodal codes, C(d; μ, ℓ)
+  (sharp: 6, 24, 240 for d = 2, 4, 8; C(16;2,2) = 480 = |D₁₆ roots|, C(16;2,3) ≈ 5157).  For d = 16, E = 1.5
+  this replaces A₂₃ ≤ #T₃ ≈ 1.2·10⁵ by ≈ 2658.  Classical, E = 1.5: |Δ|^{1/d} ≤ 29.2 (d = 9), 33.4 (12),
+  38.4 (16), 49.6 (20), 58.6 (25, only 1.50 ρ_d), 110 (30), 238 (43); d = 16, E = 4: 507 (first version 5203).
+  No exclusions (1.5–4.8× ρ_d at E = 1.5).  For d ≥ 36 the Hermite floor is too close to 1 and nothing changes.
+  New classical counts c_k(12).  The nonic fields of conductor 133, 171 have (𝔤, Tr λxy) ≅ ℤ⁹ (189: ℤ ⊥ E₈);
+  three have η = 6.285 → |Δ|^{1/9} ≤ 1640.
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial

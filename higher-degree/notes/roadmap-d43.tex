@@ -1057,7 +1057,8 @@ Proposition~2.1).  Then for every $\ell\ge1$
   S_\ell\le\#T_\ell X_\ell H'_K(X_\ell)\qquad\text{and}\qquad
   S_\ell\le\#T_\ell X_\ell+\sum_{\mu<\ell}\#T_\mu\,A_{\mu\ell}\,X_\mu,
 \]
-where $A_{12}=I_d$ if $d\le19$, and $A_{\mu\ell}=\#T_\ell$ otherwise.  In particular $S_1\le\#T_1X_1$.
+where $A_{\mu\ell}=\#T_\ell$, or the smaller value given by Lemma~\ref{lem:cross} below when it applies.
+In particular $S_1\le\#T_1X_1$.
 The right side of the formula is at least $|\Delta_K|^{3/2}/(4\pi^2)^d$ in absolute value.
 \end{proposition}
 
@@ -1066,11 +1067,56 @@ By the proof of Proposition~\ref{prop:selfmin}, $S_\ell=\sum_{\delta\in R}\N(\de
 with $\N(\delta\Dif)\le(\Tr\delta/d)^d|\Delta_K|$, and only $\delta$ of trace $\mu\le\ell$ occur.
 There are at most $\#T_\mu$ of trace $\mu$.  Those of trace $\ell$ have $A_\ell(\delta)=k(\delta)$ and
 contribute $\sum_{\nu\in T_\ell^{\mathrm{sm}}}\N(\nu\Dif)\le\#T_\ell X_\ell$.  For $\mu<\ell$, the map
-$\alpha\mapsto\delta\alpha$ is injective into $T_\ell$, so $A_\ell(\delta)\le\#T_\ell$, and for $(\mu,\ell)=(1,2)$
-the proof of Proposition~\ref{prop:T2} applied to the integral lattice $L_\delta$, which needs $d\le19$,
-gives $A_2(\delta)=\#I_2(\delta)\le I_d$.  In general
+$\alpha\mapsto\delta\alpha$ is injective into $T_\ell$, so $A_\ell(\delta)\le\#T_\ell$; the sharper values are
+Lemma~\ref{lem:cross}.  In general
 $a_{[\Dif]}(\nu)\le\N(\nu\Dif)\sum_{\mathfrak a\mid\nu\Dif}\N\mathfrak a^{-1}$, and the last sum is at most
 $\prod_{\p\mid\nu\Dif}(1-1/\N\p)^{-1}$.  Finally $\zeta(2;[\OK])\ge1$.
+\end{proof}
+
+The cross terms $\mu<\ell$ can be bounded through the shape of $\alpha$.  For an integral lattice of
+rank $d$ and minimum $\mu$, two vectors $y\ne\pm y'$ of norm $\ell\ge\mu$ satisfy
+$|\langle y,y'\rangle|\le\ell-\mu/2$, since $|y\mp y'|^2\ge\mu$.  So these vectors form an antipodal
+spherical code whose inner products lie in $\{j/\ell:|j|\le\ell-\mu/2\}$, and Delsarte's linear
+programme \cite{DGS} bounds their number by a constant $C(d;\mu,\ell)$, which we compute in exact
+arithmetic with a dual certificate (\file{src/zd\_nonprincipal.py}).  For example $C(d;2,2)=6,24,240$
+for $d=2,4,8$, which is sharp, $C(16;2,2)=480$, the number of roots of $D_{16}$, and $C(16;2,3)=5157$.
+Let $f_j(d)$ be the least of the lower bounds for $s/\gamma_s^2$, $j\le s\le d$, of Lemma~9.2 of
+\file{notes/degrees6-7.pdf} (\file{results/hermite\_floor.txt}).
+
+\begin{lemma}\label{lem:cross}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, let $\delta\in\OKd$
+be self-minimal of trace $\mu$, let $\ell>\mu$, and let $A_\ell(\delta)$ be the number of $\alpha\in\OK^+$
+with $\Tr(\delta\alpha)=\ell$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:cr1} If $(\mu,\ell)=(1,2)$ and $d\le19$, then $A_2(\delta)=\#I_2(\delta)\le I_d$.
+\item\label{it:cr2} If $\ell<2\mu$ and $\ell/\mu<f_2(d)$, then $A_\ell(\delta)\le C(d;\mu,\ell)/2$.
+\item\label{it:cr3} If $2\ell=3\mu$ and $\ell/\mu<f_3(d)$, then $A_\ell(\delta)\le C(d;\mu,\ell)/2+P(\delta)$, where
+  $P(\delta)$ is the number of planes spanned by two minimal vectors of $L_\delta$ with inner product
+  $\mu/2$.  The sum of $P(\delta)$ over the self-minimal representatives $\delta$ of trace $\mu$ is at most
+  $\#T_\mu\,C(d;\mu,\mu)/6$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{it:cr1} is the proof of Proposition~\ref{prop:T2} applied to the integral lattice $L_\delta$.
+Otherwise write $\alpha=\omega^tM\omega$ by \cite[Proposition~3.1]{KY1}, with $M$ of rank $s$.  As in the
+proof of Proposition~\ref{prop:windows}, $2\ell$ is the norm of a tensor of rank $s$ in the product of
+$L_\delta$, of minimum $\mu$, with an even lattice, so $\ell\ge(s/\gamma_s^2)\mu$.  If $s=1$, then
+$M=bzz^t$ with $z\in\Z^d$ primitive and $b\ge1$ an integer, so $\alpha=by^2$ with $y=z^t\omega$ and
+$\ell=b|y|^2\ge b\mu$; hence $b=1$ when $\ell<2\mu$, and $y\mapsto y^2$ is two-to-one onto these $\alpha$.
+This proves \ref{it:cr2}, where $s\ge2$ is impossible.
+
+In \ref{it:cr3} only $s\le2$ remains.  If $s=2$, then $M=C^tBC$ with $C$ an integral $2\times d$ matrix of
+rank $2$ and $B$ an integer-valued positive definite binary form, and $\ell=\Tr(BG)$, where $G$ is the
+Gram matrix of $y=C\omega$ in $L_\delta$, integral with minimum at least $\mu$.  Reduced forms give
+$\det B\ge\frac34$ and $\det G\ge\frac34\mu^2$, so
+$\frac32\mu=\Tr(BG)\ge2(\det B\det G)^{1/2}\ge\frac32\mu$.  Equality forces $BG=\frac34\mu I$ and
+$G=\bigl(\begin{smallmatrix}\mu&\mu/2\\\mu/2&\mu\end{smallmatrix}\bigr)$ in a suitable basis, hence
+$B=\bigl(\begin{smallmatrix}1&-1/2\\-1/2&1\end{smallmatrix}\bigr)$ and $\alpha=y_1^2-y_1y_2+y_2^2$ with
+minimal vectors $y_1,y_2$ of $L_\delta$.  This value is the same for every such basis of the plane they
+span.  Each plane contains $12$ ordered pairs of minimal vectors with inner product $\mu/2$, so
+$P(\delta)\le|\Min L_\delta|\,C(d;\mu,\mu)/12$, and the $|\Min L_\delta|=2k(\delta)$ add up to at most
+$2\#T_\mu$.
 \end{proof}
 
 Restricted to the diagonal, the class version is also a modular form of weight $2d$, so the linear
@@ -1078,12 +1124,13 @@ programme applies to it unchanged.  We ran both versions with the counts of Theo
 allowing every configuration of prime ideals (\file{src/zd\_nonprincipal.py},
 \file{results/etype/zd\_nonprincipal.txt}).  For this we computed the classical counts $c_k(12)$,
 $k\le12$ (\file{results/etype/psd\_counts.txt}).  Table~\ref{tab:explicit} lists the smaller of the two
-bounds for $|\Delta_K|^{1/d}$.  Proposition~\ref{prop:sharp} improves
-the first version by a factor between $4.7$ and $12.7$ in the degrees with $r_d=2$.  For $r_d\ge3$ the
-factor is between $1.4$ and $5.5$ at $E=1.5$, for example from $491$ to $238$ for $d=43$, and it
-falls to $1$ for the largest $E$ with counts available.  For
-$d=16$ and $E=1.5$ the term with $\mu=2$, $\ell=3$ is about $11$ times the main term $\#T_3X_3$, because
-of the crude bound $A_{\mu\ell}\le\#T_\ell$.  The coefficient $a_1$ was not the loss: bounding
+bounds for $|\Delta_K|^{1/d}$.  Proposition~\ref{prop:sharp} with Lemma~\ref{lem:cross} improves
+the first version by a factor between $5.8$ and $12.7$ in the degrees with $r_d=2$, and by up to $10.6$
+in the others; for example the bound for $d=16$ and $E=4$ drops from $5203$ to $507$.  Lemma~\ref{lem:cross}
+matters most for $12\le d\le30$: for $d=16$ and $E=1.5$ the cross term $\mu=2$, $\ell=3$ was about $11$
+times the main term $\#T_3X_3$ with the bound $A_{23}\le\#T_3$, and the lemma replaces $\#T_3\approx1.2\cdot10^5$
+by $C(16;2,3)/2+C(16;2,2)/6\approx2658$.  For $d\ge36$ the lower bounds $f_2(d)$ are too close to $1$ for the
+lemma to apply, and nothing changes.  The coefficient $a_1$ was not the loss: bounding
 it by $\#T_1$ alone changes the first version by less than $0.3\%$.  Since $\N\mathfrak g\ge2$ in the
 non-principal case, $E\ge2^{2/d}$.
 
@@ -1095,21 +1142,22 @@ non-principal case, $E\ge2^{2/d}$.
 $d$ & $\rho_d$ & $E=1.5$ & $E=2$ & $E=3$ & $E=4$ & $E=5$ & $E=6$\\\hline
 $6$ & $8.01$ & $21.6$ $[31.9]$ & $39.0$ $[81.2]$ & $116$ $[558]$ & $322$ $[3121]$ & $838$ & $2067$\\
 $8$ & $11.11$ & $27.2$ $[37.4]$ & $45.8$ $[84.3]$ & $123$ $[492]$ & $312$ $[2964]$ & $762$ & $1797$\\
-$9$ & $12.69$ & $30.2$ $[40.3]$ & $49.5$ $[86.2]$ & $126$ $[456]$ & $306$ $[2604]$ & $718$ & $1639$\\
-$10$ & $14.28$ & $33.4$ $[43.6]$ & $53.2$ $[88.8]$ & $129$ $[428]$ & $302$ $[2275]$ & $683$ & $1508$\\
-$11$ & $15.88$ & $36.8$ $[47.0]$ & $57.2$ $[91.9]$ & $133$ $[406]$ & $299$ $[1999]$ & $654$ & $1398$\\
-$12$ & $17.50$ & $49.8$ $[96.2]$ & $169$ $[739]$ & $1194$ & $6662$ & & \\
-$13$ & $19.12$ & $44.1$ $[54.4]$ & $65.8$ $[99.1]$ & $142$ $[376]$ & $299$ $[1603]$ & $613$ & $1234$\\
-$16$ & $24.03$ & $51.1$ $[84.7]$ & $142$ $[452]$ & $751$ & $3729$ & & \\
-$20$ & $30.65$ & $97.7$ $[251]$ & $314$ $[1976]$ & $2241$ & & & \\
-$24$ & $37.32$ & $156$ $[593]$ & $552$ & & & & \\
-$30$ & $47.40$ & $212$ & $766$ & & & & \\
+$9$ & $12.69$ & $29.2$ $[40.3]$ & $49.5$ $[86.2]$ & $126$ $[456]$ & $306$ $[2604]$ & $718$ & $1639$\\
+$10$ & $14.28$ & $30.4$ $[43.6]$ & $53.2$ $[88.8]$ & $129$ $[428]$ & $302$ $[2275]$ & $683$ & $1508$\\
+$11$ & $15.88$ & $31.8$ $[46.5]$ & $57.2$ $[91.9]$ & $133$ $[406]$ & $299$ $[1999]$ & $654$ & $1398$\\
+$12$ & $17.50$ & $33.4$ $[47.6]$ & $66.7$ $[185]$ & $207$ & $629$ & & \\
+$13$ & $19.12$ & $34.3$ $[48.5]$ & $65.8$ $[99.1]$ & $142$ $[376]$ & $299$ $[1603]$ & $613$ & $1234$\\
+$16$ & $24.03$ & $38.4$ $[53.0]$ & $74.2$ $[167]$ & $197$ & $507$ & & \\
+$20$ & $30.65$ & $49.6$ $[96.3]$ & $90.2$ $[335]$ & $423$ & & & \\
+$24$ & $37.32$ & $73.1$ $[145]$ & $186$ & & & & \\
+$30$ & $47.40$ & $110$ & $323$ & & & & \\
 $43$ & $69.42$ & $238$ & & & & &
 \end{tabular}
 \end{table}
 
 So the non-principal case is finite and explicit whenever $\eta(K)$ is small and the lattice is
-$\Z^d$, but the bounds stay above $\rho_d$, and no field is excluded by them.  For $E=1.5$ the bound is between $2.1$ and $4.5$ times $\rho_d$ in all degrees of the table.  What remains is the growth of
+$\Z^d$, but the bounds stay above $\rho_d$, and no field is excluded by them.  For $E=1.5$ the classical bound is between $1.5$ and $4.8$ times $\rho_d$ for $6\le d\le43$, and it is
+closest to $\rho_d$ around $d=25$.  What remains is the growth of
 the counts $\sum_{t\le E\ell}\#\mathcal S_t(\Z^d)$ with $E$.  For the nonic fields of Section~\ref{sec:T2}
 we checked Theorem~\ref{thm:denominator}\ref{it:den1} numerically: in all five,
 $(\mathfrak g,\Tr(\lambda xy))$ is unimodular, and it is $\Z^9$ for the conductors $133$ and $171$ and
@@ -1191,6 +1239,10 @@ $\Z^n$-lattice constellations for the Rayleigh fading channel, IEEE Trans. Infor
 J.~H. Conway, N.~J.~A. Sloane,
 \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Grundlehren Math. Wiss. 290,
 Springer, 1999.
+
+\bibitem[DGS]{DGS}
+P.~Delsarte, J.-M. Goethals, J.~J. Seidel, Spherical codes and designs, Geom. Dedicata 6 (1977),
+363--388.
 
 \bibitem[Ko]{Ko}
 C.~Ko, On the representation of a quadratic form as a sum of squares of linear forms,
