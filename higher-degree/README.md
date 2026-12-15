@@ -407,14 +407,18 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   (N) over O versus (N) over 𝔤, a local question: a representation κν = Q(v), v ∈ O^r, lies in 𝔤^r iff its
   reduction mod 𝔤 (always isotropic) vanishes.  For d ≤ 16 and d ≥ 34 a gap remains at E = 1 (AM–GM norm
   bound; Hermite floors near 1).  Problem 9.3 now asks for (N) over 𝔤 at traces ≤ 12.
-* **Condition (N) over a prime of degree one** (Theorem 8.15, Cor. 8.16; mode `glue`,
-  `results/etype/zd_nonprincipal_glue.txt`): if 𝔭 has degree 1 and norm p, 𝔭²𝔇 is principal and
-  (𝔭, Tr(λxy)) ≅ ℤ^d with orthonormal c_j, then a universal form gives (N) over 𝔭 for every twisted trace
-  ℓ < d/p.  Proof: write a representation as v = x₀e + w with x₀ ∉ 𝔭; if e ∉ pℤ^r, the glue is isotropic
-  (p | Q(e)), so each coordinate e_j = (a_j/p)e + w_j has Q(e_j) ≥ 1/p, where a_j ≢ 0 mod p because
-  c_j ∉ 𝔭² by condition (1.1) applied to λc_j² ∈ T₁; then ℓ ≥ d/p.  Consequences: T₁ = {λc_j²}, and for
-  17 ≤ d ≤ 33 **no classical universal ℤ-form when such a prime of norm 2 or 3 exists** (norm 5 also for
-  d = 21, 22, 23, 25, 31).  Open: classes without small primes of degree 1; d ≤ 16 and d ≥ 34 (E = 1 gap).
+* **Condition (N) over a prime ideal** (Theorem 8.15, Cor. 8.16; modes `glue`, `lstar`,
+  `results/etype/zd_nonprincipal_glue.txt`, `results/etype/zd_nonprincipal_lstar.txt`): let 𝔭 have degree f,
+  norm q = p^f, 𝔭²𝔇 = (κ), and (𝔭, Tr(λxy)) ≅ ℤ^d with orthonormal c_j.  The **glue code** C_𝔭 ⊆ F_p^d is the
+  image of O/𝔭 under x ↦ (p⟨x, c_j⟩ mod p)_j; it has dimension f (unimodularity) and no zero coordinate
+  (condition (1.1) applied to λc_j² ∈ T₁).  With w = its minimum weight and s = least support of a 2-dim
+  subcode, a universal form gives (N) over 𝔭 for every twisted trace ℓ < B(𝔭) = min(w/p, s/p²).  Proof: the glue
+  ē ∈ F_q ⊗ (ℤ/p)^r of a representation is isotropic; if it has tensor rank 1, every coordinate in the support
+  of its codeword costs ≥ 1/p (p | Q(z_j)); otherwise ≥ 1/p² on a support ≥ s.  Degree 1: w = d, B = d/p;
+  norm 4: s = d, B = min(w/2, d/4).  L*_d (least trace bound that excludes, via the LP): 4 for d = 17–23, 25;
+  6 for 24, 26–31; 7 for 32, 33; none ≤ 12 for d ≤ 16 or d ≥ 34.  **Cor. 8.16:** for 17 ≤ d ≤ 33, B(𝔭) > L*_d
+  rules out classical universal forms (degree 1 and norm 2 or 3 always; norm 5 for d = 21, 22, 23, 25, 31;
+  norm 4 if d ≠ 24 and w > 2L*_d, i.e. no column type of the code occupies d − 2L*_d or more coordinates).
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial

@@ -276,6 +276,24 @@ def glue_table():
             row.append(f"{p}:{v:.2f}" + ("*" if v <= rho * (1 + 1e-9) else ""))
         p_(f"{d:3d} rho_d={rho:6.2f} r_d={r}  " + "  ".join(row))
 
+def lstar_table():
+    """L*_d: the least L >= r_d such that condition (N) over g for all twisted traces <= L (counts with E = 1)
+    excludes classical forms (Corollary 8.16 of the notes: it suffices that B(p) > L*_d)."""
+    out = open('results/etype/zd_nonprincipal_lstar.txt', 'w')
+    def p_(t): print(t, flush=True); out.write(t + '\n')
+    p_("# L*_d = least L (r_d <= L <= 12) for which condition (N) over g at all twisted traces <= L excludes classical")
+    p_("# universal forms with (g, Tr(lambda xy)) = Z^d (src/zd_nonprincipal.py lstar); '-' if no L <= 12 suffices.")
+    orig = U_cls
+    for d in range(6, 44):
+        r = len(Z.rows(d)[0]); seq = Z.seq_box(d, [], [], []); rho = math.exp(Z.logL(d, [], [])); Ls = '-'
+        for L in range(r, 13):
+            globals()['U_cls'] = (lambda L_: (lambda mode, d_, l, D, s_, E: orig(mode, d_, l, D, s_, E) if l <= L_ else None))(L)
+            v = threshold_cls(1, d, seq, 1.0); globals()['U_cls'] = orig
+            if v <= rho * (1 + 1e-9): Ls = L; break
+        p_(f"{d:3d} r_d={r}  L*={Ls}")
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'lstar':
+    lstar_table(); sys.exit()
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'glue':
     glue_table(); sys.exit()
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'conditional':

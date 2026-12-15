@@ -83,9 +83,10 @@ The programme has four parts.
   $|\Delta_K|^{1/2}$ when no subfield has small discriminant (Proposition~\ref{prop:nmu}), and a
   universal form gives condition~(N) over a square root $\mathfrak g$ of the class of $\Dif^{-1}$ up to
   a denominator $\eta(K)$ (Theorem~\ref{thm:denominator}).  So only fields with large $\eta(K)$
-  remain (Corollary~\ref{cor:denominator}).  If $\mathfrak g$ can be taken prime of degree $1$ and norm $p$,
-  condition~(N) over $\mathfrak g$ holds for traces below $d/p$ (Theorem~\ref{thm:glue}); for $p\le3$ and
-  $17\le d\le33$ this excludes classical forms when the lattice is $\Z^d$ (Corollary~\ref{cor:glue}).
+  remain (Corollary~\ref{cor:denominator}).  If $\mathfrak g$ can be taken prime, condition~(N) over $\mathfrak g$ holds for traces below a
+  bound given by its glue code, $d/p$ in degree $1$ (Theorem~\ref{thm:glue}); for $17\le d\le33$ and a
+  prime of norm $2$ or $3$ this excludes classical forms when the lattice is $\Z^d$
+  (Corollary~\ref{cor:glue}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
@@ -1216,69 +1217,96 @@ replaces the mean of $\prod_j\sigma_j(\nu)$ over the trace simplex by its maximu
 $d^d(d-1)!/(2d-1)!$, that is $0.044$ for $d=9$ and $9\cdot10^{-5}$ for $d=25$), and for $d\ge34$ the
 Hermite floors $f_2(d)$ close to $1$, which make Lemma~\ref{lem:cross} inapplicable.
 
-\subsection*{Condition (N) over a prime of degree one}
+\subsection*{Condition (N) over a prime ideal}
 
-When the square-root class contains a prime ideal of degree $1$, condition~(N) over it follows from
-universality for all traces below $d/p$.  The point is that the glue between $\mathfrak g$ and $\OK$
-is isotropic, and condition~(1.1) spreads it over all coordinates.
+When the square-root class contains a prime ideal of small norm, condition~(N) over it follows from
+universality for all small traces.  The point is that the glue between $\p$ and $\OK$ is isotropic,
+and condition~(1.1) spreads it over the coordinates.
+
+Let $\p$ be a prime ideal of degree $f$ and norm $q=p^f$ such that $\p^2\Dif$ has a totally positive
+generator $\kappa$, put $\lambda=\kappa^{-1}$ and $\langle x,y\rangle=\Tr(\lambda xy)$, and assume that the
+unimodular lattice $(\p,\langle\,,\rangle)$ has an orthonormal basis $c_1,\dots,c_d$.  Since $p\OK\subseteq\p$,
+the numbers $\langle x,c_j\rangle$, $x\in\OK$, lie in $\frac1p\Z$, and
+$\Lambda_j(x)=p\langle x,c_j\rangle\bmod p$ is an $\F_p$-linear form on $\OK/\p=\F_q$.  The \emph{glue code}
+of $\p$ is the image $C_\p$ of $x\mapsto(\Lambda_1(x),\dots,\Lambda_d(x))$ in $\F_p^d$.  Let $w(\p)$ be its
+minimum weight, and $s(\p)$ the least size of the support of a two-dimensional subcode
+($s(\p)=\infty$ if $f=1$).  Put $B(\p)=\min(w(\p)/p,\,s(\p)/p^2)$.
 
 \begin{theorem}\label{thm:glue}
 Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form $Q$ of rank $r$,
-with $Q(x)=B(x,x)$, and let $\p$ be a prime ideal of degree $1$ and norm $p$ such that $\p^2\Dif$ is
-principal.  Let $\kappa$ and $\lambda$ be as in Theorem~\textup{\ref{thm:denominator}} for $\mathfrak g=\p$,
-and assume that $(\p,\Tr(\lambda xy))$ has an orthonormal basis $c_1,\dots,c_d$.
+with $Q(x)=B(x,x)$, and let $\p$ be as above.
 \begin{enumerate}[label=\textup{(\arabic*)}]
-\item\label{it:gl1} No $c_j$ lies in $\p^2$.
-\item\label{it:gl2} Let $\nu\in T_\ell$ with $\ell<d/p$.  Every $v\in\OK^r$ with $Q(v)=\kappa\nu$ lies in $\p^r$.
+\item\label{it:gl0} $C_\p$ has dimension $f$, and no coordinate vanishes on it.  In particular
+  $w(\p)=d$ and $B(\p)=d/p$ if $f=1$, and $s(\p)=d$ if $f=2$.
+\item\label{it:gl2} Let $\nu\in T_\ell$ with $\ell<B(\p)$.  Every $v\in\OK^r$ with $Q(v)=\kappa\nu$ lies in $\p^r$.
   Hence $\kappa\nu=c^tMc$ with $M$ positive semidefinite, integer-valued, integral if $Q$ is classical,
   and $\Tr M=\ell$.
 \end{enumerate}
-In particular $T_\ell\subseteq\lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d)\}$ for $\ell<d/p$, and
-$T_1=\{\lambda c_1^2,\dots,\lambda c_d^2\}$ if $p<d$.
+In particular $T_\ell\subseteq\lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d)\}$ for $\ell<B(\p)$, and
+$T_1=\{\lambda c_1^2,\dots,\lambda c_d^2\}$ if $B(\p)>1$.
 \end{theorem}
 
 \begin{proof}
-\ref{it:gl1} The elements $\nu_j=\lambda c_j^2$ lie in $T_1$, so $m(K)=1$.  We have
-$\nu_j\Dif=c_j^2\p^{-2}$.  If $c_j\in\p^2$, then $c_j\OK$ is a principal divisor of $\nu_j\Dif$ other than
-$\OK$, because $c_j\in\p$ is not a unit, and this contradicts condition~(1.1)
-(\file{notes/etype-zeta.pdf}, Lemma~3.1).
+\ref{it:gl0} If $\Lambda_j(x)=0$ for all $x$, then $\langle\OK,c_j\rangle\subseteq\Z$, so $\lambda c_j\in\OKd$
+and $c_j\in\lambda^{-1}\OKd=\p^2$.  The element $\nu_j=\lambda c_j^2$ lies in $T_1$, so $m(K)=1$, and
+$\nu_j\Dif=c_j^2\p^{-2}$ then has the principal divisor $c_j\OK\ne\OK$, against condition~(1.1)
+(\file{notes/etype-zeta.pdf}, Lemma~3.1).  If all $\Lambda_j(x)=0$, then $\langle x,c_j\rangle\in\Z$ for all
+$j$, so $x$ lies in the dual of the unimodular lattice $\p$, that is in $\p$.
 
-\ref{it:gl2} Write $\langle x,y\rangle=\Tr(\lambda xy)$, and fix $x_0\in\OK\setminus\p$, so that
-$\OK=\Z x_0+\p$.  Since $px_0\in\p$, the numbers $\langle x_0,c_j\rangle$ lie in $\frac1p\Z$.  If
-$\langle x_0,c_j\rangle\in\Z$, then $\langle y,c_j\rangle\in\Z$ for all $y\in\OK$, so $\lambda c_j\in\OKd$ and
-$c_j\in\lambda^{-1}\OKd=\p^2$, which \ref{it:gl1} excludes.  So $a_j=p\langle x_0,c_j\rangle$ is prime to $p$
-for every $j$.  Write $v=x_0e+w$ with $e\in\Z^r$ and $w\in\p^r=\bigoplus_jc_j\Z^r$, say
-$w=\sum_jc_jw_j$.  Then $v=\sum_jc_je_j$ with $e_j=\frac{a_j}pe+w_j$, and
-\[
-  \ell=\Tr(\lambda Q(v))=\sum_{j,k}B(e_j,e_k)\langle c_j,c_k\rangle=\sum_jQ(e_j).
-\]
-Suppose $e\notin p\Z^r$.  The terms of $Q(v)-x_0^2Q(e)$ lie in $\p$, and $Q(v)=\kappa\nu\in\p^2$, so
-$Q(e)\in\p\cap\Z=p\Z$.  The vector $z_j=pe_j=a_je+pw_j$ is not in $p\Z^r$, and
-$Q(z_j)\equiv a_j^2Q(e)\equiv0\pmod p$, so $Q(z_j)\ge p$ and $Q(e_j)\ge1/p$.  Then $\ell\ge d/p$.  Hence
-$e\in p\Z^r$, so $x_0e\in\p^r$ and $v\in\p^r$, and then all $e_j\in\Z^r$, $\kappa\nu=\sum B(e_j,e_k)c_jc_k$ and
-$\Tr M=\sum_jQ(e_j)=\ell$.  Finally $\mathcal S_1(\Z^d)$ consists of the matrices $E_{jj}$.
+\ref{it:gl2} Choose $x_1,\dots,x_f\in\OK$ whose residues $\varepsilon_i$ form an $\F_p$-basis of $\F_q$, so
+that $\OK=\sum_i\Z x_i+\p$, and write $v=\sum_ix_ie_i+\sum_jc_jw_j$ with $e_i,w_j\in\Z^r$.  Put
+$\bar e=\sum_i\varepsilon_i\otimes\bar e_i\in\F_q\otimes(\Z/p)^r$; then $v\in\p^r$ if and only if $\bar e=0$.
+The coordinates of $v$ in the basis $c$ are $e_j=\sum_i\langle x_i,c_j\rangle e_i+w_j$, and as in the case
+of an orthonormal basis $\ell=\Tr(\lambda Q(v))=\sum_jQ(e_j)$.  The vector $z_j=pe_j\in\Z^r$ reduces to
+$(\Lambda_j\otimes1)(\bar e)$ modulo $p$.  The terms of $Q(v)-Q(\sum_ix_ie_i)$ lie in $\p$, and
+$Q(v)=\kappa\nu\in\p^2$, so $\bar e$ is isotropic for $Q$ over $\F_q$.
+
+Suppose $\bar e\ne0$, and write $\bar e=\sum_{k=1}^t y_k\otimes u_k$ with $t$ minimal, so that the
+$y_k\in\F_q$ and the $u_k\in(\Z/p)^r$ are linearly independent over $\F_p$.  Then
+$\bar z_j=\sum_k\Lambda_j(y_k)u_k$ is nonzero exactly for $j$ in the support of the subcode spanned by
+the images of the $y_k$.  For such $j$ we have $z_j\ne0$, hence $Q(z_j)\ge1$ and $Q(e_j)\ge1/p^2$.  If $t\ge2$
+this gives $\ell\ge s(\p)/p^2$.  If $t=1$, then $\bar e=y_1\otimes u_1$ and isotropy gives
+$y_1^2Q(u_1)=0$, so $p\mid Q(u_1)$ and $Q(z_j)\equiv\Lambda_j(y_1)^2Q(u_1)\equiv0\pmod p$; then
+$Q(z_j)\ge p$ and $Q(e_j)\ge1/p$ for the at least $w(\p)$ indices $j$ with $\Lambda_j(y_1)\ne0$, so
+$\ell\ge w(\p)/p$.  Hence $\ell<B(\p)$ forces $\bar e=0$, so $v\in\p^r$, all $e_j\in\Z^r$, and
+$\kappa\nu=\sum_{j,k}B(e_j,e_k)c_jc_k$ with $\Tr M=\sum_jQ(e_j)=\ell$.  Finally $\mathcal S_1(\Z^d)$ consists of
+the matrices $E_{jj}$.
 \end{proof}
 
+For $f=1$ the code is spanned by one vector without zero coordinates, which is where
+condition~(1.1) enters.  For $f\ge2$ it can have words of small weight, and then $w(\p)$ is the limit.
+
 \begin{corollary}\label{cor:glue}
-Let $K$ be a totally real field of degree $17\le d\le33$ with non-principal codifferent.  Suppose
-that a prime ideal $\p$ of degree $1$ and norm $p\in\{2,3\}$ is such that $\p^2\Dif$ has a totally
-positive generator $\kappa$ and $(\p,\Tr(\kappa^{-1}xy))\cong\Z^d$.  Then $K$ admits no classical universal
-$\Z$-form.  The same holds for $p=5$ when $d\in\{21,22,23,25,31\}$.
+Let $K$ be a totally real field of degree $17\le d\le33$ with non-principal codifferent, let $\p$ be a
+prime ideal as above, and let $L^*_d$ be the number in the table below.  If $B(\p)>L^*_d$, then $K$
+admits no classical universal $\Z$-form.
+\[
+\begin{array}{c|ccc}
+d & 17\text{--}23,\ 25 & 24,\ 26\text{--}31 & 32,\ 33\\\hline
+L^*_d & 4 & 6 & 7
+\end{array}
+\]
+In particular this holds if $\p$ has degree $1$ and norm $p\in\{2,3\}$, or norm $5$ and
+$d\in\{21,22,23,25,31\}$, and if $\p$ has norm $4$, $d\ne24$ and $w(\p)>2L^*_d$.
 \end{corollary}
 
 \begin{proof}
-By Theorem~\ref{thm:glue}, the hypothesis of Corollary~\ref{cor:conditional} holds for all traces
-$\ell\le L=\min(12,\lceil d/p\rceil-1)$, and $L\ge r_d$ in the cases listed.  With these counts the linear
-programme gives the upper bound $\rho_d$ for $|\Delta_K|^{1/d}$, as in the proof of
-Corollary~\ref{cor:conditional}.  The computation is in \file{src/zd\_nonprincipal.py}, mode
-\texttt{glue}, with output in \file{results/etype/zd\_nonprincipal\_glue.txt}.
+$L^*_d$ is the least $L\ge r_d$ such that the linear programme of Corollary~\ref{cor:conditional}, with
+condition~(N) over $\p$ for all traces $\ell\le L$, gives the upper bound $\rho_d$; more constraints only
+lower the bound, so every larger $L$ works too.  If $B(\p)>L^*_d$, Theorem~\ref{thm:glue} supplies this
+condition for $L=L^*_d$.  For degree $1$, $B(\p)=d/p$; for norm $4$, $B(\p)=\min(w(\p)/2,d/4)$, and
+$d/4>L^*_d$ except for $d=24$.  The computation is in \file{src/zd\_nonprincipal.py}, modes
+\texttt{lstar} and \texttt{glue}, with outputs \file{zd\_nonprincipal\_lstar.txt} and
+\file{zd\_nonprincipal\_glue.txt} in \file{results/etype}.
 \end{proof}
 
-The hypotheses concern one prime ideal of small norm and the isometry class of one unimodular
-lattice; no list of fields is needed.  The lattice depends only on the class of $\p$.  A totally
-positive generator of $\p^2\Dif$ exists whenever $K$ has units of every signature, which a universal
-form forces.  For $d\le16$ and $d\ge34$ the corollary gives nothing, because even with $E=1$ the bound
-stays above $\rho_d$; for $d=16$ it is $24.18$ against $24.03$.
+The hypotheses concern one prime ideal and the isometry class of one unimodular lattice; no list of
+fields is needed.  The lattice depends only on the class of $\p$, and a totally positive generator of
+$\p^2\Dif$ exists whenever $K$ has units of every signature, which a universal form forces.  For
+$d\le16$ and $d\ge34$ no $L\le12$ suffices, because even with $E=1$ the bound stays above $\rho_d$; for
+$d=16$ it is $24.18$ against $24.03$.  For $f\ge2$ the theorem needs the glue code to have no light
+words: for norm $4$ the three nonzero words have weights $d-n_i$, where $n_1,n_2,n_3$ count the
+coordinates on which $\Lambda_j$ takes each of its three possible values, so $w(\p)=d-\max_in_i$.
 
 \subsection*{Nonic abelian fields}
 
@@ -1324,9 +1352,10 @@ In the non-principal case, prove condition (N) over an integral ideal $\mathfrak
 the totally positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$, that is, exclude
 representations all of whose reductions modulo $\mathfrak g$ are nonzero isotropic vectors.  By
 Corollary~\ref{cor:conditional} this settles classical forms for $17\le d\le33$ when the lattice is
-$\Z^d$.  Theorem~\ref{thm:glue} does this when the class of $\mathfrak g$ contains a prime of degree $1$
-and small norm (Corollary~\ref{cor:glue}); the open cases are classes whose primes of small norm have
-degree at least $2$ or norm at least $5$, and the extension of Theorem~\ref{thm:glue} to such primes.  Alternatively, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
+$\Z^d$.  Theorem~\ref{thm:glue} does this when the class of $\mathfrak g$ contains a prime ideal $\p$ with
+$B(\p)>L^*_d$ (Corollary~\ref{cor:glue}).  Open are classes without such a prime, in particular those
+whose small primes have degree at least $2$ and a glue code with light words, and composite
+$\mathfrak g$.  Alternatively, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
 Theorem~\ref{thm:denominator} in terms of $d$, or prove condition (N) with respect to the ideal
 $\mathfrak b$ of Section~\ref{sec:nonprincipal} for the totally positive $\beta\in\mathfrak b^2$ with
 $\Tr(\lambda\beta)\le r_d$; by Corollary~\ref{cor:denominator} each of these gives finiteness.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of
