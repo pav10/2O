@@ -366,11 +366,21 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   cone at 1 of conv O⁺, a fundamental domain for U⁺, since the vertices of conv O⁺ are the totally
   positive units).  Sharp in order of magnitude; recovers Cor. 3.2 in the principal case.  Exact form for
   r_d = 2, m(K) = 1 (not implemented).  Theorem 5.2 (P = ∅) holds for (𝔟, Tr(λxy)) ≅ ℤ^d.
+* **Size of n_μ** (Lemma 8.5, Cor. 8.6, Prop. 8.7; `src/selfmin_box.gp`, `results/etype/selfmin_box.txt`):
+  with V(K) = min Var(x) over x ∈ O∖ℤ, the trace-zero codifferent has covering radius ≤ (d−1)^{3/2}/(2√(dV))
+  (Banaszczyk).  Hence V(K) > (d−1)⁴/4 forces m(K) = 1 (and 2 irreducible for universal fields).  Under a
+  universal form every δ ∈ O^∨ of trace μ with |dσ_j(δ)/μ − 1| ≤ 1/9 is strictly self-minimal (KY1 Lemma 4.6,
+  Cor. 4.5 and Schinzel's bound for units), so n_μ ≥ κ_{d−1}(μ/18d)^{d−1}|Δ|^{1/2}/√d once V(K) ≥ 81d(d−1)³/μ²;
+  with #T_μ ≪ |Δ|^{1/2} this makes n_μ of exact order |Δ|^{1/2}.  So "n_μ = o(|Δ|^{1/2})" is the theorem in
+  disguise, not a reduction; the missing input is condition (N) over 𝔟.  Cubic check: 13, 266, 736, 1356
+  box points against volume/covolume 14.3, 260.3, 736.2, 1352.5, all self-minimal.  Thresholds are
+  astronomical (d = 9: |Δ| > 10^213 for primitive fields).
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
   x³−8x²+15x−7, conductor 19, or 2−ζ₉−ζ₉⁻¹), confirmed at every conjugate.  With Prop. 7.1, none of the
   50 abelian fields of degree 9, 10, 11, 13 and conductor ≤ 200 has a universal ℤ-form.
 * **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms and classical 9 ≤ d ≤ 15 (half-integral counts);
-  the non-principal case: condition (N) over the Hecke square root 𝔟 of the codifferent class, or
-  n_μ = o(|Δ|^{1/2}) (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible).
+  the non-principal case: condition (N) over the Hecke square root 𝔟 of the codifferent class, for
+  elements of twisted trace ≤ r_d (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible);
+  bounding n_μ is equivalent to the conclusion for fields with large V(K).

@@ -79,7 +79,9 @@ The programme has four parts.
 \item If $\OKd$ is not principal, the sets $T_\ell$ are not values of the form, and a different
   argument is needed.  Siegel's formula for the class of $\Dif$ reduces this case to counting the
   self-minimal elements of $\OKd$ (Proposition~\ref{prop:selfmin}), and a reducible $2$ forces
-  $m(K)\ge2$ (Corollary~\ref{cor:length}).
+  $m(K)\ge2$ (Corollary~\ref{cor:length}).  The number of self-minimal elements is of exact order
+  $|\Delta_K|^{1/2}$ when no subfield has small discriminant (Proposition~\ref{prop:nmu}), so what is
+  missing is condition~(N) over a square root of the class of $\Dif$.
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
@@ -793,8 +795,8 @@ vertex $1$ is a fundamental domain for the action of $U^+$ on the positive ortha
 elements are the points of $\OKd$ in $N$, and $n_\mu$ is the number of points of trace $\mu$, up to
 identifications on the boundary of $N$.  Heuristically this number is about
 $\mathrm{vol}_{d-1}(N\cap\{\Tr=\mu\})\,|\Delta_K|^{1/2}/\sqrt d$, which is of the same order as the left side
-of the proposition.  The reduction is therefore sharp in order of magnitude, and it can succeed only
-if a universal form makes $\OKd\cap N$ sparse, as condition~(N) does in the principal case.
+of the proposition, and Proposition~\ref{prop:nmu} below makes this rigorous for fields with large
+$V(K)$.
 
 The same argument gives an exact identity when $r_d=2$ and $m(K)=1$.  For $\nu\in T_1$ the lattice
 $L_\nu$ is $\Z^{k(\nu)}\perp L_0$ with $\min L_0\ge2$, and the proof of Proposition~\ref{prop:T2} shows
@@ -811,6 +813,112 @@ In the principal case it is a variant of Proposition~\ref{prop:T2} with $\zeta(2
 of $\zeta_K(2)$.  For a non-principal field it is a test in the same spirit, but it needs $T_1$ and $T_2^{\mathrm{sm}}$, and we have not
 implemented it: for the nonic fields below, $T_1$ alone is cut out of about $10^7$ points of a ball in the
 trace-$1$ slice of $\OKd$.
+
+\subsection*{The size of the numbers \texorpdfstring{$n_\mu$}{n\_mu}}
+
+The numbers $n_\mu$ cannot be bounded without using a universal form, and in fact a universal form
+makes them as large as the geometry of $\OKd$ allows.  For $x\in\OK$ put
+$\mathrm{Var}(x)=\frac1d\sum_j(\sigma_j(x)-\Tr x/d)^2$, and let $V(K)$ be the least value of
+$\mathrm{Var}(x)$ for $x\in\OK\setminus\Z$.  If $x$ generates a subfield $F$ of degree $e>1$, the
+inequality of arithmetic and geometric means applied to the $\binom e2$ squared differences of the
+conjugates of $x$ gives $\mathrm{Var}(x)\ge\frac{e-1}{2e}|\Delta_F|^{2/(e(e-1))}$.  So $V(K)$ is small
+only if $K$ has a subfield $F\ne\Q$ of small discriminant, possibly $K$ itself.
+
+\begin{lemma}\label{lem:cover}
+Let $K$ be a totally real field of degree $d\ge2$, let $H$ be the hyperplane $\Tr=0$ in $\R^d$, and let
+$\Lambda_0=\OKd\cap H$.  Then $\Lambda_0$ has covolume $\sqrt d\,|\Delta_K|^{-1/2}$ in $H$, every
+slice $\{\nu\in\OKd:\Tr\nu=\mu\}$, $\mu\in\Z$, is a translate of $\Lambda_0$, and the covering radius of
+$\Lambda_0$ is at most $(d-1)^{3/2}/(2\sqrt{d\,V(K)})$.
+\end{lemma}
+
+\begin{proof}
+The first two claims are in \file{notes/etype-zeta.pdf}, Section~4, where $\Lambda_0$ is called $L_K$;
+its dual lattice in $H$ is the orthogonal projection of $\OK$ to $H$.  The projection of $x$ has
+squared length $d\,\mathrm{Var}(x)$, and it vanishes only for $x\in\Z$, so the first minimum of the
+dual is $\sqrt{d\,V(K)}$.  By Banaszczyk's transference theorem \cite{Ba} the last successive minimum
+of $\Lambda_0$ is at most $(d-1)/\sqrt{d\,V(K)}$, and the covering radius of a lattice of rank $n$ is
+at most $\frac{\sqrt n}2$ times its last successive minimum.
+\end{proof}
+
+\begin{corollary}\label{cor:m1}
+Let $K$ be a totally real field of degree $d\ge2$ with $V(K)>(d-1)^4/4$.  Then $m(K)=1$.  If moreover
+$d\le43$ and $K$ admits a universal $\Z$-form, then $2$ is irreducible in $\OK$.
+\end{corollary}
+
+\begin{proof}
+The open simplex $\{\nu\succ0,\ \Tr\nu=1\}$ contains the ball of radius $1/\sqrt{d(d-1)}$ in its
+hyperplane about its centre, and by Lemma~\ref{lem:cover} the covering radius of the slice is smaller.
+So $T_1\ne\emptyset$.  The second claim is Corollary~\ref{cor:length}.
+\end{proof}
+
+\begin{proposition}\label{prop:nmu}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, and let $\mu\ge1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:box} If $\delta\in\OKd$ satisfies $\Tr\delta=\mu$ and $|d\sigma_j(\delta)/\mu-1|\le\frac19$
+  for all $j$, then $\Tr(\delta\beta)>\mu$ for every $\beta\in\OK^+\setminus\{1\}$.  In particular
+  $\delta$ is self-minimal, and it is the only self-minimal element of trace $\mu$ in its orbit
+  under $U^+$.
+\item\label{it:lowern} If $V(K)\ge81d(d-1)^3/\mu^2$, then
+  \[
+    n_\mu\ \ge\ \#\{\delta\text{ as in \ref{it:box}}\}\ \ge\ \frac{\kappa_{d-1}}{\sqrt d}\Bigl(\frac\mu{18d}\Bigr)^{d-1}|\Delta_K|^{1/2},
+  \]
+  where $\kappa_{d-1}$ is the volume of the unit ball in $\R^{d-1}$.
+\end{enumerate}
+Conversely $n_\mu\le\#T_\mu\le c_{d,\mu}|\Delta_K|^{1/2}$ for every totally real field, with
+$c_{d,\mu}$ depending only on $d$ and $\mu$ (\file{notes/etype-zeta.pdf}, Lemma~4.2).
+\end{proposition}
+
+\begin{proof}
+\ref{it:box} By \cite[Lemma~4.6]{KY1} the minimum of $\Tr(\delta\,\cdot)$ on $\OK^+$ is attained only
+at units, so it suffices to show $\Tr(\delta\varepsilon)>\Tr\delta$ for $\varepsilon\in U^+\setminus\{1\}$.
+By \cite[Corollary~4.5]{KY1}, $\varepsilon=u^2$ with a unit $u\ne\pm1$.  Schinzel's theorem \cite{Sch}
+gives $\sum_j\log^+|\sigma_j(u)|\ge\frac d2\log\varphi$, $\varphi=\frac{1+\sqrt5}2$, so
+$t_j=\log\sigma_j(\varepsilon)$ satisfy $\sum_jt_j=0$ and $S=\sum_{t_j>0}t_j\ge d\log\varphi$.  The
+function $h(t)=e^t-1-t$ is convex and non-negative, $h(0)=0$, and $h(t)/t$ increases for $t>0$.  Hence
+\[
+  \sum_j(\sigma_j(\varepsilon)-1)=\sum_jh(t_j)\ge d\,h(S/d)\ge cS,\qquad
+  c=\frac{h(\log\varphi)}{\log\varphi}=\frac{\varphi-1-\log\varphi}{\log\varphi}>0.284,
+\]
+and $\sum_j|\sigma_j(\varepsilon)-1|\le\sum_j(h(t_j)+|t_j|)=\sum_jh(t_j)+2S$.  So
+$\sum_j(\sigma_j(\varepsilon)-1)\ge\frac c{c+2}\sum_j|\sigma_j(\varepsilon)-1|$ with
+$\frac c{c+2}>0.124$.  Writing $\sigma_j(\delta)=\frac\mu d(1+\eta_j)$ with $|\eta_j|\le\frac19$, we get
+$\Tr(\delta\varepsilon)-\Tr\delta=\frac\mu d\sum_j(1+\eta_j)(\sigma_j(\varepsilon)-1)>0$.
+
+\ref{it:lowern} The elements of \ref{it:box} lie in distinct orbits.  The set of \ref{it:box}
+contains the ball $B$ of radius $r=\mu/(9d)$ about $\frac\mu d(1,\dots,1)$ in the slice $\Tr=\mu$, and
+by Lemma~\ref{lem:cover} and the hypothesis the covering radius of the slice is at most $r/2$.  Every
+point of the concentric ball $B'$ of radius $r/2$ lies within $r/2$ of a point of $\OKd$, which then
+lies in $B$.  So the Voronoi cells of the points of $\OKd\cap B$ cover $B'$, and
+$\#(\OKd\cap B)\ge\kappa_{d-1}(r/2)^{d-1}/(\sqrt d\,|\Delta_K|^{-1/2})$.
+\end{proof}
+
+Only \ref{it:box} uses the universal form, through \cite[Lemma~4.6 and Corollary~4.5]{KY1}.  The
+lower bound for $\#(\OKd\cap B)$ in \ref{it:lowern} holds for every field with $V(K)\ge81d(d-1)^3/\mu^2$,
+and these elements lie in $T_\mu$.  The constant $\frac19$ is far from sharp: over the units of small
+height in the fields we tried (degrees $2$ to $9$), the ratio
+$\sum_j(\sigma_j(\varepsilon)-1)/\sum_j|\sigma_j(\varepsilon)-1|$ is never below $0.447$, its value for
+$\varphi^2$ in $\Q(\sqrt5)$.  The count itself follows the volume closely.  In four cubic fields
+with discriminants from $1.2\cdot10^7$ to $1.1\cdot10^{11}$, the boxes of \ref{it:box} for $\mu=1$
+contain $13$, $266$, $736$ and $1356$ points of $\OKd$, against $14.3$, $260.3$, $736.2$ and $1352.5$
+for volume over covolume, and all of them are self-minimal, although none of these fields has a
+universal form (\file{src/selfmin\_box.gp}, \file{results/etype/selfmin\_box.txt}).
+
+The proposition settles the question of Problem~\ref{pr:nonprincipal} as it was first posed.  For
+fields with $V(K)\ge81d(d-1)^3$, the numbers $n_\mu$ are of exact order $|\Delta_K|^{1/2}$, with
+constants depending only on $d$ and $\mu$.  A bound $n_\mu=o(|\Delta_K|^{1/2})$ for universal fields
+would therefore bound $|\Delta_K|$ through \ref{it:lowern} alone, without Siegel's formula: it is the
+conclusion we want in another form, not a step towards it.  The same applies to every bound on
+$\#T_\mu$.  In the principal case the bound comes from condition~(N) for the single lattice $L$,
+which places all of $T_\mu$ inside $\delta_0\{\omega^tM\omega:M\in\mathcal S_\mu(L)\}$.  In the
+non-principal case the corresponding statement is condition~(N) over $\mathfrak b$: it gives
+$\#T_\mu\le\#\mathcal S_\mu(L_{\mathfrak b})$ for $L_{\mathfrak b}=(\mathfrak b,\Tr(\lambda xy))$, and then
+\ref{it:lowern} bounds $|\Delta_K|$ whenever $V(K)$ is large.  The thresholds are far outside the
+range of computation.  For $d=9$ and $\mu=1$, the condition $V(K)\ge81d(d-1)^3$ holds for a field
+without proper subfields once $\frac49|\Delta_K|^{1/36}\ge373248$, that is $|\Delta_K|>10^{213}$, and
+Corollary~\ref{cor:m1} needs $|\Delta_K|>10^{121}$.  Fields with small $V(K)$ have a subfield $F$ of
+small discriminant, and then $\Tr_{K/F}$ maps the self-minimal elements of $\OKd$ of trace $\mu$ to
+self-minimal elements of $\mathcal O_F^\vee$ of the same trace, since
+$\Tr_F(\Tr_{K/F}(\delta)\beta)=\Tr_K(\delta\beta)$ for $\beta\in\mathcal O_F^+$.
 
 \subsection*{The lower bound for ideal lattices}
 
@@ -864,9 +972,11 @@ and applies to every $L$.
 
 \begin{problem}\label{pr:nonprincipal}
 In the non-principal case, prove condition (N) with respect to the ideal $\mathfrak b$ of
-Section~\ref{sec:nonprincipal}, or show that the numbers $n_\mu$, $\mu\le r_d$, of
-Proposition~\ref{prop:selfmin} are of smaller order than $|\Delta_K|^{1/2}$.  When $r_d=2$ it suffices
-to do this for fields with $m(K)=1$, in which $2$ is irreducible (Corollary~\ref{cor:length}).
+Section~\ref{sec:nonprincipal}, at least for the totally positive $\beta\in\mathfrak b^2$ with
+$\Tr(\lambda\beta)\le r_d$.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of
+Proposition~\ref{prop:selfmin} is equivalent to the conclusion for fields with large $V(K)$, so it is
+not an easier target.  When $r_d=2$ it suffices to treat fields with $m(K)=1$, in which $2$ is
+irreducible (Corollary~\ref{cor:length}).
 \end{problem}
 
 Problem~\ref{pr:nonprincipal} is the heart of the matter: it is the place where principality is used,
@@ -878,6 +988,10 @@ remark after Corollary~\ref{cor:finite} is a rare situation in large degree.
 \bibitem[Ar]{Ar}
 J.~V. Armitage, On a theorem of Hecke in number fields and function fields,
 Invent. Math. 2 (1967), 238--246.
+
+\bibitem[Ba]{Ba}
+W.~Banaszczyk, New bounds in some transference theorems in the geometry of numbers,
+Math. Ann. 296 (1993), 625--635.
 
 \bibitem[BOV]{BOV}
 E.~Bayer-Fluckiger, F.~Oggier, E.~Viterbo, New algebraic constructions of rotated
@@ -926,6 +1040,10 @@ B.-K. Oh, Universal $\Z$-lattices of minimal rank, Proc. Amer. Math. Soc. 128 (2
 \bibitem[RS]{RS}
 E.~M. Rains, N.~J.~A. Sloane, The shadow theory of modular and unimodular lattices,
 J. Number Theory 73 (1998), 359--389.
+
+\bibitem[Sch]{Sch}
+A.~Schinzel, On the product of the conjugates outside the unit circle of an algebraic number,
+Acta Arith. 24 (1973), 385--399.
 
 \bibitem[Sz]{Sz}
 G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. 23, Amer.
