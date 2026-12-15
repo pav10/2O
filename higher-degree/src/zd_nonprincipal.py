@@ -145,19 +145,31 @@ def Hbar2(seq, X):
         Pj *= mpf(seq[j]) / (seq[j] - 1); sj += mp.log(seq[j]); v = Pj / mp.e ** (sj / 2); best = max(best, v)
         if seq[j] > 2 and v < best * mpf(10) ** -6: break
     return mp.sqrt(X) * best
+def U_cls(mode, d, l, D, seq, E):
+    """Upper bound for S_l = sum_{delta in R} N(delta D) A_l(delta) (class of the different), or None.
+    The delta of trace mu contribute at most X_mu #T_mu A, with A = #T_mu for mu = l, A = I_d for (mu, l) = (1, 2)
+    and d <= 19 (Proposition 7.1 for L_delta), and A <= #T_l otherwise (alpha -> delta alpha is injective into T_l);
+    alternatively S_l <= #T_l X_l H'(X_l).  The smaller bound is returned."""
+    up = lambda x: Fr(int(ceil(x * (1 + mpf(10) ** -40))))
+    Ns = [NE(mode, d, m, E) for m in range(1, l + 1)]
+    if Ns[-1] is None: return None
+    X = lambda m: (mpf(m) / d) ** d * D
+    if X(l) < 1: return Fr(0)
+    b1 = Ns[-1] * X(l) * Hbar2(seq, X(l))
+    if any(n is None for n in Ns): return up(b1)
+    b2 = mpf(Ns[-1]) * X(l)
+    for m in range(1, l):
+        if X(m) < 1: continue
+        A = I2max(d, mode) if (m, l) == (1, 2) and d <= 19 else Ns[-1]
+        b2 += mpf(Ns[m - 1]) * A * X(m)
+    return up(min(b1, b2))
 def value_cls(mode, d, D, seq, E):
     R = Z.rows(d); r = len(R[0]); s = (-1) ** d
-    up = lambda x: Fr(int(ceil(x * (1 + mpf(10) ** -40))))
-    NEs = [NE(mode, d, l, E) for l in range(1, r + 1)]
-    if any(n is None for n in NEs): return None
-    Xs = [(mpf(l) / d) ** d * D for l in range(1, r + 1)]
     Us = []
     for l in range(1, r + 1):
-        X = Xs[l - 1]
-        if X < 1: Us.append(Fr(0)); continue
-        if l == 1: Us.append(up(NEs[0] * X))                                  # condition (1.1)
-        elif l == 2 and d <= 19: Us.append(up(NEs[0] * I2max(d, mode) * Xs[0] + NEs[1] * X))
-        else: Us.append(up(NEs[l - 1] * X * Hbar2(seq, X)))
+        u = U_cls(mode, d, l, D, seq, E)
+        if u is None: return None
+        Us.append(u)
     if all(u == 0 for u in Us): return Fr(0)
     keep = [j for j in range(r) if Us[j] > 0]
     c = [s * R[0][j] * Us[j] for j in keep]
@@ -167,10 +179,8 @@ def value_cls(mode, d, D, seq, E):
     for n in range(r + 1, Z.LMAX + 1):
         row = [R[n][j] * Us[j] for j in keep]
         A.append([-x for x in row]); b.append(Fr(0))
-        N_ = NE(mode, d, n, E)
-        if N_ is not None:
-            X = (mpf(n) / d) ** d * D
-            A.append(row); b.append(up(N_ * X * Hbar2(seq, X)) if X >= 1 else Fr(0))
+        u = U_cls(mode, d, n, D, seq, E)
+        if u is not None: A.append(row); b.append(u)
     return Z.simplex_max(c, A, b)
 def threshold_cls(mode, d, seq, E, rdmax=1e6):
     def ex(t):

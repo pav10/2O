@@ -386,13 +386,15 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
 * **Explicit bounds** (Theorem 8.10, Prop. 8.11, Table 2; `src/zd_nonprincipal.py`, `results/etype/zd_nonprincipal.txt`):
   if moreover (𝔤, Tr(λxy)) ≅ ℤ^d and g ∈ 𝔤 has max σ_j(g)² = E, then ν ↦ g²ν maps T_ℓ injectively to
   λ{cᵗMc : Tr M ≤ Eℓ}, so #T_ℓ ≤ Σ_{t≤Eℓ} #S_t(ℤ^d), m(K) = 1 and |Δ|^{1/d} ≥ ρ_d.  Prop. 8.11 uses Siegel's
-  formula for the class of 𝔇: S₁ ≤ #T₁X₁ (condition (1.1)), S₂ ≤ #T₁ I_d X₁ + #T₂X₂ (Prop. 7.1 for L_δ,
-  d ≤ 19; I₉ = 189, classical 121), no divisor factor for ℓ ≤ 2.  Both versions go into the exact LP of §6
-  (all prime configurations); the table lists the smaller bound.  E.g. classical, d = 9: |Δ|^{1/9} ≤ 30.2,
-  49.5, 126, 306, 718, 1639 for E = 1.5, 2, 3, 4, 5, 6 (first version: 169 … 18566).  In degrees with
-  r_d = 2 the gain is 4–13×; for r_d ≥ 3 nothing changes.  No exclusions: at E = 1.5 the bounds are
-  2.3–2.7× ρ_d.  The coefficient a₁ was not the loss (< 0.3%).  New classical counts c_k(12).
-  The nonic fields of conductor 133, 171 have (𝔤, Tr λxy) ≅ ℤ⁹ (189: ℤ ⊥ E₈); three have η = 6.285 → 1640.
+  formula for the class of 𝔇 via the pairs (δ, α) of Prop. 8.4: S_ℓ ≤ #T_ℓX_ℓ + Σ_{μ<ℓ} #T_μ A_{μℓ} X_μ with
+  A₁₂ = I_d (Prop. 7.1 for L_δ, d ≤ 19; I₉ = 189, classical 121) and A_{μℓ} = #T_ℓ otherwise (α ↦ δα is
+  injective), or S_ℓ ≤ #T_ℓ X_ℓ ∏(1−1/Np)⁻¹.  No divisor factor on the main terms.  The exact LP of §6 takes the
+  smaller of this and the all-classes version.  Classical, E = 1.5: |Δ|^{1/d} ≤ 30.2 (d = 9), 49.8 (12),
+  51.1 (16), 97.7 (20), 212 (30), 238 (43); d = 9 for E = 2…6: 49.5, 126, 306, 718, 1639.  Gain over the
+  first version 4.7–12.7× for r_d = 2, 1.4–5.5× at E = 1.5 for r_d ≥ 3.  No exclusions: 2.1–4.5× ρ_d at
+  E = 1.5.  For r_d ≥ 3 the cross terms μ = ℓ−1 dominate (d = 16: 11× the main term).  The coefficient a₁
+  was not the loss (< 0.3%).  New classical counts c_k(12).  The nonic fields of conductor 133, 171 have
+  (𝔤, Tr λxy) ≅ ℤ⁹ (189: ℤ ⊥ E₈); three have η = 6.285 → |Δ|^{1/9} ≤ 1640.
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
