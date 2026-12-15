@@ -1040,13 +1040,44 @@ $g^2\nu=\lambda c^tMc$, and $\Tr M=\Tr(g^2\nu)\le\max_j\sigma_j(g)^2\Tr\nu=E\ell
 since $g\ne0$.
 \end{proof}
 
-We fed these bounds into the linear programme of Section~\ref{sec:numbers}, with two changes
-(the script is \file{src/zd\_nonprincipal.py}, its output \file{results/etype/zd\_nonprincipal.txt}).  The
-coefficient $a_1$ is bounded like the others, since $\sigma(\nu\Dif)$ need not be $1$ for $\nu\in T_1$,
-and the divisor factor allows every configuration of prime ideals, since
-Lemma~\ref{lem:Zd}\ref{it:two} uses units.  For this we computed the classical counts $c_k(12)$,
-$k\le12$ (\file{results/etype/psd\_counts.txt}).  Table~\ref{tab:explicit} lists some of the resulting
-upper bounds for $|\Delta_K|^{1/d}$.  Since $\N\mathfrak g\ge2$ in the non-principal case, $E\ge2^{2/d}$.
+These counts can be fed into the linear programme of Section~\ref{sec:numbers}.  Siegel's formula
+summed over all classes, as used there, loses a divisor factor $H_K(X_\ell)$ for every coefficient, and
+in the ideal setting Lemma~\ref{lem:Zd}\ref{it:two} is not available, so every configuration of small
+prime ideals has to be allowed.  The class of the different does better.  Let $H'_K(X)$ be defined as
+$H_K(X)$ with $(1-1/\N\p)^{-1}$ in place of $1+1/\N\p$, put $X_\ell=(\ell/d)^d|\Delta_K|$, and let $I_d$
+be the largest number of elements of the set $I_2$ of Section~\ref{sec:T2} for an integral lattice
+$\Z^k\perp L_0$ of rank $d$ with $\min L_0\ge2$, the norm-$2$ vectors of $L_0$ forming a simply laced
+root system.  For example $I_9=189$, and $121$ for classical forms.
+
+\begin{proposition}\label{prop:sharp}
+Let $K$ be as in Theorem~\textup{\ref{thm:explicit}}, and let $S_\ell=\sum_{\nu\in T_\ell}a_{[\Dif]}(\nu)$ be
+the coefficients of Siegel's formula for the class of $\Dif$ (\file{notes/etype-zeta.pdf},
+Proposition~2.1).  Then $S_1\le\#T_1X_1$, and $S_\ell\le\#T_\ell X_\ell H'_K(X_\ell)$ for every $\ell$.  If
+$d\le19$, then also $S_2\le\#T_1I_dX_1+\#T_2X_2$.  The right side of the formula is at least
+$|\Delta_K|^{3/2}/(4\pi^2)^d$ in absolute value.
+\end{proposition}
+
+\begin{proof}
+By the proof of Proposition~\ref{prop:selfmin}, $S_\ell=\sum_{\delta\in R}\N(\delta\Dif)A_\ell(\delta)$
+with $\N(\delta\Dif)\le(\Tr\delta/d)^d|\Delta_K|$.  For $\ell=1$ only the $\delta$ of trace $1$ occur,
+with $A_1(\delta)=k(\delta)$, so $S_1=\sum_{\nu\in T_1}\N(\nu\Dif)$.  For $\ell=2$ the $\delta\in R$ of
+trace $1$ contribute $\N(\delta\Dif)\,\#I_2(\delta)$ by the proof of Proposition~\ref{prop:T2} applied to
+the integral lattice $L_\delta$, which needs $d\le19$, and there are at most $\#T_1$ of them.  The
+$\delta$ of trace $2$ contribute $\sum_{\nu\in T_2^{\mathrm{sm}}}\N(\nu\Dif)\le\#T_2X_2$.  In general
+$a_{[\Dif]}(\nu)\le\N(\nu\Dif)\sum_{\mathfrak a\mid\nu\Dif}\N\mathfrak a^{-1}$, and the last sum is at most
+$\prod_{\p\mid\nu\Dif}(1-1/\N\p)^{-1}$.  Finally $\zeta(2;[\OK])\ge1$.
+\end{proof}
+
+Restricted to the diagonal, the class version is also a modular form of weight $2d$, so the linear
+programme applies to it unchanged.  We ran both versions with the counts of Theorem~\ref{thm:explicit},
+allowing every configuration of prime ideals (\file{src/zd\_nonprincipal.py},
+\file{results/etype/zd\_nonprincipal.txt}).  For this we computed the classical counts $c_k(12)$,
+$k\le12$ (\file{results/etype/psd\_counts.txt}).  Table~\ref{tab:explicit} lists the smaller of the two
+bounds for $|\Delta_K|^{1/d}$.  In the degrees with $r_d=2$ Proposition~\ref{prop:sharp} improves the
+first version by a factor between $4$ and $13$.  For $r_d\ge3$ its top coefficient carries $H'_K$, and
+the version summed over all classes remains better.  The coefficient $a_1$ was not the loss: bounding
+it by $\#T_1$ alone changes the first version by less than $0.3\%$.  Since $\N\mathfrak g\ge2$ in the
+non-principal case, $E\ge2^{2/d}$.
 
 \begin{table}[ht]
 \centering
@@ -1054,11 +1085,12 @@ upper bounds for $|\Delta_K|^{1/d}$.  Since $\N\mathfrak g\ge2$ in the non-princ
 (all forms in brackets where the counts suffice); $\rho_d$ is the lower bound.}\label{tab:explicit}
 \begin{tabular}{rr|rrrrrr}
 $d$ & $\rho_d$ & $E=1.5$ & $E=2$ & $E=3$ & $E=4$ & $E=5$ & $E=6$\\\hline
-$6$ & $8.01$ & $142$ $[229]$ & $291$ $[697]$ & $1043$ $[6084]$ & $3270$ & $9468$ & $25483$\\
-$9$ & $12.69$ & $169$ $[283]$ & $357$ $[681]$ & $1056$ $[4631]$ & $2957$ & $7646$ & $18566$\\
-$10$ & $14.28$ & $178$ $[314]$ & $394$ $[712]$ & $1094$ $[4317]$ & $2909$ & $7195$ & $17211$\\
-$11$ & $15.88$ & $187$ $[325]$ & $414$ $[714]$ & $1115$ $[3985]$ & $2820$ & $6679$ & $15357$\\
-$13$ & $19.12$ & $208$ $[346]$ & $475$ $[762]$ & $1163$ $[3608]$ & $2761$ & $6188$ & $13298$\\
+$6$ & $8.01$ & $21.6$ $[31.9]$ & $39.0$ $[81.2]$ & $116$ $[558]$ & $322$ $[3121]$ & $838$ & $2067$\\
+$8$ & $11.11$ & $27.2$ $[37.4]$ & $45.8$ $[84.3]$ & $123$ $[492]$ & $312$ $[2964]$ & $762$ & $1797$\\
+$9$ & $12.69$ & $30.2$ $[40.3]$ & $49.5$ $[86.2]$ & $126$ $[456]$ & $306$ $[2604]$ & $718$ & $1639$\\
+$10$ & $14.28$ & $33.4$ $[43.6]$ & $53.2$ $[88.8]$ & $129$ $[428]$ & $302$ $[2275]$ & $683$ & $1508$\\
+$11$ & $15.88$ & $36.8$ $[47.0]$ & $57.2$ $[91.9]$ & $133$ $[406]$ & $299$ $[1999]$ & $654$ & $1398$\\
+$13$ & $19.12$ & $44.1$ $[54.4]$ & $65.8$ $[99.1]$ & $142$ $[376]$ & $299$ $[1603]$ & $613$ & $1234$\\
 $16$ & $24.03$ & $251$ $[385]$ & $570$ $[1470]$ & $1795$ & $5203$ & & \\
 $20$ & $30.65$ & $322$ $[777]$ & $699$ $[2712]$ & $2517$ & & & \\
 $30$ & $47.40$ & $423$ & $951$ & & & & \\
@@ -1067,14 +1099,14 @@ $43$ & $69.42$ & $491$ & & & & &
 \end{table}
 
 So the non-principal case is finite and explicit whenever $\eta(K)$ is small and the lattice is
-$\Z^d$, but the bounds are far above $\rho_d$, and no field is excluded by them.  Even for $E=1.5$ the
-bound is between $7$ and $18$ times $\rho_d$.  Compared with Table~\ref{tab:model}, the losses are the coefficient
-$a_1$ and the growth of the counts with $E$.  For
-the nonic fields of Section~\ref{sec:T2} we checked Theorem~\ref{thm:denominator}\ref{it:den1}
-numerically: in all five, $(\mathfrak g,\Tr(\lambda xy))$ is unimodular, and it is $\Z^9$ for the
-conductors $133$ and $171$ and $\Z\perp E_8$ for the conductor $189$ (\file{src/nK.gp}).  Three of the
-first four have $\eta(K)=6.285\ldots$, so a classical universal form would give
-$|\Delta_K|^{1/9}\le18567$, against the actual values $50.1$ and $59.3$.
+$\Z^d$, but the bounds stay above $\rho_d$, and no field is excluded by them.  In the degrees with
+$r_d=2$ and $E=1.5$ the bound is between $2.3$ and $2.7$ times $\rho_d$.  What remains is the growth of
+the counts $\sum_{t\le E\ell}\#\mathcal S_t(\Z^d)$ with $E$.  For the nonic fields of Section~\ref{sec:T2}
+we checked Theorem~\ref{thm:denominator}\ref{it:den1} numerically: in all five,
+$(\mathfrak g,\Tr(\lambda xy))$ is unimodular, and it is $\Z^9$ for the conductors $133$ and $171$ and
+$\Z\perp E_8$ for the conductor $189$ (\file{src/nK.gp}).  Three of the first four have
+$\eta(K)=6.285\ldots$, so a classical universal form would give $|\Delta_K|^{1/9}\le1640$, against the
+actual values $50.1$ and $59.3$.
 
 \subsection*{Nonic abelian fields}
 

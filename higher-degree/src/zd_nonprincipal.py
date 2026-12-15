@@ -54,23 +54,148 @@ def excluded(mode, d, t, seq, E):
     if v is None: return None
     return mpf(v.numerator) / v.denominator < D ** mpf(1.5) / (4 * mpi ** 2) ** d
 
+def rd_floor(d):
+    """Below max(d, rho_d) nothing needs checking: rho_d is the lower bound, and X_1 >= 1 there, so every X_l >= 1 and
+    the bound is monotone in |Delta| (X H(X) / X^{1/2} nonincreasing)."""
+    return max(d, math.exp(Z.logL(d, [], [])))
 def threshold(mode, d, seq, E, rdmax=1e6):
-    lo, hi = 0.0, d * math.log(rdmax)
+    lo, hi = d * math.log(rd_floor(d)), d * math.log(rdmax)
     ex = excluded(mode, d, hi, seq, E)
     if ex is None: return None
     if not ex: return float('inf')
+    if excluded(mode, d, lo, seq, E): return math.exp(lo / d)
     for _ in range(40):
         mid = (lo + hi) / 2
         if excluded(mode, d, mid, seq, E): hi = mid
         else: lo = mid
     return math.exp(hi / d)
 
+# ---------- congruences for ideal lattices and covering over the numbers of small prime ideals ----------
+# For an orthonormal basis c_i of (g, Tr(lambda xy)) and a prime ideal p of norm q, the residues of the c_i in
+# g/pg = F_q fall into classes_ideal(q) classes modulo +-1 (the zero class included); two c_i in one class give
+# p | (c_i -+ c_j) g^{-1}, and both signs when q is even.  This is Theorem 5.2 of the notes with one more class.
+def classes_ideal(q): return q if q % 2 == 0 else (q - 1) // 2 + 1
+def logL_ideal(d, QS, k):
+    gain = sum(k[i] * (2 if q % 2 == 0 else 1) * Z.mpairs(d, classes_ideal(q)) * math.log(q) for i, q in enumerate(QS))
+    gain *= 2 / (d * d * (d - 1))
+    f = lambda a: -Z.logc(d, a) + (1 - a) * gain
+    lo, hi = 1e-4, 1 - 1e-4; g = (math.sqrt(5) - 1) / 2
+    x1, x2 = hi - g * (hi - lo), lo + g * (hi - lo); f1, f2 = f(x1), f(x2)
+    for _ in range(70):
+        if f1 > f2: hi, x2, f2 = x2, x1, f1; x1 = hi - g * (hi - lo); f1 = f(x1)
+        else: lo, x1, f1 = x1, x2, f2; x2 = lo + g * (hi - lo); f2 = f(x2)
+    return f((lo + hi) / 2)
+def maxk_ideal(d, q): return d // Z.PF[q][1]
+
+def covered(mode, d, E, QS, lo, hi, t, stats):
+    """True if no field with prime-ideal counts in the box [lo, hi] and |Delta| >= e^t survives: either its
+    discriminant is below the congruence lower bound, or Siegel's identity fails (monotone in |Delta|)."""
+    stats[0] += 1
+    T = max(t, d * logL_ideal(d, QS, lo))
+    ex = excluded(mode, d, T, Z.seq_box(d, QS, lo, hi), E)
+    if ex is None: return None
+    if ex: return True
+    if lo == hi: return False
+    i = max(range(len(QS)), key=lambda j: hi[j] - lo[j]); mid = (lo[i] + hi[i]) // 2
+    a_hi = list(hi); a_hi[i] = mid; b_lo = list(lo); b_lo[i] = mid + 1
+    r = covered(mode, d, E, QS, lo, a_hi, t, stats)
+    if not r: return r
+    return covered(mode, d, E, QS, b_lo, hi, t, stats)
+
+def bound_cover(mode, d, E, QS, hi_rd, steps=14):
+    """Upper bound for |Delta|^{1/d} with the covering: bisection on log rd between rho_d and hi_rd."""
+    full = [maxk_ideal(d, q) for q in QS]; st = [0]
+    lo_t, hi_t = d * math.log(math.exp(logL_ideal(d, QS, [0] * len(QS)))), d * math.log(hi_rd)
+    if covered(mode, d, E, QS, [0] * len(QS), full, lo_t, st): return math.exp(lo_t / d), st[0]
+    for _ in range(steps):
+        mid = (lo_t + hi_t) / 2
+        if covered(mode, d, E, QS, [0] * len(QS), full, mid, st): hi_t = mid
+        else: lo_t = mid
+    return math.exp(hi_t / d), st[0]
+
+# ---------- the class identity for C = [D] (Proposition 8.4 of the notes), degrees with r_d = 2 ----------
+# S_l = sum_{nu in T_l} a_[D](nu) = sum_{delta in R} N(delta D) A_l(delta).  For a universal form:
+#   l = 1: S_1 = sum_{T_1} N(nu D) <= #T_1 X_1                       (condition (1.1): no principal divisor)
+#   l = 2: S_2 = sum_{nu in T_1} N(nu D) #I_2(nu)/k(nu) + sum_{T_2^sm} N(nu D) <= #T_1 I_d X_1 + #T_2 X_2
+# with I_d the largest #I_2 (Proposition 7.1, for every integral lattice Z^k + L_0, min L_0 >= 2), and for
+# l > 2 only a_[D](nu) <= N(nu D) sum_{a | nu D} 1/N a <= X_l prod_{p | nu D} (1 - 1/N p)^{-1}.
+# The right side is (-1)^d |Delta|^{3/2} zeta(2; [O]) / (4 pi^2)^d >= |Delta|^{3/2} / (4 pi^2)^d.
+from functools import lru_cache
+@lru_cache(None)
+def roots_max(n):
+    """Largest number of roots of a simply laced root system of rank n (sum of A, D, E components)."""
+    if n <= 0: return 0
+    best = 0
+    for m in range(1, n + 1):
+        comp = [m * (m + 1)]
+        if m >= 4: comp.append(2 * m * (m - 1))
+        comp += {6: [72], 7: [126], 8: [240]}.get(m, [])
+        best = max(best, max(comp) + roots_max(n - m))
+    return best
+def I2max(d, mode):
+    """Largest #I_2 over integral lattices Z^k + L_0 of rank d with min L_0 >= 2 (c in {0,+-1}; c = 0 if classical)."""
+    cs = 1 if mode == 1 else 3
+    return max(k + cs * (k * (k - 1) // 2) + (2 * k * (k - 1) + roots_max(d - k)) // 2 for k in range(0, d + 1))
+def Hbar2(seq, X):
+    """As Z.Hbar, with the factor (1 - 1/q)^{-1} in place of 1 + 1/q."""
+    X = max(mpf(X), mpf(1)); lX = mp.log(X); s = mpf(0); P = mpf(1); k = 0
+    while k < len(seq) and s + mp.log(seq[k]) <= lX: s += mp.log(seq[k]); P *= mpf(seq[k]) / (seq[k] - 1); k += 1
+    best = P / mp.sqrt(X); Pj, sj = P, s
+    for j in range(k, len(seq)):
+        Pj *= mpf(seq[j]) / (seq[j] - 1); sj += mp.log(seq[j]); v = Pj / mp.e ** (sj / 2); best = max(best, v)
+        if seq[j] > 2 and v < best * mpf(10) ** -6: break
+    return mp.sqrt(X) * best
+def value_cls(mode, d, D, seq, E):
+    R = Z.rows(d); r = len(R[0]); s = (-1) ** d
+    up = lambda x: Fr(int(ceil(x * (1 + mpf(10) ** -40))))
+    NEs = [NE(mode, d, l, E) for l in range(1, r + 1)]
+    if any(n is None for n in NEs): return None
+    Xs = [(mpf(l) / d) ** d * D for l in range(1, r + 1)]
+    Us = []
+    for l in range(1, r + 1):
+        X = Xs[l - 1]
+        if X < 1: Us.append(Fr(0)); continue
+        if l == 1: Us.append(up(NEs[0] * X))                                  # condition (1.1)
+        elif l == 2 and d <= 19: Us.append(up(NEs[0] * I2max(d, mode) * Xs[0] + NEs[1] * X))
+        else: Us.append(up(NEs[l - 1] * X * Hbar2(seq, X)))
+    if all(u == 0 for u in Us): return Fr(0)
+    keep = [j for j in range(r) if Us[j] > 0]
+    c = [s * R[0][j] * Us[j] for j in keep]
+    A, b = [], []
+    for i, j in enumerate(keep):
+        e = [Fr(0)] * len(keep); e[i] = Fr(1); A.append(e); b.append(Fr(1))
+    for n in range(r + 1, Z.LMAX + 1):
+        row = [R[n][j] * Us[j] for j in keep]
+        A.append([-x for x in row]); b.append(Fr(0))
+        N_ = NE(mode, d, n, E)
+        if N_ is not None:
+            X = (mpf(n) / d) ** d * D
+            A.append(row); b.append(up(N_ * X * Hbar2(seq, X)) if X >= 1 else Fr(0))
+    return Z.simplex_max(c, A, b)
+def threshold_cls(mode, d, seq, E, rdmax=1e6):
+    def ex(t):
+        D = mp.e ** t; v = value_cls(mode, d, D, seq, E)
+        if v is None: return None
+        return mpf(v.numerator) / v.denominator < D ** mpf(1.5) / (4 * mpi ** 2) ** d
+    lo, hi = d * math.log(rd_floor(d)), d * math.log(rdmax)
+    e = ex(hi)
+    if e is None: return None
+    if not e: return float('inf')
+    if ex(lo): return math.exp(lo / d)
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if ex(mid): hi = mid
+        else: lo = mid
+    return math.exp(hi / d)
+
 if __name__ == '__main__':
     out = open('results/etype/zd_nonprincipal.txt', 'w')
-    def p(s): print(s, flush=True); out.write(s + '\n')
+    def p(t): print(t, flush=True); out.write(t + '\n')
     p("# Non-principal codifferent, (g, Tr(lambda xy)) = Z^d, g in g with max sigma_j(g)^2 <= E (src/zd_nonprincipal.py).")
-    p("# Upper bound for |Delta|^{1/d} from Siegel's identity (exact LP), all prime-ideal norms allowed; rho_d = lower bound.")
-    p("# Field excluded if bound < rho_d (marked *).  n/a: psd counts missing (classical t <= 12, all forms t <= 8).")
+    p("# Upper bounds for |Delta|^{1/d}: Siegel's identity summed over classes (sigma, Table 2 of the first run) and for the")
+    p("# class of the different (Proposition 8.4 with condition (1.1) and Proposition 7.1); exact LP, all prime-ideal norms.")
+    p("# Each entry: min of the two bounds; '*' if it equals rho_d (field excluded).  n/a: psd counts missing")
+    p("# (classical t <= 12, all forms t <= 8).")
     Es = [1.5, 2, 3, 4, 5, 6]
     p("#  d   rho_d  mode       " + " ".join(f"E={E:<6}" for E in Es))
     for d in range(2, 44):
@@ -79,10 +204,12 @@ if __name__ == '__main__':
         for mode in (1, 2):
             vals = []
             for E in Es:
-                v = threshold(mode, d, seq, E)
-                vals.append("   n/a  " if v is None else ("   >1e6 " if v == float('inf') else f"{v:8.2f}" + ("*" if v < rho else " ")))
+                v1 = threshold(mode, d, seq, E); v2 = threshold_cls(mode, d, seq, E)
+                vs = [v for v in (v1, v2) if v is not None]
+                if not vs: vals.append("   n/a  "); continue
+                v = min(vs)
+                vals.append("   >1e6 " if v == float('inf') else f"{v:8.2f}" + ("*" if v <= rho * (1 + 1e-9) else " "))
             if all(x.strip() == 'n/a' for x in vals): continue
             p(f"{d:4d} {rho:7.2f}  {'classical' if mode == 1 else 'all forms'}  " + "".join(vals))
-    # the four nonic fields of conductors 133, 133, 171 with (g, Tr(lambda xy)) = Z^9 and eta = 6.28514... (nK.gp)
-    v = threshold(1, 9, Z.seq_box(9, [], [], []), 6.2852)
+    v = threshold_cls(1, 9, Z.seq_box(9, [], [], []), 6.2852)
     p(f"# d = 9, E = 6.2852 (eta of the nonic fields of conductors 133 and 171), classical: |Delta|^(1/9) <= {v:.2f}")
