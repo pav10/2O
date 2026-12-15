@@ -238,15 +238,35 @@ def cross_A(d, mode, mu, l, Tl):
     elif 2 * l == 3 * mu and q < floor_min(d, 3): best = min(best, code_bound(d, mu, l) / 2 + code_bound(d, mu, mu) / 6)
     return best
 
+def conditional_table():
+    """Bounds if the universal form represents every totally positive beta in g^2 with Tr(lambda beta) <= L by a
+    vector of g^r (condition (N) over g): then #T_l <= sum_{t <= l} #S_t(Z^d) for l <= L, i.e. E = 1.
+    Column 1: L = 12 (all counts available); column 2: L = r_d (rows n > r_d only a_n >= 0)."""
+    out = open('results/etype/zd_nonprincipal_conditional.txt', 'w')
+    def p(t): print(t, flush=True); out.write(t + '\n')
+    p("# Non-principal codifferent, (g, Tr(lambda xy)) = Z^d, classical forms, assuming condition (N) over g for")
+    p("# twisted traces <= L (src/zd_nonprincipal.py conditional).  Upper bound for |Delta|^{1/d}; '*' = excluded.")
+    p("#  d   rho_d   L=12      L=r_d")
+    orig = U_cls
+    for d in range(6, 44):
+        seq = Z.seq_box(d, [], [], []); rho = math.exp(Z.logL(d, [], [])); r = len(Z.rows(d)[0]); vals = []
+        for L in (12, r):
+            globals()['U_cls'] = (lambda L_: (lambda mode, d_, l, D, seq_, E: orig(mode, d_, l, D, seq_, E) if l <= L_ else None))(L)
+            v = threshold_cls(1, d, seq, 1.0); globals()['U_cls'] = orig
+            vals.append("   n/a  " if v is None else f"{v:8.2f}" + ("*" if v <= rho * (1 + 1e-9) else " "))
+        p(f"{d:4d} {rho:7.2f} " + "".join(vals))
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'conditional':
+    conditional_table(); sys.exit()
 if __name__ == '__main__':
     out = open('results/etype/zd_nonprincipal.txt', 'w')
     def p(t): print(t, flush=True); out.write(t + '\n')
     p("# Non-principal codifferent, (g, Tr(lambda xy)) = Z^d, g in g with max sigma_j(g)^2 <= E (src/zd_nonprincipal.py).")
     p("# Upper bounds for |Delta|^{1/d}: Siegel's identity summed over classes (sigma, Table 2 of the first run) and for the")
-    p("# class of the different (Proposition 8.4 with condition (1.1) and Proposition 7.1); exact LP, all prime-ideal norms.")
+    p("# class of the different (Proposition 8.12 and Lemma 8.13 of the notes); exact LP, all prime-ideal norms.")
     p("# Each entry: min of the two bounds; '*' if it equals rho_d (field excluded).  n/a: psd counts missing")
     p("# (classical t <= 12, all forms t <= 8).")
-    Es = [1.5, 2, 3, 4, 5, 6]
+    Es = [2, 3, 4, 5, 6]          # eta(K) >= 2 by Kronecker's theorem (lem:kronecker in the notes)
     p("#  d   rho_d  mode       " + " ".join(f"E={E:<6}" for E in Es))
     for d in range(2, 44):
         seq = Z.seq_box(d, [], [], [])

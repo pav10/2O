@@ -1040,6 +1040,20 @@ $g^2\nu=\lambda c^tMc$, and $\Tr M=\Tr(g^2\nu)\le\max_j\sigma_j(g)^2\Tr\nu=E\ell
 since $g\ne0$.
 \end{proof}
 
+The parameter $E$ cannot be small.
+
+\begin{lemma}\label{lem:kronecker}
+If $\OKd$ is not principal, then $\max_j\sigma_j(g)^2\ge2$ for every $\mathfrak g\in\mathcal G(K)$ and
+every $g\in\mathfrak g\setminus\{0\}$, so $\eta(K)\ge2$.  Equality requires $g=\pm\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+Here $\mathfrak g\ne\OK$, so $g$ is a nonzero non-unit.  If $|\sigma_j(g)|\le\sqrt2$ for all $j$, then by
+Kronecker's theorem \cite{Kr} $g=2\cos(2\pi a/n)$ with $a$ prime to $n$, and all the conjugates
+$2\cos(2\pi k/n)$, $k$ prime to $n$, lie in $[-\sqrt2,\sqrt2]$.  Taking $k=1$ gives $n\le8$, and
+checking $n\le8$ leaves $g\in\{0,\pm1,\pm\sqrt2\}$.
+\end{proof}
+
 These counts can be fed into the linear programme of Section~\ref{sec:numbers}.  Siegel's formula
 summed over all classes, as used there, loses a divisor factor $H_K(X_\ell)$ for every coefficient, and
 in the ideal setting Lemma~\ref{lem:Zd}\ref{it:two} is not available, so every configuration of small
@@ -1127,43 +1141,78 @@ $k\le12$ (\file{results/etype/psd\_counts.txt}).  Table~\ref{tab:explicit} lists
 bounds for $|\Delta_K|^{1/d}$.  Proposition~\ref{prop:sharp} with Lemma~\ref{lem:cross} improves
 the first version by a factor between $5.8$ and $12.7$ in the degrees with $r_d=2$, and by up to $10.6$
 in the others; for example the bound for $d=16$ and $E=4$ drops from $5203$ to $507$.  Lemma~\ref{lem:cross}
-matters most for $12\le d\le30$: for $d=16$ and $E=1.5$ the cross term $\mu=2$, $\ell=3$ was about $11$
-times the main term $\#T_3X_3$ with the bound $A_{23}\le\#T_3$, and the lemma replaces $\#T_3\approx1.2\cdot10^5$
+matters most for $12\le d\le30$: for $d=16$ and $E=2$ it replaces the bound $A_{23}\le\#T_3\approx2.9\cdot10^7$
 by $C(16;2,3)/2+C(16;2,2)/6\approx2658$.  For $d\ge36$ the lower bounds $f_2(d)$ are too close to $1$ for the
 lemma to apply, and nothing changes.  The coefficient $a_1$ was not the loss: bounding
-it by $\#T_1$ alone changes the first version by less than $0.3\%$.  Since $\N\mathfrak g\ge2$ in the
-non-principal case, $E\ge2^{2/d}$.
+it by $\#T_1$ alone changes the first version by less than $0.3\%$.  By Lemma~\ref{lem:kronecker} only
+$E\ge2$ occurs; the counts $c_k(t)$, $t\le12$, reach $E=2$ for $d\le37$ (classical forms).
 
 \begin{table}[ht]
 \centering
 \caption{Upper bounds for $|\Delta_K|^{1/d}$ under Theorem~\ref{thm:explicit}, classical forms
 (all forms in brackets where the counts suffice); $\rho_d$ is the lower bound.}\label{tab:explicit}
-\begin{tabular}{rr|rrrrrr}
-$d$ & $\rho_d$ & $E=1.5$ & $E=2$ & $E=3$ & $E=4$ & $E=5$ & $E=6$\\\hline
-$6$ & $8.01$ & $21.6$ $[31.9]$ & $39.0$ $[81.2]$ & $116$ $[558]$ & $322$ $[3121]$ & $838$ & $2067$\\
-$8$ & $11.11$ & $27.2$ $[37.4]$ & $45.8$ $[84.3]$ & $123$ $[492]$ & $312$ $[2964]$ & $762$ & $1797$\\
-$9$ & $12.69$ & $29.2$ $[40.3]$ & $49.5$ $[86.2]$ & $126$ $[456]$ & $306$ $[2604]$ & $718$ & $1639$\\
-$10$ & $14.28$ & $30.4$ $[43.6]$ & $53.2$ $[88.8]$ & $129$ $[428]$ & $302$ $[2275]$ & $683$ & $1508$\\
-$11$ & $15.88$ & $31.8$ $[46.5]$ & $57.2$ $[91.9]$ & $133$ $[406]$ & $299$ $[1999]$ & $654$ & $1398$\\
-$12$ & $17.50$ & $33.4$ $[47.6]$ & $66.7$ $[185]$ & $207$ & $629$ & & \\
-$13$ & $19.12$ & $34.3$ $[48.5]$ & $65.8$ $[99.1]$ & $142$ $[376]$ & $299$ $[1603]$ & $613$ & $1234$\\
-$16$ & $24.03$ & $38.4$ $[53.0]$ & $74.2$ $[167]$ & $197$ & $507$ & & \\
-$20$ & $30.65$ & $49.6$ $[96.3]$ & $90.2$ $[335]$ & $423$ & & & \\
-$24$ & $37.32$ & $73.1$ $[145]$ & $186$ & & & & \\
-$30$ & $47.40$ & $110$ & $323$ & & & & \\
-$43$ & $69.42$ & $238$ & & & & &
+\begin{tabular}{rr|rrrrr}
+$d$ & $\rho_d$ & $E=2$ & $E=3$ & $E=4$ & $E=5$ & $E=6$\\\hline
+$6$ & $8.01$ & $39.0$ $[81.2]$ & $116$ $[558]$ & $322$ $[3121]$ & $838$ & $2067$\\
+$8$ & $11.11$ & $45.8$ $[84.3]$ & $123$ $[492]$ & $312$ $[2964]$ & $762$ & $1797$\\
+$9$ & $12.69$ & $49.5$ $[86.2]$ & $126$ $[456]$ & $306$ $[2604]$ & $718$ & $1639$\\
+$10$ & $14.28$ & $53.2$ $[88.8]$ & $129$ $[428]$ & $302$ $[2275]$ & $683$ & $1508$\\
+$11$ & $15.88$ & $57.2$ $[91.9]$ & $133$ $[406]$ & $299$ $[1999]$ & $654$ & $1398$\\
+$12$ & $17.50$ & $66.7$ $[185]$ & $207$ & $629$ & & \\
+$13$ & $19.12$ & $65.8$ $[99.1]$ & $142$ $[376]$ & $299$ $[1603]$ & $613$ & $1234$\\
+$16$ & $24.03$ & $74.2$ $[167]$ & $197$ & $507$ & & \\
+$20$ & $30.65$ & $90.2$ $[335]$ & $423$ & & & \\
+$25$ & $39.00$ & $96.6$ $[255]$ & $310$ & & & \\
+$30$ & $47.40$ & $323$ & & & & \\
+$37$ & $59.23$ & $580$ & & & &
 \end{tabular}
 \end{table}
 
 So the non-principal case is finite and explicit whenever $\eta(K)$ is small and the lattice is
-$\Z^d$, but the bounds stay above $\rho_d$, and no field is excluded by them.  For $E=1.5$ the classical bound is between $1.5$ and $4.8$ times $\rho_d$ for $6\le d\le43$, and it is
-closest to $\rho_d$ around $d=25$.  What remains is the growth of
-the counts $\sum_{t\le E\ell}\#\mathcal S_t(\Z^d)$ with $E$.  For the nonic fields of Section~\ref{sec:T2}
+$\Z^d$, but the bounds stay above $\rho_d$, and no field is excluded by them.  For $E=2$ the classical bound is between $2.5$ times $\rho_d$ ($d=25$) and $13.7$ times $\rho_d$ ($d=32$),
+for $6\le d\le37$.  For the nonic fields of Section~\ref{sec:T2}
 we checked Theorem~\ref{thm:denominator}\ref{it:den1} numerically: in all five,
 $(\mathfrak g,\Tr(\lambda xy))$ is unimodular, and it is $\Z^9$ for the conductors $133$ and $171$ and
 $\Z\perp E_8$ for the conductor $189$ (\file{src/nK.gp}).  Three of the first four have
 $\eta(K)=6.285\ldots$, so a classical universal form would give $|\Delta_K|^{1/9}\le1640$, against the
 actual values $50.1$ and $59.3$.
+
+\subsection*{Where the gap is}
+
+The field enters these bounds through $E$ only by the counts $\sum_{t\le E\ell}\#\mathcal S_t(\Z^d)$.  If
+the universal form represented the small totally positive elements of $\mathfrak g^2$ by vectors of
+$\mathfrak g^r$, that is, if condition~(N) held over $\mathfrak g$ itself, then $T_\ell\subseteq
+\lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d)\}$ and the counts would be those with $E=1$.
+
+\begin{corollary}\label{cor:conditional}
+Let $K$ be a totally real field of degree $17\le d\le33$ with non-principal codifferent and a classical
+universal $\Z$-form $Q$ of rank $r$, and let $\mathfrak g$ and $\lambda$ be as in
+Theorem~\textup{\ref{thm:denominator}}, with $(\mathfrak g,\Tr(\lambda xy))\cong\Z^d$.  Then some totally
+positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$ is not of the form $Q(v)$ with
+$v\in\mathfrak g^r$.  For $d\in\{18,20,21,22,23,25,30\}$ there is such a $\beta$ with
+$\Tr(\lambda\beta)\le r_d$.
+\end{corollary}
+
+\begin{proof}
+Otherwise $T_\ell\subseteq\lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d)\}$ with $M$ integral for every
+$\ell\le12$ (respectively $\ell\le r_d$), and Proposition~\ref{prop:sharp} and Lemma~\ref{lem:cross} hold
+with these counts.  The linear programme then gives an upper bound for $|\Delta_K|^{1/d}$ equal to the
+lower bound $\rho_d$ of Theorem~\ref{thm:explicit}, and Siegel's formula fails already at
+$|\Delta_K|=\rho_d^d$.  The computation is the mode \texttt{conditional} of \file{src/zd\_nonprincipal.py};
+its output is \file{results/etype/zd\_nonprincipal\_conditional.txt}.
+\end{proof}
+
+So for $17\le d\le33$ the whole gap in the non-principal case with lattice $\Z^d$ is the difference
+between condition~(N) over $\OK$, which a universal form provides, and condition~(N) over $\mathfrak g$.
+It is a local question.  A representation $\kappa\nu=Q(v)$ with $v\in\OK^r$ lies in $\mathfrak g^r$ if
+and only if its reduction $\bar v\in(\OK/\mathfrak g)^r$ vanishes, and $\bar v$ is always isotropic for
+$Q$, since $Q(v)\in\mathfrak g^2$.  So condition~(N) over $\mathfrak g$ can fail only if every
+representation of $\kappa\nu$ reduces to a nonzero isotropic vector modulo $\mathfrak g$.  For $d\le16$
+and $d\ge34$ a gap remains even with $E=1$ ($20.9$ against $19.1$ for $d=13$, $24.2$ against $24.0$ for
+$d=16$, $86.4$ against $69.4$ for $d=43$).  Its sources are the bound $\N(\nu\Dif)\le X_\ell$, which
+replaces the mean of $\prod_j\sigma_j(\nu)$ over the trace simplex by its maximum (the ratio is
+$d^d(d-1)!/(2d-1)!$, that is $0.044$ for $d=9$ and $9\cdot10^{-5}$ for $d=25$), and for $d\ge34$ the
+Hermite floors $f_2(d)$ close to $1$, which make Lemma~\ref{lem:cross} inapplicable.
 
 \subsection*{Nonic abelian fields}
 
@@ -1205,12 +1254,14 @@ and applies to every $L$.
 \end{problem}
 
 \begin{problem}\label{pr:nonprincipal}
-In the non-principal case, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
+In the non-principal case, prove condition (N) over an integral ideal $\mathfrak g\in\mathcal G(K)$ for
+the totally positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$, that is, exclude
+representations all of whose reductions modulo $\mathfrak g$ are nonzero isotropic vectors.  By
+Corollary~\ref{cor:conditional} this settles classical forms for $17\le d\le33$ when the lattice is
+$\Z^d$.  Alternatively, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
 Theorem~\ref{thm:denominator} in terms of $d$, or prove condition (N) with respect to the ideal
 $\mathfrak b$ of Section~\ref{sec:nonprincipal} for the totally positive $\beta\in\mathfrak b^2$ with
-$\Tr(\lambda\beta)\le r_d$.  Either one finishes the non-principal case by
-Corollary~\ref{cor:denominator}, and the second implies the first in the sense that it gives the
-same bound with $\eta=1$.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of
+$\Tr(\lambda\beta)\le r_d$; by Corollary~\ref{cor:denominator} each of these gives finiteness.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of
 Proposition~\ref{prop:selfmin} is equivalent to the conclusion for fields with large $V(K)$, so it is
 not an easier target.  When $r_d=2$ it suffices to treat fields with $m(K)=1$, in which $2$ is
 irreducible (Corollary~\ref{cor:length}).
@@ -1254,6 +1305,10 @@ fields, arXiv:2307.07118.
 
 \bibitem[KM]{KM}
 V.~Kala, M.~Melistas, Universal quadratic forms and Dedekind zeta functions, arXiv:2311.12911.
+
+\bibitem[Kr]{Kr}
+L.~Kronecker, Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten, J. Reine Angew. Math. 53
+(1857), 173--175.
 
 \bibitem[KY1]{KY1}
 V.~Kala, P.~Yatsyna, Lifting problem for universal quadratic forms,

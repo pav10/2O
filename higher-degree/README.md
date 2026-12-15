@@ -398,6 +398,14 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   No exclusions (1.5–4.8× ρ_d at E = 1.5).  For d ≥ 36 the Hermite floor is too close to 1 and nothing changes.
   New classical counts c_k(12).  The nonic fields of conductor 133, 171 have (𝔤, Tr λxy) ≅ ℤ⁹ (189: ℤ ⊥ E₈);
   three have η = 6.285 → |Δ|^{1/9} ≤ 1640.
+* **Where the gap is** (Lemma 8.11, Cor. 8.14; `results/etype/zd_nonprincipal_conditional.txt`, mode `conditional`):
+  Kronecker's theorem gives η(K) ≥ 2 in the non-principal case (equality only for g = ±√2), so Table 2 now
+  starts at E = 2 (classical bounds 2.5–13.7× ρ_d for 6 ≤ d ≤ 37).  If condition (N) held over 𝔤 itself for
+  twisted traces ≤ 12 (i.e. E = 1), the same LP would exclude classical forms in every degree 17 ≤ d ≤ 33
+  with lattice ℤ^d; with traces ≤ r_d only, d ∈ {18, 20–23, 25, 30}.  So for 17 ≤ d ≤ 33 the whole gap is
+  (N) over O versus (N) over 𝔤, a local question: a representation κν = Q(v), v ∈ O^r, lies in 𝔤^r iff its
+  reduction mod 𝔤 (always isotropic) vanishes.  For d ≤ 16 and d ≥ 34 a gap remains at E = 1 (AM–GM norm
+  bound; Hermite floors near 1).  Problem 9.3 now asks for (N) over 𝔤 at traces ≤ 12.
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
