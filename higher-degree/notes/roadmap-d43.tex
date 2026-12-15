@@ -43,8 +43,10 @@ codifferent.  When the codifferent is principal, the trace form twisted by a sui
 unimodular lattice whose minimal vectors are units, and this lattice is $\Z^d$ in degree $d\le8$.  For
 every totally real field whose twisted trace form is $\Z^d$ we prove a lower bound for the root
 discriminant that grows like $1.6d$ and is attained by $\Q(\sqrt5)$ in degree $2$.  Combined with
-Siegel's formula and congruences for units, it shows that no totally real field of degree $16\le d\le43$
-with principal codifferent and twisted trace form $\Z^d$ admits a classical universal $\Z$-form.
+Siegel's formula, and with the fact that universality makes the elements $w_i\pm w_j$ of an orthonormal
+basis units, so that every prime ideal has norm at least $d+1$, it shows that no totally real field of
+degree $13\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
+universal $\Z$-form, and none of degree $34$, $35$ or $37\le d\le43$ admits any universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -74,8 +76,10 @@ The programme has four parts.
   lattice $L$ of rank $d$ (Theorem~\ref{thm:principal}), and $L\cong\Z^d$ if $d\le8$
   (Proposition~\ref{prop:Zd8}).
 \item If $L\cong\Z^d$, the root discriminant is at least about $1.6d$ (Theorem~\ref{thm:pairs}), while
-  Siegel's formula bounds it from above.  For classical forms the two bounds are incompatible in every
-  degree $16\le d\le43$ (Theorem~\ref{thm:classical}).
+  Siegel's formula bounds it from above.  Universality makes the elements $w_i\pm w_j$ of an
+  orthonormal basis units, so every prime ideal has norm at least $d+1$ (Lemma~\ref{lem:Zd}), and then
+  the two bounds are incompatible for classical forms in every degree $13\le d\le43$, and for all
+  forms in degrees $34$, $35$ and $37\le d\le43$ (Theorem~\ref{thm:classical}).
 \item If $\OKd$ is not principal, the sets $T_\ell$ are not values of the form, and a different
   argument is needed.  Siegel's formula for the class of $\Dif$ reduces this case to counting the
   self-minimal elements of $\OKd$ (Proposition~\ref{prop:selfmin}), and a reducible $2$ forces
@@ -84,9 +88,10 @@ The programme has four parts.
   universal form gives condition~(N) over a square root $\mathfrak g$ of the class of $\Dif^{-1}$ up to
   a denominator $\eta(K)$ (Theorem~\ref{thm:denominator}).  So only fields with large $\eta(K)$
   remain (Corollary~\ref{cor:denominator}).  If $\mathfrak g$ can be taken prime, condition~(N) over $\mathfrak g$ holds for traces below a
-  bound given by its glue code, $d/p$ in degree $1$ (Theorem~\ref{thm:glue}); for $17\le d\le33$ and a
-  prime of norm $2$ or $3$ this excludes classical forms when the lattice is $\Z^d$
-  (Corollary~\ref{cor:glue}).
+  bound given by its glue code, $d/p$ in degree $1$ (Theorem~\ref{thm:glue}).  When this bound exceeds
+  $1$, the orthonormal basis of $\mathfrak g$ has distinct residues modulo $\mathfrak g^2$ up to sign
+  (Lemma~\ref{lem:collision}), so a prime ideal of degree $1$ and norm $p<d$ with lattice $\Z^d$ excludes
+  every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
@@ -276,6 +281,8 @@ Let $K$ be as in Theorem~\textup{\ref{thm:principal}}, and assume that $L\cong\Z
 \item\label{it:cong} If $\p$ is a prime ideal of $K$ and $w_i\equiv\pm w_j\pmod\p$ for some $i<j$,
   then $w_i+w_j$ or $w_i-w_j$ lies in $\p$, and both do if $\N\p$ is even.
 \item\label{it:two} At most one prime ideal of $K$ has norm $2$.
+\item\label{it:pm} The elements $w_i\pm w_j$, $i<j$, are units.  Hence every prime ideal $\p$ of $K$
+  has $\N\p\ge2d+1$ if $\N\p$ is odd and $\N\p\ge d+1$ if $\N\p$ is even.
 \end{enumerate}
 \end{lemma}
 
@@ -293,7 +300,20 @@ and $-1\equiv1$ when $\N\p$ is even.
 \pmod\p$, and $\sum_ix_iw_i\in\p$ for all $x\in\Z^d$ with $\sum_ix_i$ even.  If $\p_1,\dots,\p_k$ are
 the prime ideals of norm $2$, the sublattice $\{x:\sum_ix_i\equiv0\pmod 2\}$ of index $2$ in $L$ lies
 in $\p_1\cdots\p_k$, which has index $2^k$ in $\OK$.  So $k\le1$.
+
+\ref{it:pm} Put $x=w_i\pm w_j$.  Then $x^2$ is totally positive and $\Tr(\delta_0x^2)=2$, while
+$\mu(\delta_0)=m(K)=1$ in the notation of Lemma~\ref{lem:length}.  If $x$ were not a unit, then $x^2$
+would be a product of two non-units, and Lemma~\ref{lem:length} would give $\Tr(\delta_0x^2)\ge3$.  (Its
+proof uses only \cite[Lemma~4.6 and Corollary~4.5]{KY1}.)  So the residues of $\pm w_1,\dots,\pm w_d$
+modulo $\p$ are nonzero, and $w_i\not\equiv\pm w_j$ for $i\ne j$.  If $\N\p$ is odd, also
+$w_i\not\equiv-w_i$, since $2w_i\notin\p$.  So $(\OK/\p)^\times$ has at least $2d$ elements if $\N\p$ is
+odd, and at least $d$ if it is even.
 \end{proof}
+
+Part~\ref{it:pm} supersedes part~\ref{it:two} for $d\ge2$.  The bound is attained in $\Q(\sqrt5)$
+and $\Q(\zeta_7+\zeta_7^{-1})$, by the prime ideals above $5$ and $7$; in both fields $2$ is inert, with
+norms $4\ge3$ and $8\ge4$.  The condition is far from sufficient: the quartic field of discriminant $725$, which has
+$L\cong\Z^4$ but no universal $\Z$-form \cite{KY2}, has no prime ideal of norm below $11$.
 
 In an orthonormal basis the trace of the matrix in Theorem~\ref{thm:principal}\ref{it:layers} is
 the twisted trace of the element.  This bounds its rank independently of $d$, and the tools of
@@ -446,7 +466,10 @@ For comparison, the fields $\Q(\zeta_7+\zeta_7^{-1})$, the quartic field of disc
 quintic field of discriminant $14641$ and the sextic compositum of $\Q(\sqrt5)$ and
 $\Q(\zeta_7+\zeta_7^{-1})$ have $L\cong\Z^d$ and root discriminants $3.659$, $5.189$, $6.821$ and
 $8.183$.  A prime ideal of norm $3$ raises the bound by the factor $3^{(1-a)/d}$, so in degree $43$ a
-field with $43$ such prime ideals has root discriminant at least $192$.
+field with $43$ such prime ideals has root discriminant at least $192$.  If $K$ admits a universal
+$\Z$-form, however, Lemma~\ref{lem:Zd}\ref{it:pm} gives $h(\p)\ge d$, hence $m_{h(\p)}(d)=0$, for
+every $\p$: the congruences add nothing to $\rho_d$.  Their effect is rather that $K$ has no prime ideal of
+small norm, which lowers the upper bounds of the next section.
 
 \section{Numbers}\label{sec:numbers}
 
@@ -454,9 +477,10 @@ In this section we will compare the lower bound of Theorem~\ref{thm:pairs} with 
 Siegel's formula when $L\cong\Z^d$, and prove the following.
 
 \begin{theorem}\label{thm:classical}
-Let $K$ be a totally real field of degree $16\le d\le43$ with principal codifferent that admits a
+Let $K$ be a totally real field of degree $13\le d\le43$ with principal codifferent that admits a
 classical universal $\Z$-form.  Then the twisted trace lattice $L$ of
-Theorem~\textup{\ref{thm:principal}} is not isometric to $\Z^d$.
+Theorem~\textup{\ref{thm:principal}} is not isometric to $\Z^d$.  The same holds for every universal
+$\Z$-form if $d\in\{34,35\}$ or $37\le d\le43$.
 \end{theorem}
 
 \medskip
@@ -539,33 +563,55 @@ $n=8$, and the programme gains almost nothing.
 
 \medskip
 
-\emph{Small prime ideals.}  The factor $\bar H$ is large only when $K$ has many prime ideals of small
-norm, and these raise the bound of Theorem~\ref{thm:pairs}.  To use both effects we split by the
-numbers $k_q$ of prime ideals of norm $q$ for $q$ in a finite set $Q$ of prime powers.  For a box of
-vectors $(k_q)_{q\in Q}$ we take the lower bound of Theorem~\ref{thm:pairs} at its least vector,
-maximized over $a$, and run the linear programme at that discriminant, with the norm $q\in Q$ listed
-as often as the largest vector of the box allows.  A power $p^f\notin Q$ is listed
-$\lfloor(d-\sum_{p^g\in Q}g\,k_{p^g})/f\rfloor$ times, with $k$ the least vector.  If the programme
-fails, every field in the box is excluded, by monotonicity in both the discriminant and the list.
-Otherwise we bisect the box.
+\emph{Prime ideals of large norm.}  The factor $\bar H$ is large only when $K$ has many prime ideals of
+small norm, and by Lemma~\ref{lem:Zd}\ref{it:pm} it has none.  So we may list only the norms $p^f\ge2d+1$
+with $p$ odd and $2^f\ge d+1$, each $\lfloor d/f\rfloor$ times.  At $D=\rho_d^d$ we have $X_n\ge1$ for
+$n\ge2$, so the programme is monotone for $D\ge\rho_d^d$, and Table~\ref{tab:large} lists the least
+$D^{1/d}\ge\rho_d$ from which it fails.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$d$ & $\rho_d$ & classical & all forms & $d$ & $\rho_d$ & classical & all forms\\
+\midrule
+6 & 8.009 & 11.78 & 14.65 & 13 & 19.12 & -- & 26.93\\
+7 & 9.549 & 10.31 & 10.31 & 16 & 24.03 & -- & 31.57\\
+8 & 11.11 & 13.75 & 18.41 & 20 & 30.65 & -- & 36.83\\
+9 & 12.69 & 14.91 & 20.75 & 25 & 39.00 & -- & 43.50\\
+10 & 14.28 & 15.87 & 22.08 & 30 & 47.40 & -- & 50.46\\
+11 & 15.88 & 16.83 & 23.54 & 33 & 52.46 & -- & 52.69\\
+12 & 17.50 & 17.96 & 25.34 & 36 & 57.54 & -- & 57.80\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for $|\Delta_K|^{1/d}$ when $L\cong\Z^d$ and every prime ideal has norm at least
+$2d+1$, or $d+1$ if even.  A dash means that the programme fails already at $D=\rho_d^d$.  All degrees
+are in \file{results/etype/zd\_largeprimes.txt}.}
+\label{tab:large}
+\end{table}
 
 \begin{proof}[Proof of Theorem~$\ref{thm:classical}$]
 Assume that $L\cong\Z^d$.  By Theorem~\ref{thm:principal} and Lemma~\ref{lem:Zd}, the field satisfies
-the constraints above, with $\mathcal S_n(\Z^d)$ the classical counts.  For $17\le d\le43$ boxes for
-$Q=\{2,3,4,5,7\}$ cover all vectors with $k_2\le1$ and $k_{p^f}\le d/f$, using between $9$ and $515$
-boxes.  For $d=16$ we took $Q=\{2,3,4,5,7,8,9,11,13\}$ and $4833$ boxes
-(\file{results/etype/zd\_cover.txt}).  In every box the programme fails.  The lower bounds of
-Theorem~\ref{thm:pairs} were evaluated in double precision from the Laguerre zeros, with a margin of
-$10^{-9}$ in $\log c_d(a)$.  They agree with the $60$-digit values of \file{src/pair\_bound.gp} to $15$
-digits.
+the constraints above with the shortened list of norms, and $|\Delta_K|\ge\rho_d^d$ by
+Theorem~\ref{thm:pairs}.  For classical forms and $13\le d\le43$, and for all forms and $d\in\{34,35\}$ or
+$37\le d\le43$, the programme fails at $D=\rho_d^d$, hence at every $D\ge\rho_d^d$
+(\file{src/zd\_principal.py}, mode \texttt{large}, output \file{results/etype/zd\_largeprimes.txt}).  The
+numbers $\rho_d$ were evaluated in double precision from the Laguerre zeros, with a margin of $10^{-9}$
+in $\log c_d(a)$.  They agree with the $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
 \end{proof}
 
-For $d\le15$ and $Q=\{2,3,4,5,7\}$ the box with $k_q=0$ for all $q\in Q$ is not excluded: a field
-without prime ideals of small norm has a small factor $\bar H$, but Theorem~\ref{thm:pairs} gives
-only $\rho_d$ for it.  This box is excluded for $13\le d\le15$ when $Q$ contains all prime powers up
-to $23$, and for $d=12$ with those up to $47$, but we have not completed the coverings of the other
-boxes for these larger sets.  For all forms the box with $k_q=0$ fails in every degree for
-$Q=\{2,3,4,5,7\}$, and with all prime powers up to $31$ in $Q$ it is excluded for $d\in\{40,41,43\}$.
+The first version of the theorem covered classical forms for $16\le d\le43$ without
+Lemma~\ref{lem:Zd}\ref{it:pm}.  It split by the numbers $k_q$ of prime ideals of norm $q\in Q=\{2,3,4,5,7\}$,
+used Theorem~\ref{thm:pairs} with congruences on each box of vectors $(k_q)$, and needed between $9$ and
+$515$ boxes per degree, and $4833$ boxes with a larger $Q$ for $d=16$ (mode \texttt{cover},
+\file{results/etype/zd\_cover.txt}).  By Lemma~\ref{lem:Zd}\ref{it:pm} only the box with $k_q=0$ for all
+$q<2d+1$ occurs.
+
+The fields $\Q(\sqrt5)$ and $\Q(\zeta_7+\zeta_7^{-1})$, with root discriminants $2.236$ and $3.659$, lie
+below the bounds $2.35$ and $3.71$ of the same programme, as they must.  The remaining gaps are
+small: for classical forms and $6\le d\le12$ the bound exceeds $\rho_d$ by a factor between $1.03$
+($d=12$) and $1.47$ ($d=6$), and for all forms and $d\le33$ or $d=36$ by a factor of at most $1.83$, and
+of less than $1.01$ for $d\in\{33,36\}$.
 
 \section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
 
@@ -1059,7 +1105,7 @@ checking $n\le8$ leaves $g\in\{0,\pm1,\pm\sqrt2\}$.
 
 These counts can be fed into the linear programme of Section~\ref{sec:numbers}.  Siegel's formula
 summed over all classes, as used there, loses a divisor factor $H_K(X_\ell)$ for every coefficient, and
-in the ideal setting Lemma~\ref{lem:Zd}\ref{it:two} is not available, so every configuration of small
+in the ideal setting Lemma~\ref{lem:Zd}\ref{it:two},\ref{it:pm} is not available, so every configuration of small
 prime ideals has to be allowed.  The class of the different does better.  Let $H'_K(X)$ be defined as
 $H_K(X)$ with $(1-1/\N\p)^{-1}$ in place of $1+1/\N\p$, put $X_\ell=(\ell/d)^d|\Delta_K|$, and let $I_d$
 be the largest number of elements of the set $I_2$ of Section~\ref{sec:T2} for an integral lattice
@@ -1276,6 +1322,58 @@ the matrices $E_{jj}$.
 For $f=1$ the code is spanned by one vector without zero coordinates, which is where
 condition~(1.1) enters.  For $f\ge2$ it can have words of small weight, and then $w(\p)$ is the limit.
 
+The conclusion $T_1=\{\lambda c_j^2\}$ is very restrictive.  The following lemma is the analogue of
+Lemma~\ref{lem:Zd}\ref{it:pm} for the lattice $(\mathfrak g,\Tr(\lambda xy))$.
+
+\begin{lemma}\label{lem:collision}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, let $\mathfrak g$ be
+an integral ideal such that $\mathfrak g^2\Dif$ has a totally positive generator $\kappa$, put
+$\lambda=\kappa^{-1}$, and assume that $(\mathfrak g,\Tr(\lambda xy))$ has an orthonormal basis
+$c_1,\dots,c_d$ with $T_1=\{\lambda c_1^2,\dots,\lambda c_d^2\}$.  Let $x\in\mathfrak g$ with
+$\Tr(\lambda x^2)\le2$.  Then $(x\mathfrak g^{-1})^2$ has no principal divisor other than $\OK$.  In
+particular, the residues of $c_1,\dots,c_d$ in $\mathfrak g/\mathfrak g^2$ are nonzero, and
+$c_j\not\equiv\pm c_k\pmod{\mathfrak g^2}$ for $j\ne k$.
+\end{lemma}
+
+\begin{proof}
+Put $\nu=\lambda x^2$ and $\ell=\Tr\nu\in\{1,2\}$.  Since $\lambda\Dif=\mathfrak g^{-2}$, we have
+$\nu\in T_\ell$ and $\nu\Dif=\mathfrak a^2$ with $\mathfrak a=x\mathfrak g^{-1}$.  Suppose that
+$\alpha\OK\ne\OK$ divides $\mathfrak a^2$.  By \cite[Corollary~4.5]{KY1} we may take $\alpha$ totally
+positive.  Then $\delta=\nu/\alpha$ is a totally positive element of $\OKd$ with $\Tr(\delta\alpha)=\ell$,
+so Lemma~\ref{lem:length} gives $\ell=2$ and $\mu(\delta)=1$, and shows that $\alpha$ is not a product of
+two non-units.  A minimizer $\beta$ of $\Tr(\delta\,\cdot)$ is a totally positive unit by
+\cite[Lemma~4.6]{KY1}, hence $\beta=u^2$ by \cite[Corollary~4.5]{KY1}, and $\delta u^2\in T_1$.  So
+$\delta u^2=\lambda c_i^2$ for some $i$, and $\alpha=\nu/\delta=(xu/c_i)^2$.  As $\OK$ is integrally
+closed, $xu/c_i$ is a non-unit of $\OK$, a contradiction.
+
+For the last claim let $x=c_j$, or $x=c_j\mp c_k$ with $j\ne k$, and suppose that $x\in\mathfrak g^2$.
+Then $\mathfrak a\subseteq\mathfrak g$, so $\mathfrak a\mathfrak g=x\OK$ divides $\mathfrak a^2$, and
+$x\OK\ne\OK$ since $\mathfrak g\ne\OK$.
+\end{proof}
+
+\begin{corollary}\label{cor:collision}
+Let $K$ and $\p$ be as in Theorem~\textup{\ref{thm:glue}}, with $\N\p=q=p^f$.  If $B(\p)>1$, then
+$q\ge2d+1$ if $p$ is odd, and $q\ge d+1$ if $p=2$.  Consequently:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:col1} if $f=1$, then $p\ge d$;
+\item\label{it:col2} if $q=4$ and $d\ge5$, then $w(\p)\le2$;
+\item\label{it:col3} if $d\le36$ and $B(\p)>4$, then $p=2$ and $q\ge d+1$, so $f\ge5$ when $d\ge16$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:glue}, $T_1=\{\lambda c_j^2\}$, and by Lemma~\ref{lem:collision} the residues of
+$\pm c_1,\dots,\pm c_d$ in $\p/\p^2\cong\F_q$ are nonzero and distinct, except that $c_j\equiv-c_j$ when
+$p=2$.  This gives the first claim.  For \ref{it:col1}, $B(\p)=d/p$, and $p<d$ would give $B(\p)>1$ and
+$p\ge d+1$.  For \ref{it:col2}, $B(\p)=\min(w(\p)/2,d/4)$, and $w(\p)\ge3$ would give $B(\p)>1$ and
+$4\ge d+1$.  For \ref{it:col3}, if $f=1$ then $p=d/B(\p)<d/4$, against the first claim.  If $f\ge2$ then
+$4<B(\p)\le s(\p)/p^2\le d/p^2\le36/p^2$, so $p=2$.
+\end{proof}
+
+So a universal $\Z$-form, with any coefficients and in any degree $d\le43$, rules out a prime ideal of
+degree $1$ and norm $p<d$ whose square lies in the class of $\Dif^{-1}$ and whose lattice is $\Z^d$, and a
+prime ideal of norm $4$ with glue code of minimum weight at least $3$.  No linear programme is needed.
+
 \begin{corollary}\label{cor:glue}
 Let $K$ be a totally real field of degree $17\le d\le33$ with non-principal codifferent, let $\p$ be a
 prime ideal as above, and let $L^*_d$ be the number in the table below.  If $B(\p)>L^*_d$, then $K$
@@ -1286,16 +1384,13 @@ d & 17\text{--}23,\ 25 & 24,\ 26\text{--}31 & 32,\ 33\\\hline
 L^*_d & 4 & 6 & 7
 \end{array}
 \]
-In particular this holds if $\p$ has degree $1$ and norm $p\in\{2,3\}$, or norm $5$ and
-$d\in\{21,22,23,25,31\}$, and if $\p$ has norm $4$, $d\ne24$ and $w(\p)>2L^*_d$.
 \end{corollary}
 
 \begin{proof}
 $L^*_d$ is the least $L\ge r_d$ such that the linear programme of Corollary~\ref{cor:conditional}, with
 condition~(N) over $\p$ for all traces $\ell\le L$, gives the upper bound $\rho_d$; more constraints only
 lower the bound, so every larger $L$ works too.  If $B(\p)>L^*_d$, Theorem~\ref{thm:glue} supplies this
-condition for $L=L^*_d$.  For degree $1$, $B(\p)=d/p$; for norm $4$, $B(\p)=\min(w(\p)/2,d/4)$, and
-$d/4>L^*_d$ except for $d=24$.  The computation is in \file{src/zd\_nonprincipal.py}, modes
+condition for $L=L^*_d$.  The computation is in \file{src/zd\_nonprincipal.py}, modes
 \texttt{lstar} and \texttt{glue}, with outputs \file{zd\_nonprincipal\_lstar.txt} and
 \file{zd\_nonprincipal\_glue.txt} in \file{results/etype}.
 \end{proof}
@@ -1307,6 +1402,12 @@ $d\le16$ and $d\ge34$ no $L\le12$ suffices, because even with $E=1$ the bound st
 $d=16$ it is $24.18$ against $24.03$.  For $f\ge2$ the theorem needs the glue code to have no light
 words: for norm $4$ the three nonzero words have weights $d-n_i$, where $n_1,n_2,n_3$ count the
 coordinates on which $\Lambda_j$ takes each of its three possible values, so $w(\p)=d-\max_in_i$.
+
+Since $L^*_d\ge4$, Corollary~\ref{cor:collision}\ref{it:col3} shows that the hypothesis $B(\p)>L^*_d$ can
+hold only for a prime ideal above $2$ of degree at least $5$.  The cases of degree $1$ and norm $4$ that
+Corollary~\ref{cor:glue} was designed for are settled instead by Corollary~\ref{cor:collision}, for all
+forms and without the linear programme.  So the glue code yields condition~(N) at the traces that
+Corollary~\ref{cor:conditional} needs only for prime ideals above $2$ of degree at least $5$.
 
 \subsection*{Nonic abelian fields}
 
@@ -1331,15 +1432,18 @@ for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abeli
 and $10$ (Section~\ref{sec:T2}).  Proposition~\ref{prop:T2} treats every $L$ field by field when
 $r_d=2$.  Find a uniform argument: either show that the identity of Proposition~\ref{prop:T2} fails for
 every field of such a degree except those already known, or extend Theorem~\ref{thm:pairs} to
-$\Z^k\perp L_0$ (Remark~\ref{rem:higher}).
+$\Z^k\perp L_0$ (Remark~\ref{rem:higher}).  The proof of Lemma~\ref{lem:Zd}\ref{it:pm} applies to the
+orthonormal vectors of the summand $\Z^k$, so every prime ideal then has norm at least $2k+1$, or $k+1$ if
+even.
 \end{problem}
 
 \begin{problem}\label{pr:allforms}
-Extend Theorem~\ref{thm:classical} to all forms and to classical forms in degrees $9\le d\le15$.  For
-all forms the bottleneck is the number of half-integral matrices: even if at most one prime ideal of
-each norm $q\le7$ could divide $\nu\Dif$, the linear programme would give $82.8$ against
-$\rho_{43}=69.4$.  Counting distinct elements $\omega^tM\omega$ rather than matrices, or bounding the
-divisor sums $\sigma(\nu\Dif)$ through the congruences of Lemma~\ref{lem:Zd}, would help in both cases.  Proposition~\ref{prop:threshold} offers a
+Extend Theorem~\ref{thm:classical} to all forms in degrees $9\le d\le33$ and $d=36$, and to classical
+forms in degrees $9\le d\le12$.  Table~\ref{tab:large} shows how small the remaining factors are, below
+$1.01$ for all forms in degrees $33$ and $36$ and below $1.03$ for classical forms in degree $12$.  For
+all forms the bottleneck is the number of half-integral matrices, which we counted only up to trace
+$8$.  Counting distinct elements $\omega^tM\omega$ rather than matrices, or using that $T_2$ contains the
+$d(d-1)$ elements $\delta_0(w_i\pm w_j)^2$ with $\sigma(\nu\Dif)=1$, would help in both cases.  Proposition~\ref{prop:threshold} offers a
 second route: a single $\beta$ with $\Tr(\delta_0\beta)\le5$ such that $2\beta$ is not a sum of
 squares with $\sum_kx_k\in2\OK$ excludes the field for all forms, as for real cyclotomic fields
 (Corollary~\ref{cor:cyclotomic}).
@@ -1353,9 +1457,11 @@ the totally positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$, that
 representations all of whose reductions modulo $\mathfrak g$ are nonzero isotropic vectors.  By
 Corollary~\ref{cor:conditional} this settles classical forms for $17\le d\le33$ when the lattice is
 $\Z^d$.  Theorem~\ref{thm:glue} does this when the class of $\mathfrak g$ contains a prime ideal $\p$ with
-$B(\p)>L^*_d$ (Corollary~\ref{cor:glue}).  Open are classes without such a prime, in particular those
-whose small primes have degree at least $2$ and a glue code with light words, and composite
-$\mathfrak g$.  Alternatively, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
+$B(\p)>L^*_d$ (Corollary~\ref{cor:glue}), but by Corollary~\ref{cor:collision} such a prime lies above $2$
+and has degree at least $5$, and a prime ideal of degree $1$ and norm $p<d$, or of norm $4$ with
+$w(\p)\ge3$, excludes the field outright.  Open are the other classes.  Lemma~\ref{lem:collision} suggests
+a route that avoids the linear programme: if $T_1=\{\lambda c_j^2\}$ can be shown for a composite
+$\mathfrak g$, then the $d$ residues of the $c_j$ in $\mathfrak g/\mathfrak g^2$ must be distinct up to sign.  Alternatively, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
 Theorem~\ref{thm:denominator} in terms of $d$, or prove condition (N) with respect to the ideal
 $\mathfrak b$ of Section~\ref{sec:nonprincipal} for the totally positive $\beta\in\mathfrak b^2$ with
 $\Tr(\lambda\beta)\le r_d$; by Corollary~\ref{cor:denominator} each of these gives finiteness.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of

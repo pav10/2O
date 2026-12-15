@@ -350,9 +350,16 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
 * **Numbers** (§6, `src/zd_principal.py`, `src/siegel_rows.gp`, `src/psdcount_split.c`): Siegel's
   identity as an exact rational LP with dual certificates; corrected upper bounds for L ≅ ℤ^d in
   `results/etype/zd_bounds.txt` (classical 100.1, all forms 204.3 at d = 43).  Splitting by the numbers
-  of prime ideals of norm 2, 3, 4, 5, 7 (box covering, `results/etype/zd_cover.txt`):
-  **no field of degree 16 ≤ d ≤ 43 with principal codifferent, L ≅ ℤ^d and a classical universal
-  ℤ-form** (Theorem 6.1, unconditional).
+  of prime ideals of norm 2, 3, 4, 5, 7 (box covering, `results/etype/zd_cover.txt`) first gave
+  classical forms for 16 ≤ d ≤ 43.
+* **Units w_i ± w_j** (Lemma 4.2(4)): if L ≅ ℤ^d with orthonormal units w_i, then Tr(δ₀(w_i ± w_j)²) = 2 and
+  Lemma 8.2 (a non-unit x has Tr(δx²) ≥ μ(δ) + 2) make every w_i ± w_j a unit.  So the ±w_i have 2d distinct
+  nonzero residues modulo every prime: **every prime ideal has norm ≥ 2d+1 (odd) or ≥ d+1 (even)**.  Equality
+  in Q(√5) (norm 5) and Q(ζ₇)⁺ (norm 7).  With only these norms in the divisor factor (mode `large`,
+  `results/etype/zd_largeprimes.txt`), the LP fails at D = ρ_d^d: **no field of degree 13 ≤ d ≤ 43 with
+  principal codifferent, L ≅ ℤ^d and a classical universal ℤ-form, and none with any universal ℤ-form for
+  d = 34, 35, 37–43** (Theorem 6.1; no box covering needed).  Remaining factors over ρ_d: classical 1.03
+  (d = 12) to 1.47 (d = 6); all forms ≤ 1.83, and < 1.01 at d = 33, 36.
 * **Factorization length** (Lemma 8.2, Cor. 8.3, all fields, d ≤ 43; `src/factorlen.gp`): by KY1, Lemma 4.6,
   a product γ of j non-units has Tr(δγ) ≥ μ(δ) + j, μ(δ) = min Tr(δ·) on O⁺.  Hence every integer n is a
   product of at most (n−1)m(K) ≤ (n−1)r_d non-units; if m(K) = 1 then 2 is irreducible (inert if h = 1).
@@ -419,12 +426,18 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   6 for 24, 26–31; 7 for 32, 33; none ≤ 12 for d ≤ 16 or d ≥ 34.  **Cor. 8.16:** for 17 ≤ d ≤ 33, B(𝔭) > L*_d
   rules out classical universal forms (degree 1 and norm 2 or 3 always; norm 5 for d = 21, 22, 23, 25, 31;
   norm 4 if d ≠ 24 and w > 2L*_d, i.e. no column type of the code occupies d − 2L*_d or more coordinates).
+* **Collision lemma** (Lemma 8.16, Cor. 8.17): if (𝔤, Tr λxy) ≅ ℤ^d and T₁ = {λc_j²}, then for x ∈ 𝔤 with
+  Tr(λx²) ≤ 2 the ideal (x𝔤⁻¹)² has no principal divisor ≠ O (Lemma 8.2 plus KY1 4.5, 4.6), so the c_j are
+  nonzero and distinct up to sign modulo 𝔤².  For a prime 𝔭 with B(𝔭) > 1: N𝔭 ≥ 2d+1 (odd) or ≥ d+1.  Hence,
+  for **all forms and every d ≤ 43, without an LP**: a degree-1 prime of norm p < d in the square-root class
+  with lattice ℤ^d excludes the field, and so does a norm-4 prime with w(𝔭) ≥ 3 (d ≥ 5).  B(𝔭) > 4 forces
+  p = 2 and f ≥ 5 (d ≤ 36), so Cor. 8.16 now matters only for primes above 2 of degree ≥ 5.
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
   x³−8x²+15x−7, conductor 19, or 2−ζ₉−ζ₉⁻¹), confirmed at every conjugate.  With Prop. 7.1, none of the
   50 abelian fields of degree 9, 10, 11, 13 and conductor ≤ 200 has a universal ℤ-form.
-* **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms and classical 9 ≤ d ≤ 15 (half-integral counts);
+* **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms for 9 ≤ d ≤ 33 and d = 36, classical 9 ≤ d ≤ 12;
   the non-principal case: bound η(K) for universal fields, or prove condition (N) over 𝔟 for elements
   of twisted trace ≤ r_d (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible); bounding n_μ is
   equivalent to the conclusion for fields with large V(K).

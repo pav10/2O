@@ -3,6 +3,7 @@
 # Run from higher-degree/:
 #   python3 src/zd_principal.py table            -> results/etype/zd_bounds.txt
 #   python3 src/zd_principal.py cover DEGREES MODES QS   (e.g. cover 17,18 1 2,3,4,5,7)
+#   python3 src/zd_principal.py large            -> results/etype/zd_largeprimes.txt
 # Notation and proofs: notes/roadmap-d43.tex, Sections 2, 5 and 6.  Everything is exact or rounded in the safe direction:
 # the LP is solved in rational arithmetic and its value is certified by an explicit dual solution.
 import sys, math
@@ -128,8 +129,8 @@ def excluded(mode, d, t, seq, use_lp=True):
     D = mp.e ** t; v = value(mode, d, D, seq, use_lp)
     if v is None: return None
     return mpf(v.numerator) / v.denominator < D ** mpf(1.5) / (4 * mpi ** 2) ** d
-def threshold(mode, d, seq, use_lp):
-    lo, hi = 0.0, d * math.log(5000.0)
+def threshold(mode, d, seq, use_lp, lo=0.0):
+    hi = d * math.log(5000.0)
     if excluded(mode, d, hi, seq, use_lp) is None: return None
     assert excluded(mode, d, hi, seq, use_lp)
     for _ in range(40):
@@ -137,6 +138,11 @@ def threshold(mode, d, seq, use_lp):
         if excluded(mode, d, mid, seq, use_lp): hi = mid
         else: lo = mid
     return math.exp(hi / d)
+
+def seq_large(d):
+    """Prime-ideal norms of a field in which w_i +- w_j are units (Lemma 4.2(4) of the roadmap): every prime ideal
+    has norm >= 2d+1 if odd and >= d+1 if even; each p^f is listed floor(d/f) times."""
+    return [q for q, p, f in PP if q >= (d + 1 if p == 2 else 2 * d + 1) for _ in range(d // f)]
 
 # ---------- lower bound: pairs w_i +- w_j with congruences ----------
 def logc(d, a):
@@ -199,3 +205,17 @@ if __name__ == '__main__':
                 r = cover(mode, d, QS, [0] * len(QS), [maxk(d, q) for q in QS], stats)
                 out.append(f"{'classical' if mode == 1 else 'all forms'}: " + ("EXCLUDED" if r is None else f"open at k={r}") + f" ({stats[0]} boxes)")
             print("  ".join(out), flush=True)
+    elif sys.argv[1] == 'large':
+        print("# Principal codifferent, L = Z^d, every prime ideal of norm >= 2d+1 (odd) or >= d+1 (even), Lemma 4.2(4).")
+        print("# Linear programme at D = rho_d^d: EXCLUDED, or the least upper bound for |Delta|^{1/d} above rho_d")
+        print("# (bisection, monotone for D >= rho_d^d since then X_n >= 1 for n >= 2).  n/a: counts missing.")
+        print("#  d    rho_d | classical | all forms")
+        for d in range(2, 44):
+            t = d * logL(d, [], []); seq = seq_large(d); out = [f"{d:3d} {math.exp(t / d):8.3f} |"]
+            for mode in (1, 2):
+                ex = excluded(mode, d, t, seq)
+                if ex is None: out.append("      n/a")
+                elif ex: out.append(" EXCLUDED")
+                else: out.append(f"{threshold(mode, d, seq, True, lo=t):9.2f}")
+                out.append("|")
+            print(" ".join(out), flush=True)

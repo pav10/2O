@@ -1,0 +1,46 @@
+# Principal codifferent, L = Z^d, every prime ideal of norm >= 2d+1 (odd) or >= d+1 (even), Lemma 4.2(4).
+# Linear programme at D = rho_d^d: EXCLUDED, or the least upper bound for |Delta|^{1/d} above rho_d
+# (bisection, monotone for D >= rho_d^d since then X_n >= 1 for n >= 2).  n/a: counts missing.
+#  d    rho_d | classical | all forms
+  2    2.236 |      2.35 |      2.35 |
+  3    3.591 |      3.71 |      3.71 |
+  4    5.019 |      5.22 |      5.22 |
+  5    6.496 |      6.83 |      6.83 |
+  6    8.009 |     11.78 |     14.65 |
+  7    9.549 |     10.31 |     10.31 |
+  8   11.110 |     13.75 |     18.41 |
+  9   12.688 |     14.91 |     20.75 |
+ 10   14.281 |     15.87 |     22.08 |
+ 11   15.885 |     16.83 |     23.54 |
+ 12   17.499 |     17.96 |     25.34 |
+ 13   19.122 |  EXCLUDED |     26.93 |
+ 14   20.752 |  EXCLUDED |     28.80 |
+ 15   22.389 |  EXCLUDED |     30.68 |
+ 16   24.032 |  EXCLUDED |     31.57 |
+ 17   25.680 |  EXCLUDED |     32.74 |
+ 18   27.332 |  EXCLUDED |     34.09 |
+ 19   28.988 |  EXCLUDED |     35.33 |
+ 20   30.649 |  EXCLUDED |     36.83 |
+ 21   32.312 |  EXCLUDED |     38.26 |
+ 22   33.979 |  EXCLUDED |     39.67 |
+ 23   35.649 |  EXCLUDED |     41.30 |
+ 24   37.321 |  EXCLUDED |     42.41 |
+ 25   38.996 |  EXCLUDED |     43.50 |
+ 26   40.673 |  EXCLUDED |     44.59 |
+ 27   42.352 |  EXCLUDED |     45.67 |
+ 28   44.033 |  EXCLUDED |     46.90 |
+ 29   45.716 |  EXCLUDED |     48.12 |
+ 30   47.401 |  EXCLUDED |     50.46 |
+ 31   49.087 |  EXCLUDED |     50.72 |
+ 32   50.774 |  EXCLUDED |     51.79 |
+ 33   52.463 |  EXCLUDED |     52.69 |
+ 34   54.154 |  EXCLUDED |  EXCLUDED |
+ 35   55.845 |  EXCLUDED |  EXCLUDED |
+ 36   57.538 |  EXCLUDED |     57.80 |
+ 37   59.232 |  EXCLUDED |  EXCLUDED |
+ 38   60.927 |  EXCLUDED |  EXCLUDED |
+ 39   62.623 |  EXCLUDED |  EXCLUDED |
+ 40   64.320 |  EXCLUDED |  EXCLUDED |
+ 41   66.017 |  EXCLUDED |  EXCLUDED |
+ 42   67.716 |  EXCLUDED |  EXCLUDED |
+ 43   69.416 |  EXCLUDED |  EXCLUDED |
