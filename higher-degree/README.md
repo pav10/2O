@@ -375,12 +375,20 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   disguise, not a reduction; the missing input is condition (N) over 𝔟.  Cubic check: 13, 266, 736, 1356
   box points against volume/covolume 14.3, 260.3, 736.2, 1352.5, all self-minimal.  Thresholds are
   astronomical (d = 9: |Δ| > 10^213 for primitive fields).
+* **Condition (N) up to a denominator** (Theorem 8.8, Cor. 8.9; `src/nK.gp`, `results/etype/nK_abelian.txt`):
+  take an integral 𝔤 with 𝔤²𝔇 = (κ) principal (Hecke), κ ≫ 0, λ = κ⁻¹.  Then O^∨ = λ𝔤², (𝔤, Tr(λxy)) is
+  unimodular, and for ν ∈ T_ℓ the integer κν ∈ 𝔤² is ωᵗMω by (N) over O, so T_ℓ ⊆ λ{ωᵗMω} with the
+  Gram matrix of the overlattice L' = (O, Tr(λxy)) ⊇ L_𝔤 (index N𝔤, min L' ≥ m(K)/η).  Hence
+  #T_ℓ ≤ a_d(ℓη(K)/m(K)) and |Δ| ≤ B(d, η(K)), where η(K) = least max σ_j(g)² over g in such 𝔤
+  (η ≤ n(K)², n(K) = least integer in such 𝔤).  Principal case: η = 1 (Cor. 3.2).  Universal fields with
+  |Δ| → ∞ need η(K) → ∞.  Census: the 16 non-principal abelian fields with all unit signatures
+  (d ≤ 15, conductor ≤ 200, all h = 3) have n(K) ∈ {2, 3, 7} and η(K) ≤ 9.
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
   x³−8x²+15x−7, conductor 19, or 2−ζ₉−ζ₉⁻¹), confirmed at every conjugate.  With Prop. 7.1, none of the
   50 abelian fields of degree 9, 10, 11, 13 and conductor ≤ 200 has a universal ℤ-form.
 * **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms and classical 9 ≤ d ≤ 15 (half-integral counts);
-  the non-principal case: condition (N) over the Hecke square root 𝔟 of the codifferent class, for
-  elements of twisted trace ≤ r_d (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible);
-  bounding n_μ is equivalent to the conclusion for fields with large V(K).
+  the non-principal case: bound η(K) for universal fields, or prove condition (N) over 𝔟 for elements
+  of twisted trace ≤ r_d (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible); bounding n_μ is
+  equivalent to the conclusion for fields with large V(K).

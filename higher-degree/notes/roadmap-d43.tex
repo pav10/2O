@@ -80,8 +80,10 @@ The programme has four parts.
   argument is needed.  Siegel's formula for the class of $\Dif$ reduces this case to counting the
   self-minimal elements of $\OKd$ (Proposition~\ref{prop:selfmin}), and a reducible $2$ forces
   $m(K)\ge2$ (Corollary~\ref{cor:length}).  The number of self-minimal elements is of exact order
-  $|\Delta_K|^{1/2}$ when no subfield has small discriminant (Proposition~\ref{prop:nmu}), so what is
-  missing is condition~(N) over a square root of the class of $\Dif$.
+  $|\Delta_K|^{1/2}$ when no subfield has small discriminant (Proposition~\ref{prop:nmu}), and a
+  universal form gives condition~(N) over a square root $\mathfrak g$ of the class of $\Dif^{-1}$ up to
+  a denominator $\eta(K)$ (Theorem~\ref{thm:denominator}).  So only fields with large $\eta(K)$
+  remain (Corollary~\ref{cor:denominator}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
@@ -920,6 +922,87 @@ small discriminant, and then $\Tr_{K/F}$ maps the self-minimal elements of $\OKd
 self-minimal elements of $\mathcal O_F^\vee$ of the same trace, since
 $\Tr_F(\Tr_{K/F}(\delta)\beta)=\Tr_K(\delta\beta)$ for $\beta\in\mathcal O_F^+$.
 
+\subsection*{Condition (N) up to a denominator}
+
+A universal form gives condition~(N) over $\OK$, not over $\mathfrak b$.  We can still use it in the
+class of $\mathfrak b$ if we choose the square root integral and pay with a denominator.  Let
+$\mathcal G(K)$ be the set of integral ideals $\mathfrak g$ of $\OK$ such that $\mathfrak g^2\Dif$ is
+principal.  By Hecke's theorem $\mathcal G(K)$ is not empty, and $\OK\in\mathcal G(K)$ if and only
+if $\OKd$ is principal.  For $\mathfrak g\in\mathcal G(K)$ put
+\[
+  \eta(\mathfrak g)=\min\bigl\{\max_j\sigma_j(g)^2:\ g\in\mathfrak g\setminus\{0\}\bigr\},
+\]
+let $n(\mathfrak g)$ be the least positive integer in $\mathfrak g$, so that $\eta(\mathfrak g)\le n(\mathfrak g)^2$,
+and let $\eta(K)$ and $n(K)$ be the minima over $\mathcal G(K)$.
+
+\begin{theorem}\label{thm:denominator}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form, let
+$\mathfrak g\in\mathcal G(K)$, let $\kappa$ be a totally positive generator of $\mathfrak g^2\Dif$, and put
+$\lambda=\kappa^{-1}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:den1} $\OKd=\lambda\mathfrak g^2$, and $(\mathfrak g,\Tr(\lambda xy))$ is a unimodular lattice.
+\item\label{it:den2} The lattice $L'=(\OK,\Tr(\lambda xy))$ contains it with index $\N\mathfrak g$, and
+  $\min L'\ge m(K)/\eta(\mathfrak g)$.
+\item\label{it:den3} Let $\omega$ be a $\Z$-basis of $\OK$ and $G'$ its Gram matrix in $L'$.  For every $\ell\ge1$,
+  \[
+    T_\ell\subseteq\{\lambda\,\omega^tM\omega:\ M\succeq0,\ M_{ii}\in\Z,\ 2M_{ij}\in\Z,\ \Tr(MG')=\ell\},
+  \]
+  and hence $\#T_\ell\le a_d(\ell\,\eta(\mathfrak g)/m(K))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A totally positive generator exists because there are units of every signature
+\cite[Corollary~4.5]{KY1}.  \ref{it:den1} We have $\lambda\mathfrak g^2=\Dif^{-1}$, so the form is integral,
+and its determinant is $\N(\lambda)\N\mathfrak g^2|\Delta_K|=1$ since $\N(\kappa)=\N\mathfrak g^2|\Delta_K|$.
+\ref{it:den2} The index is $[\OK:\mathfrak g]=\N\mathfrak g$.  For $x\in\OK\setminus\{0\}$ and
+$g\in\mathfrak g\setminus\{0\}$ we have $gx\in\mathfrak g$, so $\lambda g^2x^2$ is a totally positive
+element of $\OKd$, and $m(K)\le\Tr(\lambda g^2x^2)\le\max_j\sigma_j(g)^2\,\Tr(\lambda x^2)$.
+\ref{it:den3} For $\nu\in T_\ell$ the element $\kappa\nu$ lies in $\kappa\OKd=\mathfrak g^2\subseteq\OK$ and is
+totally positive.  By \cite[Proposition~3.1]{KY1}, $\kappa\nu=\omega^tM\omega$ with $M$ as stated, and
+then $\nu=\lambda\,\omega^tM\omega$ and $\ell=\Tr\nu=\Tr(MG')$.  Different $\nu$ need different $M$, and by
+\ref{it:den2} these $M$ satisfy $\Tr(MG')\le(\ell\,\eta(\mathfrak g)/m(K))\min L'$.
+\end{proof}
+
+For principal $\OKd$ we take $\mathfrak g=\OK$, and Theorem~\ref{thm:denominator} is
+Theorem~\ref{thm:principal}\ref{it:layers}.  In general it is condition~(N) over $\mathfrak g$ with the
+denominators allowed by the overlattice $L'$, which is the form of condition~(N) over $\mathfrak b$ that
+a universal form actually provides.
+
+\begin{corollary}\label{cor:denominator}
+For every $d\le43$ and $E\ge1$ there is $B(d,E)$ such that every totally real field $K$ of degree
+$d$ with a universal $\Z$-form and $\eta(K)\le E$ has $|\Delta_K|\le B(d,E)$.  In particular, for every
+$N$ only finitely many totally real fields of degree $d$ with $n(K)\le N$ admit a universal $\Z$-form.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:denominator} and $m(K)\ge1$, $\#T_\ell\le a_d(\ell E)$ for $\ell\le r_d$, a bound
+independent of $\Delta_K$.  By the remark after Lemma~\ref{lem:master}, this bounds $|\Delta_K|$.
+\end{proof}
+
+For principal codifferent $\eta(K)=1$, and the corollary is Corollary~\ref{cor:finite}.  With
+Proposition~\ref{prop:nmu} the bound is direct: if $V(K)\ge81d(d-1)^3$, then
+$\frac{\kappa_{d-1}}{\sqrt d}(18d)^{1-d}|\Delta_K|^{1/2}\le n_1\le\#T_1\le a_d(\eta(K))$.  So along every
+sequence of universal fields with $|\Delta_K|\to\infty$ we must have $\eta(K)\to\infty$, that is, every
+element of every ideal in $\mathcal G(K)$ must have a large conjugate.
+
+The invariants are small in practice.  For the $16$ abelian fields of degree at most $15$ and conductor
+at most $200$ with units of every signature and non-principal codifferent, all with class group
+$\Z/3\Z$, we found $n(K)\in\{2,3,7\}$ and $\eta(K)\le9$ (\file{src/nK.gp},
+\file{results/etype/nK\_abelian.txt}; the search for $\eta$ covers all $g$ with $\Tr(g^2)\le9d$, so the
+values are exact).  For the five nonic fields of Section~\ref{sec:T2}, $n(K)=7,7,3,3,3$
+and $\eta(K)=6.29,6.29,9,6.29,6.41$; the minimizing elements lie in the cubic subfields, or are $3$.
+The numbers $a_d(\ell\eta)$ are far too large for Lemma~\ref{lem:master} to exclude these fields,
+which condition~(N) already excludes, so Corollary~\ref{cor:denominator} is a finiteness theorem
+rather than a test.  Making it explicit needs the methods of Section~\ref{sec:numbers} for the
+lattices $L'$, which are overlattices of index $\N\mathfrak g$ of unimodular lattices.
+
+What is left of the non-principal case is the family of fields in which $\eta(K)$ is large.  Since
+$\eta(K)\le n(K)^2$, in such a field no integral divisor of $n\OK$, for small integers $n$, lies in a
+class whose square is $[\Dif]^{-1}$.  Chebotarev's theorem makes this rare, but we see no way to
+exclude it uniformly: under GRH the known bounds for the least prime ideal in a given class are
+powers of $h_K\log|\Delta_K|$, which grow with $|\Delta_K|$.
+
 \subsection*{The lower bound for ideal lattices}
 
 The lower-bound side of Section~\ref{sec:lower} does not need principality.  If the unimodular
@@ -971,9 +1054,12 @@ and applies to every $L$.
 \end{problem}
 
 \begin{problem}\label{pr:nonprincipal}
-In the non-principal case, prove condition (N) with respect to the ideal $\mathfrak b$ of
-Section~\ref{sec:nonprincipal}, at least for the totally positive $\beta\in\mathfrak b^2$ with
-$\Tr(\lambda\beta)\le r_d$.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of
+In the non-principal case, show that a universal $\Z$-form bounds the invariant $\eta(K)$ of
+Theorem~\ref{thm:denominator} in terms of $d$, or prove condition (N) with respect to the ideal
+$\mathfrak b$ of Section~\ref{sec:nonprincipal} for the totally positive $\beta\in\mathfrak b^2$ with
+$\Tr(\lambda\beta)\le r_d$.  Either one finishes the non-principal case by
+Corollary~\ref{cor:denominator}, and the second implies the first in the sense that it gives the
+same bound with $\eta=1$.  By Proposition~\ref{prop:nmu}, a bound for the numbers $n_\mu$ of
 Proposition~\ref{prop:selfmin} is equivalent to the conclusion for fields with large $V(K)$, so it is
 not an easier target.  When $r_d=2$ it suffices to treat fields with $m(K)=1$, in which $2$ is
 irreducible (Corollary~\ref{cor:length}).
