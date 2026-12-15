@@ -59,3 +59,35 @@ etaK(bnf, B) =
     if (hasdiv(bnf, idealhnf(nf, c), H), best = [h, lift(g), minpoly(g)]));
   best;
 }
+
+\\ an integral divisor of the ideal I lying in one of the classes H (as an ideal), or 0
+getdiv(bnf, I, H) =
+{
+  my(nf = bnf.nf, F = idealfactor(nf, I), P = F[,1], E = F[,2], C, cyc = bnf.cyc);
+  C = vector(#P, i, bnfisprincipal(bnf, P[i], 0));
+  forvec(a = vector(#P, i, [0, E[i]]),
+    if (setsearch(H, vector(#cyc, k, sum(i = 1, #P, a[i] * C[i][k]) % cyc[k])),
+      return(idealfactorback(nf, P, a~))));
+  0;
+}
+
+\\ the lattice (g, Tr(lambda xy)), lambda = 1/kappa, kappa >> 0 generating g^2 D, for the ideal g dividing gO_K
+\\ (g as found by etaK).  Returns [det, number of norm-1 vectors, minimum, N(g)].
+glattice(bnf, gel) =
+{
+  my(nf = bnf.nf, d = poldegree(nf.pol), t, H, G, J, kap, s, B, M, Gr);
+  t = bnfisprincipal(bnf, idealinv(nf, nf.diff), 0); H = Set(halves(t, bnf.cyc));
+  G = getdiv(bnf, idealhnf(nf, gel), H);
+  J = idealmul(nf, idealpow(nf, G, 2), nf.diff);
+  kap = bnfisprincipal(bnf, J, 1)[2];                         \\ a generator of g^2 D
+  s = nfeltsign(nf, kap);                                      \\ make it totally positive with a unit of the same signature
+  my(U = concat([-1], bnf.fu), SG = matrix(d, #U, i, j, (1 - nfeltsign(nf, U[j])[i]) / 2), w);
+  w = matsolve(Mod(SG, 2), Mod(vector(d, i, (1 - s[i]) / 2)~, 2));
+  kap = nfeltmul(nf, kap, nffactorback(nf, U, lift(w)));
+  if (vecmin(nfeltsign(nf, kap)) < 0, error("glattice: sign"));
+  B = idealhnf(nf, G);                                         \\ Z-basis of g (columns, in nf.zk coordinates)
+  M = nf[5][1]; my(kv = nfeltembed(nf, kap));
+  Gr = matrix(d, d, i, j, sum(k = 1, d, (M * B[,i])[k] * (M * B[,j])[k] / kv[k]));
+  Gr = round(real(Gr) * 10^6) / 10^6;
+  [matdet(Gr), #qfminim(round(Gr), 1)[3] * 2, qfminim(round(Gr), , 1)[1], idealnorm(nf, G)];
+}

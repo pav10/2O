@@ -994,8 +994,8 @@ values are exact).  For the five nonic fields of Section~\ref{sec:T2}, $n(K)=7,7
 and $\eta(K)=6.29,6.29,9,6.29,6.41$; the minimizing elements lie in the cubic subfields, or are $3$.
 The numbers $a_d(\ell\eta)$ are far too large for Lemma~\ref{lem:master} to exclude these fields,
 which condition~(N) already excludes, so Corollary~\ref{cor:denominator} is a finiteness theorem
-rather than a test.  Making it explicit needs the methods of Section~\ref{sec:numbers} for the
-lattices $L'$, which are overlattices of index $\N\mathfrak g$ of unimodular lattices.
+rather than a test.  Theorem~\ref{thm:explicit} below makes it explicit when the unimodular lattice is
+$\Z^d$.
 
 What is left of the non-principal case is the family of fields in which $\eta(K)$ is large.  Since
 $\eta(K)\le n(K)^2$, in such a field no integral divisor of $n\OK$, for small integers $n$, lies in a
@@ -1013,6 +1013,68 @@ becomes $\N(\lambda)\N(b_x)^2=|\Delta_K|^{-1}\N(b_x\mathfrak b^{-1})^2$ with $b_
 $\N(b_x\mathfrak b^{-1})\ge1$ replaces $|\N(w_i)|=1$.  Hence $|\Delta_K|^{1/d}\ge\rho_d$ whenever
 $(\mathfrak b,\Tr(\lambda xy))\cong\Z^d$, which holds for $d\le7$.  The upper-bound side is what is
 missing: it would need condition~(N) over $\mathfrak b$.
+
+\subsection*{Explicit bounds}
+
+When the unimodular lattice of Theorem~\ref{thm:denominator} is $\Z^d$, the counts of
+Section~\ref{sec:numbers} apply with the trace scaled by $\eta$.
+
+\begin{theorem}\label{thm:explicit}
+Let $K$, $\mathfrak g$ and $\lambda$ be as in Theorem~\textup{\ref{thm:denominator}}, and assume that
+$(\mathfrak g,\Tr(\lambda xy))$ has an orthonormal basis $c_1,\dots,c_d$.  Let $g\in\mathfrak g\setminus\{0\}$
+and $E=\max_j\sigma_j(g)^2$.  Then $m(K)=1$, $|\Delta_K|^{1/d}\ge\rho_d$, and for every $\ell\ge1$ the map
+$\nu\mapsto g^2\nu$ sends $T_\ell$ injectively into
+\[
+  \{\lambda\,c^tMc:\ M\succeq0,\ M_{ii}\in\Z,\ 2M_{ij}\in\Z,\ 1\le\Tr M\le E\ell\},
+\]
+with $M$ integral if the universal form is classical.  In particular
+$\#T_\ell\le\sum_{t\le E\ell}\#\mathcal S_t(\Z^d)$.
+\end{theorem}
+
+\begin{proof}
+The elements $\lambda c_i^2$ have trace $1$, so $m(K)=1$, and the lower bound is the previous
+subsection.  Let $Q$ be the universal form, of rank $r$, with $Q(x)=B(x,x)$.  For $\nu\in T_\ell$ we have
+$\kappa\nu\in\mathfrak g^2\cap\OK^+$, so $\kappa\nu=Q(v)$ with $v\in\OK^r$.  Then $gv\in\mathfrak g^r$, so
+$gv=\sum_ic_if_i$ with $f_i\in\Z^r$, and $g^2\kappa\nu=Q(gv)=c^tMc$ with $M=(B(f_i,f_j))$.  Hence
+$g^2\nu=\lambda c^tMc$, and $\Tr M=\Tr(g^2\nu)\le\max_j\sigma_j(g)^2\Tr\nu=E\ell$.  The map is injective
+since $g\ne0$.
+\end{proof}
+
+We fed these bounds into the linear programme of Section~\ref{sec:numbers}, with two changes
+(the script is \file{src/zd\_nonprincipal.py}, its output \file{results/etype/zd\_nonprincipal.txt}).  The
+coefficient $a_1$ is bounded like the others, since $\sigma(\nu\Dif)$ need not be $1$ for $\nu\in T_1$,
+and the divisor factor allows every configuration of prime ideals, since
+Lemma~\ref{lem:Zd}\ref{it:two} uses units.  For this we computed the classical counts $c_k(12)$,
+$k\le12$ (\file{results/etype/psd\_counts.txt}).  Table~\ref{tab:explicit} lists some of the resulting
+upper bounds for $|\Delta_K|^{1/d}$.  Since $\N\mathfrak g\ge2$ in the non-principal case, $E\ge2^{2/d}$.
+
+\begin{table}[ht]
+\centering
+\caption{Upper bounds for $|\Delta_K|^{1/d}$ under Theorem~\ref{thm:explicit}, classical forms
+(all forms in brackets where the counts suffice); $\rho_d$ is the lower bound.}\label{tab:explicit}
+\begin{tabular}{rr|rrrrrr}
+$d$ & $\rho_d$ & $E=1.5$ & $E=2$ & $E=3$ & $E=4$ & $E=5$ & $E=6$\\\hline
+$6$ & $8.01$ & $142$ $[229]$ & $291$ $[697]$ & $1043$ $[6084]$ & $3270$ & $9468$ & $25483$\\
+$9$ & $12.69$ & $169$ $[283]$ & $357$ $[681]$ & $1056$ $[4631]$ & $2957$ & $7646$ & $18566$\\
+$10$ & $14.28$ & $178$ $[314]$ & $394$ $[712]$ & $1094$ $[4317]$ & $2909$ & $7195$ & $17211$\\
+$11$ & $15.88$ & $187$ $[325]$ & $414$ $[714]$ & $1115$ $[3985]$ & $2820$ & $6679$ & $15357$\\
+$13$ & $19.12$ & $208$ $[346]$ & $475$ $[762]$ & $1163$ $[3608]$ & $2761$ & $6188$ & $13298$\\
+$16$ & $24.03$ & $251$ $[385]$ & $570$ $[1470]$ & $1795$ & $5203$ & & \\
+$20$ & $30.65$ & $322$ $[777]$ & $699$ $[2712]$ & $2517$ & & & \\
+$30$ & $47.40$ & $423$ & $951$ & & & & \\
+$43$ & $69.42$ & $491$ & & & & &
+\end{tabular}
+\end{table}
+
+So the non-principal case is finite and explicit whenever $\eta(K)$ is small and the lattice is
+$\Z^d$, but the bounds are far above $\rho_d$, and no field is excluded by them.  Even for $E=1.5$ the
+bound is between $7$ and $18$ times $\rho_d$.  Compared with Table~\ref{tab:model}, the losses are the coefficient
+$a_1$ and the growth of the counts with $E$.  For
+the nonic fields of Section~\ref{sec:T2} we checked Theorem~\ref{thm:denominator}\ref{it:den1}
+numerically: in all five, $(\mathfrak g,\Tr(\lambda xy))$ is unimodular, and it is $\Z^9$ for the
+conductors $133$ and $171$ and $\Z\perp E_8$ for the conductor $189$ (\file{src/nK.gp}).  Three of the
+first four have $\eta(K)=6.285\ldots$, so a classical universal form would give
+$|\Delta_K|^{1/9}\le18567$, against the actual values $50.1$ and $59.3$.
 
 \subsection*{Nonic abelian fields}
 

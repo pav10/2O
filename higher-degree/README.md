@@ -383,6 +383,13 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   (η ≤ n(K)², n(K) = least integer in such 𝔤).  Principal case: η = 1 (Cor. 3.2).  Universal fields with
   |Δ| → ∞ need η(K) → ∞.  Census: the 16 non-principal abelian fields with all unit signatures
   (d ≤ 15, conductor ≤ 200, all h = 3) have n(K) ∈ {2, 3, 7} and η(K) ≤ 9.
+* **Explicit bounds** (Theorem 8.10, Table 2; `src/zd_nonprincipal.py`, `results/etype/zd_nonprincipal.txt`): if
+  moreover (𝔤, Tr(λxy)) ≅ ℤ^d and g ∈ 𝔤 has max σ_j(g)² = E, then ν ↦ g²ν maps T_ℓ injectively to
+  λ{cᵗMc : Tr M ≤ Eℓ}, so #T_ℓ ≤ Σ_{t≤Eℓ} #S_t(ℤ^d), m(K) = 1 and |Δ|^{1/d} ≥ ρ_d.  Fed into the exact LP of
+  §6 (a₁ bounded like the others, all prime configurations): e.g. classical, d = 9: |Δ|^{1/9} ≤ 169, 357,
+  1056, 2957, 7646, 18566 for E = 1.5, 2, 3, 4, 5, 6.  Needed the new classical counts c_k(12)
+  (added to `results/etype/psd_counts.txt`).  No exclusions: the bounds are 7–18× ρ_d already at E = 1.5.
+  The nonic fields of conductor 133, 171 have (𝔤, Tr λxy) ≅ ℤ⁹ (189: ℤ ⊥ E₈); three have η = 6.285.
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial

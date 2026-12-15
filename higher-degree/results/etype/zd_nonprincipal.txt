@@ -1,0 +1,76 @@
+# Non-principal codifferent, (g, Tr(lambda xy)) = Z^d, g in g with max sigma_j(g)^2 <= E (src/zd_nonprincipal.py).
+# Upper bound for |Delta|^{1/d} from Siegel's identity (exact LP), all prime-ideal norms allowed; rho_d = lower bound.
+# Field excluded if bound < rho_d (marked *).  n/a: psd counts missing (classical t <= 12, all forms t <= 8).
+#  d   rho_d  mode       E=1.5    E=2      E=3      E=4      E=5      E=6     
+   2    2.24  classical     13.01    68.19   175.34   374.05   667.95  1206.12 
+   2    2.24  all forms     13.01    87.67   245.47   614.51  1282.46  2122.17 
+   3    3.59  classical     22.75    98.44   238.02   554.64  1123.75  2080.00 
+   3    3.59  all forms     22.75   123.19   438.97  1282.92  3118.07  6505.25 
+   4    5.02  classical     39.77   136.02   335.74   739.89  1463.92  2924.60 
+   4    5.02  all forms     39.77   180.14   590.77  1988.13  5568.35 13392.82 
+   5    6.50  classical     61.00   174.41   417.12   866.90  1653.60  3196.86 
+   5    6.50  all forms     61.00   220.64   687.03  2172.81  6383.82 17856.08 
+   6    8.01  classical    142.08   291.36  1043.06  3270.22  9468.01 25482.95 
+   6    8.01  all forms    229.42   697.30  6083.52 39612.97    n/a     n/a  
+   7    9.55  classical    114.13   278.88   576.71  1082.16  2064.00  3697.43 
+   7    9.55  all forms    114.13   332.70   886.44  2375.40  6818.89 19042.37 
+   8   11.11  classical    161.81   340.71  1080.60  3114.57  8222.90 21259.86 
+   8   11.11  all forms    269.20   693.38  5177.69 35839.71    n/a     n/a  
+   9   12.69  classical    168.63   357.38  1055.62  2957.01  7645.56 18566.21 
+   9   12.69  all forms    283.05   681.33  4630.85 30660.92    n/a     n/a  
+  10   14.28  classical    178.04   393.54  1094.01  2908.56  7194.51 17210.93 
+  10   14.28  all forms    313.53   711.54  4317.24 26882.01    n/a     n/a  
+  11   15.88  classical    186.89   413.72  1115.26  2819.59  6679.48 15357.43 
+  11   15.88  all forms    325.47   714.10  3985.02 22666.15    n/a     n/a  
+  12   17.50  classical    198.33   515.10  1944.49  6661.97    n/a     n/a  
+  12   17.50  all forms    341.20  1737.37    n/a     n/a     n/a     n/a  
+  13   19.12  classical    208.29   475.37  1163.30  2761.05  6187.84 13298.09 
+  13   19.12  all forms    345.79   761.63  3607.70 17800.94    n/a     n/a  
+  14   20.75  classical    226.55   539.53  1846.47  5819.77    n/a     n/a  
+  14   20.75  all forms    357.08  1567.16    n/a     n/a     n/a     n/a  
+  15   22.39  classical    239.06   555.33  1803.25  5435.52    n/a     n/a  
+  15   22.39  all forms    371.77  1487.78    n/a     n/a     n/a     n/a  
+  16   24.03  classical    251.48   569.67  1794.55  5202.52    n/a     n/a  
+  16   24.03  all forms    384.87  1469.98    n/a     n/a     n/a     n/a  
+  17   25.68  classical    266.56   588.17  1744.43  4938.87    n/a     n/a  
+  17   25.68  all forms    395.05  1420.84    n/a     n/a     n/a     n/a  
+  18   27.33  classical    309.24   688.10  2707.35    n/a     n/a     n/a  
+  18   27.33  all forms    799.55  3041.10    n/a     n/a     n/a     n/a  
+  19   28.99  classical    298.15   625.47  1742.19  4605.04    n/a     n/a  
+  19   28.99  all forms    428.42  1408.13    n/a     n/a     n/a     n/a  
+  20   30.65  classical    321.58   698.80  2516.55    n/a     n/a     n/a  
+  20   30.65  all forms    777.23  2711.60    n/a     n/a     n/a     n/a  
+  21   32.31  classical    325.09   707.52  2444.62    n/a     n/a     n/a  
+  21   32.31  all forms    777.25  2559.88    n/a     n/a     n/a     n/a  
+  22   33.98  classical    331.95   715.08  2410.80    n/a     n/a     n/a  
+  22   33.98  all forms    777.29  2487.10    n/a     n/a     n/a     n/a  
+  23   35.65  classical    336.64   726.31  2360.92    n/a     n/a     n/a  
+  23   35.65  all forms    781.82  2403.43    n/a     n/a     n/a     n/a  
+  24   37.32  classical    348.58   835.48    n/a     n/a     n/a     n/a  
+  24   37.32  all forms    850.70    n/a     n/a     n/a     n/a     n/a  
+  25   39.00  classical    353.81   749.16  2279.56    n/a     n/a     n/a  
+  25   39.00  all forms    784.74  2268.83    n/a     n/a     n/a     n/a  
+  26   40.67  classical    366.09   837.28    n/a     n/a     n/a     n/a  
+  26   40.67  all forms    838.60    n/a     n/a     n/a     n/a     n/a  
+  27   42.35  classical    373.22   833.00    n/a     n/a     n/a     n/a  
+  27   42.35  all forms    828.56    n/a     n/a     n/a     n/a     n/a  
+  28   44.03  classical    381.49   844.26    n/a     n/a     n/a     n/a  
+  28   44.03  all forms    834.39    n/a     n/a     n/a     n/a     n/a  
+  29   45.72  classical    392.31   842.78    n/a     n/a     n/a     n/a  
+  29   45.72  all forms    828.19    n/a     n/a     n/a     n/a     n/a  
+  30   47.40  classical    423.13   951.34    n/a     n/a     n/a     n/a  
+  31   49.09  classical    412.92   856.25    n/a     n/a     n/a     n/a  
+  31   49.09  all forms    833.14    n/a     n/a     n/a     n/a     n/a  
+  32   50.77  classical    431.29   947.88    n/a     n/a     n/a     n/a  
+  33   52.46  classical    432.97   948.92    n/a     n/a     n/a     n/a  
+  34   54.15  classical    440.84   956.49    n/a     n/a     n/a     n/a  
+  35   55.85  classical    443.24   952.11    n/a     n/a     n/a     n/a  
+  36   57.54  classical    451.83    n/a     n/a     n/a     n/a     n/a  
+  37   59.23  classical    454.61   958.74    n/a     n/a     n/a     n/a  
+  38   60.93  classical    460.15    n/a     n/a     n/a     n/a     n/a  
+  39   62.62  classical    467.60    n/a     n/a     n/a     n/a     n/a  
+  40   64.32  classical    472.97    n/a     n/a     n/a     n/a     n/a  
+  41   66.02  classical    477.33    n/a     n/a     n/a     n/a     n/a  
+  42   67.72  classical    541.31    n/a     n/a     n/a     n/a     n/a  
+  43   69.42  classical    491.19    n/a     n/a     n/a     n/a     n/a  
+# d = 9, E = 6.2852 (eta of the nonic fields of conductors 133 and 171), classical: |Delta|^(1/9) <= 18566.21
