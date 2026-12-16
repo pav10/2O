@@ -1341,7 +1341,11 @@ $37$ & $59.23$ & $580$ & & & &
 
 So the non-principal case is finite and explicit whenever $\eta(K)$ is small and the lattice is
 $\Z^d$, but the bounds stay above $\rho_d$, and no field is excluded by them.  For $E=2$ the classical bound is between $2.5$ times $\rho_d$ ($d=25$) and $13.7$ times $\rho_d$ ($d=32$),
-for $6\le d\le37$.  For the nonic fields of Section~\ref{sec:T2}
+for $6\le d\le37$.  Lemma~\ref{lem:nearmax} applies to the main and cross terms of
+Proposition~\ref{prop:sharp} as well, but at these discriminants the separation $d/(\ell|\Delta_K|^{1/d})$ is
+small and the gain is about one per cent: for $E=2$ the classical bounds become $48.9$ ($d=9$) and $64.8$
+($d=13$) (\file{src/zd\_nonprincipal.py}, mode \texttt{amgm}, \file{results/etype/zd\_nonprincipal\_amgm.txt}).
+For the nonic fields of Section~\ref{sec:T2}
 we checked Theorem~\ref{thm:denominator}\ref{it:den1} numerically: in all five,
 $(\mathfrak g,\Tr(\lambda xy))$ is unimodular, and it is $\Z^9$ for the conductors $133$ and $171$ and
 $\Z\perp E_8$ for the conductor $189$ (\file{src/nK.gp}).  Three of the first four have
@@ -1356,31 +1360,35 @@ $\mathfrak g^r$, that is, if condition~(N) held over $\mathfrak g$ itself, then 
 \lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d)\}$ and the counts would be those with $E=1$.
 
 \begin{corollary}\label{cor:conditional}
-Let $K$ be a totally real field of degree $17\le d\le33$ with non-principal codifferent and a classical
+Let $K$ be a totally real field of degree $14\le d\le33$ with non-principal codifferent and a classical
 universal $\Z$-form $Q$ of rank $r$, and let $\mathfrak g$ and $\lambda$ be as in
 Theorem~\textup{\ref{thm:denominator}}, with $(\mathfrak g,\Tr(\lambda xy))\cong\Z^d$.  Then some totally
 positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$ is not of the form $Q(v)$ with
-$v\in\mathfrak g^r$.  For $d\in\{18,20,21,22,23,25,30\}$ there is such a $\beta$ with
+$v\in\mathfrak g^r$.  For $d\in\{18,20,21,22,23,25,29,30\}$ there is such a $\beta$ with
 $\Tr(\lambda\beta)\le r_d$.
 \end{corollary}
 
 \begin{proof}
 Otherwise $T_\ell\subseteq\lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d)\}$ with $M$ integral for every
 $\ell\le12$ (respectively $\ell\le r_d$), and Proposition~\ref{prop:sharp} and Lemma~\ref{lem:cross} hold
-with these counts.  The linear programme then gives an upper bound for $|\Delta_K|^{1/d}$ equal to the
-lower bound $\rho_d$ of Theorem~\ref{thm:explicit}, and Siegel's formula fails already at
-$|\Delta_K|=\rho_d^d$.  The computation is the mode \texttt{conditional} of \file{src/zd\_nonprincipal.py};
-its output is \file{results/etype/zd\_nonprincipal\_conditional.txt}.
+with these counts.  For $17\le d\le33$ the linear programme then gives an upper bound for $|\Delta_K|^{1/d}$
+equal to the lower bound $\rho_d$ of Theorem~\ref{thm:explicit}, and Siegel's formula fails already at
+$|\Delta_K|=\rho_d^d$ (mode \texttt{conditional} of \file{src/zd\_nonprincipal.py}, output
+\file{results/etype/zd\_nonprincipal\_conditional.txt}).  For $14\le d\le16$, and for $L=r_d$ and $d=29$, we
+also apply Lemma~\ref{lem:nearmax} to the main and cross terms of Proposition~\ref{prop:sharp}, with
+$\#T_\mu$ bounded by the counts, below the threshold of the programme and iterated as in
+Section~\ref{sec:numbers} (mode \texttt{condamgm}, output
+\file{results/etype/zd\_nonprincipal\_conditional\_amgm.txt}).
 \end{proof}
 
-So for $17\le d\le33$ the whole gap in the non-principal case with lattice $\Z^d$ is the difference
+So for $14\le d\le33$ the whole gap in the non-principal case with lattice $\Z^d$ is the difference
 between condition~(N) over $\OK$, which a universal form provides, and condition~(N) over $\mathfrak g$.
 It is a local question.  A representation $\kappa\nu=Q(v)$ with $v\in\OK^r$ lies in $\mathfrak g^r$ if
 and only if its reduction $\bar v\in(\OK/\mathfrak g)^r$ vanishes, and $\bar v$ is always isotropic for
 $Q$, since $Q(v)\in\mathfrak g^2$.  So condition~(N) over $\mathfrak g$ can fail only if every
-representation of $\kappa\nu$ reduces to a nonzero isotropic vector modulo $\mathfrak g$.  For $d\le16$
-and $d\ge34$ a gap remains even with $E=1$ ($20.9$ against $19.1$ for $d=13$, $24.2$ against $24.0$ for
-$d=16$, $86.4$ against $69.4$ for $d=43$).  Its sources are the bound $\N(\nu\Dif)\le X_\ell$, which
+representation of $\kappa\nu$ reduces to a nonzero isotropic vector modulo $\mathfrak g$.  For $d\le13$
+and $d\ge34$ a gap remains even with $E=1$ and Lemma~\ref{lem:nearmax} ($19.66$ against $19.12$ for
+$d=13$, $85.5$ against $69.4$ for $d=43$).  Its sources are the bound $\N(\nu\Dif)\le X_\ell$, which
 replaces the mean of $\prod_j\sigma_j(\nu)$ over the trace simplex by its maximum (the ratio is
 $d^d(d-1)!/(2d-1)!$, that is $0.044$ for $d=9$ and $9\cdot10^{-5}$ for $d=25$), and for $d\ge34$ the
 Hermite floors $f_2(d)$ close to $1$, which make Lemma~\ref{lem:cross} inapplicable.
@@ -1497,13 +1505,13 @@ degree $1$ and norm $p<d$ whose square lies in the class of $\Dif^{-1}$ and whos
 prime ideal of norm $4$ with glue code of minimum weight at least $3$.  No linear programme is needed.
 
 \begin{corollary}\label{cor:glue}
-Let $K$ be a totally real field of degree $17\le d\le33$ with non-principal codifferent, let $\p$ be a
+Let $K$ be a totally real field of degree $14\le d\le33$ with non-principal codifferent, let $\p$ be a
 prime ideal as above, and let $L^*_d$ be the number in the table below.  If $B(\p)>L^*_d$, then $K$
 admits no classical universal $\Z$-form.
 \[
-\begin{array}{c|ccc}
-d & 17\text{--}23,\ 25 & 24,\ 26\text{--}31 & 32,\ 33\\\hline
-L^*_d & 4 & 6 & 7
+\begin{array}{c|cccc}
+d & 14\text{--}23,\ 25 & 29 & 24,\ 26\text{--}28,\ 30,\ 31 & 32,\ 33\\\hline
+L^*_d & 4 & 5 & 6 & 7
 \end{array}
 \]
 \end{corollary}
@@ -1513,23 +1521,24 @@ $L^*_d$ is the least $L\ge r_d$ such that the linear programme of Corollary~\ref
 condition~(N) over $\p$ for all traces $\ell\le L$, gives the upper bound $\rho_d$; more constraints only
 lower the bound, so every larger $L$ works too.  If $B(\p)>L^*_d$, Theorem~\ref{thm:glue} supplies this
 condition for $L=L^*_d$.  The computation is in \file{src/zd\_nonprincipal.py}, modes
-\texttt{lstar} and \texttt{glue}, with outputs \file{zd\_nonprincipal\_lstar.txt} and
-\file{zd\_nonprincipal\_glue.txt} in \file{results/etype}.
+\texttt{lstar}, \texttt{glue} and \texttt{condamgm} (the last with Lemma~\ref{lem:nearmax}, as in the proof
+of Corollary~\ref{cor:conditional}), with outputs \file{zd\_nonprincipal\_lstar.txt},
+\file{zd\_nonprincipal\_glue.txt} and \file{zd\_nonprincipal\_conditional\_amgm.txt} in \file{results/etype}.
 \end{proof}
 
 The hypotheses concern one prime ideal and the isometry class of one unimodular lattice; no list of
 fields is needed.  The lattice depends only on the class of $\p$, and a totally positive generator of
 $\p^2\Dif$ exists whenever $K$ has units of every signature, which a universal form forces.  For
-$d\le16$ and $d\ge34$ no $L\le12$ suffices, because even with $E=1$ the bound stays above $\rho_d$; for
-$d=16$ it is $24.18$ against $24.03$.  For $f\ge2$ the theorem needs the glue code to have no light
+$d\le13$ and $d\ge34$ no $L\le12$ suffices, because even with $E=1$ the bound stays above $\rho_d$.  For $f\ge2$ the theorem needs the glue code to have no light
 words: for norm $4$ the three nonzero words have weights $d-n_i$, where $n_1,n_2,n_3$ count the
 coordinates on which $\Lambda_j$ takes each of its three possible values, so $w(\p)=d-\max_in_i$.
 
 Since $L^*_d\ge4$, Corollary~\ref{cor:collision}\ref{it:col3} shows that the hypothesis $B(\p)>L^*_d$ can
-hold only for a prime ideal above $2$ of degree at least $5$.  The cases of degree $1$ and norm $4$ that
+hold only for a prime ideal above $2$ of norm at least $d+1$, so of degree at least $4$, and at least $5$
+when $d\ge16$.  The cases of degree $1$ and norm $4$ that
 Corollary~\ref{cor:glue} was designed for are settled instead by Corollary~\ref{cor:collision}, for all
 forms and without the linear programme.  So the glue code yields condition~(N) at the traces that
-Corollary~\ref{cor:conditional} needs only for prime ideals above $2$ of degree at least $5$.
+Corollary~\ref{cor:conditional} needs only for prime ideals above $2$ of norm at least $d+1$.
 
 \subsection*{Nonic abelian fields}
 
@@ -1580,7 +1589,7 @@ and applies to every $L$.
 In the non-principal case, prove condition (N) over an integral ideal $\mathfrak g\in\mathcal G(K)$ for
 the totally positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$, that is, exclude
 representations all of whose reductions modulo $\mathfrak g$ are nonzero isotropic vectors.  By
-Corollary~\ref{cor:conditional} this settles classical forms for $17\le d\le33$ when the lattice is
+Corollary~\ref{cor:conditional} this settles classical forms for $14\le d\le33$ when the lattice is
 $\Z^d$.  Theorem~\ref{thm:glue} does this when the class of $\mathfrak g$ contains a prime ideal $\p$ with
 $B(\p)>L^*_d$ (Corollary~\ref{cor:glue}), but by Corollary~\ref{cor:collision} such a prime lies above $2$
 and has degree at least $5$, and a prime ideal of degree $1$ and norm $p<d$, or of norm $4$ with

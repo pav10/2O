@@ -1,0 +1,8 @@
+# Non-principal codifferent, (g, Tr(lambda xy)) = Z^d: as results/etype/zd_nonprincipal.txt, with Lemma 6.3 of the
+# notes (near-maximal norms, src/amgm.py) applied for |Delta| below the established threshold, iterated.
+# Upper bounds for |Delta|^{1/d}; '*' = the programme fails at max(d, rho_d), i.e. the field is excluded.
+#  d   rho_d  mode       E=2      E=3      E=4     
+   9   12.69  classical     48.90   125.81   305.90 
+   9   12.69  all forms     86.17   455.87  2604.18 
+  13   19.12  classical     64.75   142.35   298.68 
+  13   19.12  all forms     99.12   376.38  1603.44 

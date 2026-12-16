@@ -10,6 +10,13 @@ sys.path.insert(0, 'src')
 import zd_principal as Z
 from fractions import Fraction as Fr
 from mpmath import mp, mpf, ceil, pi as mpi
+import amgm
+AMGM_LOGD = None   # log of an upper bound for |Delta|: multiply by the factor of Lemma 6.3 (src/amgm.py)
+def fac(d, l, N):
+    """Factor of Lemma 6.3 for sum_{nu in T_l} N(nu) <= (l/d)^d #T_l-bound, with #T_l <= N, rounded up; 1 if off."""
+    if AMGM_LOGD is None or N is None or N == 0: return mpf(1)
+    f = amgm.factor(d, l, AMGM_LOGD, N)[0]
+    return min(mpf(1), mpf(f) + mpf(10) ** -12)
 
 def NE(mode, d, l, E):
     """sum_{t=1}^{floor(E l)} #S_t(Z^d), or None if a count is missing."""
@@ -25,7 +32,7 @@ def UE(mode, d, l, D, seq, E):
     if N is None: return None
     X = (mpf(l) / d) ** d * D
     if X < 1: return Fr(0)
-    return Fr(int(ceil(N * X * Z.Hbar(seq, X) * (1 + mpf(10) ** -40))))
+    return Fr(int(ceil(N * fac(d, l, N) * X * Z.Hbar(seq, X) * (1 + mpf(10) ** -40))))
 
 def value(mode, d, D, seq, E):
     """Upper bound for |Delta|^{3/2}/(4 pi^2)^d: maximise (-1)^d sum_j c_0j a_j subject to 0 <= a_j <= U_j (j <= r_d)
@@ -155,13 +162,13 @@ def U_cls(mode, d, l, D, seq, E):
     if Ns[-1] is None: return None
     X = lambda m: (mpf(m) / d) ** d * D
     if X(l) < 1: return Fr(0)
-    b1 = Ns[-1] * X(l) * Hbar2(seq, X(l))
+    b1 = Ns[-1] * fac(d, l, Ns[-1]) * X(l) * Hbar2(seq, X(l))
     if any(n is None for n in Ns): return up(b1)
-    b2 = mpf(Ns[-1]) * X(l)
+    b2 = mpf(Ns[-1]) * fac(d, l, Ns[-1]) * X(l)
     for m in range(1, l):
         if X(m) < 1: continue
         A = cross_A(d, mode, m, l, Ns[-1])
-        b2 += mpf(Ns[m - 1]) * mpf(A.numerator) / A.denominator * X(m)
+        b2 += mpf(Ns[m - 1]) * fac(d, m, Ns[m - 1]) * mpf(A.numerator) / A.denominator * X(m)
     return up(min(b1, b2))
 def value_cls(mode, d, D, seq, E):
     R = Z.rows(d); r = len(R[0]); s = (-1) ** d
@@ -292,6 +299,102 @@ def lstar_table():
             if v <= rho * (1 + 1e-9): Ls = L; break
         p_(f"{d:3d} r_d={r}  L*={Ls}")
 
+def amgm_bound(mode, d, seq, E, lo_t=None):
+    """Least upper bound for |Delta|^{1/d} from both programmes with Lemma 6.3, iterated over the window
+    [rd_floor, D_hi]: returns (bound, excluded_at_floor)."""
+    global AMGM_LOGD
+    AMGM_LOGD = None
+    vs = [v for v in (threshold(mode, d, seq, E), threshold_cls(mode, d, seq, E)) if v is not None]
+    if not vs: return None, False
+    v = min(vs); floor = rd_floor(d); t0 = d * math.log(floor) if lo_t is None else lo_t
+    if v == float('inf'): return v, False
+    hi = d * math.log(v)
+    def ex(t):
+        D = mp.e ** t; out = False
+        for f in (value, value_cls):
+            w = f(mode, d, D, seq, E)
+            if w is not None and mpf(w.numerator) / w.denominator < D ** mpf(1.5) / (4 * mpi ** 2) ** d: out = True
+        return out
+    if hi <= t0 + 1e-9: return math.exp(t0 / d), True
+    while True:
+        AMGM_LOGD = hi
+        if ex(t0): AMGM_LOGD = None; return math.exp(t0 / d), True
+        lo_, hi_ = t0, hi
+        for _ in range(30):
+            mid = (lo_ + hi_) / 2
+            if ex(mid): hi_ = mid
+            else: lo_ = mid
+        if hi_ > hi - 1e-6 * d: break
+        hi = hi_
+    AMGM_LOGD = None
+    return math.exp(hi / d), False
+def amgm_table(Es=(2, 3, 4)):
+    out = open('results/etype/zd_nonprincipal_amgm.txt', 'w')
+    def p(t): print(t, flush=True); out.write(t + '\n')
+    p("# Non-principal codifferent, (g, Tr(lambda xy)) = Z^d: as results/etype/zd_nonprincipal.txt, with Lemma 6.3 of the")
+    p("# notes (near-maximal norms, src/amgm.py) applied for |Delta| below the established threshold, iterated.")
+    p("# Upper bounds for |Delta|^{1/d}; '*' = the programme fails at max(d, rho_d), i.e. the field is excluded.")
+    p("#  d   rho_d  mode       " + " ".join(f"E={E:<6}" for E in Es))
+    degs = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(6, 44)
+    for d in degs:
+        seq = Z.seq_box(d, [], [], []); rho = math.exp(Z.logL(d, [], []))
+        for mode in (1, 2):
+            vals = []
+            for E in Es:
+                v, ex = amgm_bound(mode, d, seq, E)
+                vals.append("   n/a  " if v is None else "   >1e6 " if v == float('inf') else f"{v:8.2f}" + ("*" if ex else " "))
+            if all(x.strip() == 'n/a' for x in vals): continue
+            p(f"{d:4d} {rho:7.2f}  {'classical' if mode == 1 else 'all forms'}  " + "".join(vals))
+
+def cond_amgm(d, L, mode=1):
+    """Conditional programme (condition (N) over g up to twisted trace L, E = 1) with Lemma 6.3, iterated over the
+    window below the threshold.  Returns (bound, excluded)."""
+    global AMGM_LOGD
+    orig = globals()['U_cls']
+    globals()['U_cls'] = lambda mode_, d_, l, D, s_, E: orig(mode_, d_, l, D, s_, E) if l <= L else None
+    try:
+        seq = Z.seq_box(d, [], [], []); t0 = d * math.log(rd_floor(d)); AMGM_LOGD = None
+        v = threshold_cls(mode, d, seq, 1.0)
+        if v is None or v == float('inf'): return v, False
+        hi = d * math.log(v)
+        if hi <= t0 + 1e-9: return math.exp(t0 / d), True
+        def ex(t):
+            D = mp.e ** t; w = value_cls(mode, d, D, seq, 1.0)
+            return w is not None and mpf(w.numerator) / w.denominator < D ** mpf(1.5) / (4 * mpi ** 2) ** d
+        while True:
+            AMGM_LOGD = hi
+            if ex(t0): return math.exp(t0 / d), True
+            lo_, hi_ = t0, hi
+            for _ in range(30):
+                mid = (lo_ + hi_) / 2
+                if ex(mid): hi_ = mid
+                else: lo_ = mid
+            if hi_ > hi - 1e-6 * d: return math.exp(hi / d), False
+            hi = hi_
+    finally:
+        AMGM_LOGD = None; globals()['U_cls'] = orig
+def cond_amgm_table():
+    out = open('results/etype/zd_nonprincipal_conditional_amgm.txt', 'w')
+    def p(t): print(t, flush=True); out.write(t + '\n')
+    p("# As results/etype/zd_nonprincipal_conditional.txt (classical forms, condition (N) over g up to twisted trace L),")
+    p("# with Lemma 6.3 of the notes applied below the threshold and iterated.  '*' = excluded.  Also L*_d (least L).")
+    p("#  d   rho_d   L=12      L=r_d     L*")
+    degs = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(6, 44)
+    for d in degs:
+        rho = math.exp(Z.logL(d, [], [])); r = len(Z.rows(d)[0]); vals = []
+        for L in (12, r):
+            v, ex = cond_amgm(d, L)
+            vals.append("   n/a  " if v is None else f"{v:8.2f}" + ("*" if ex else " "))
+        Ls = '-'
+        if vals[0].endswith('*'):
+            for L in range(r, 13):
+                if cond_amgm(d, L)[1]: Ls = L; break
+        p(f"{d:4d} {rho:7.2f} " + "".join(vals) + f"   {Ls}")
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'condamgm':
+    cond_amgm_table(); sys.exit()
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'amgm':
+    amgm_table(); sys.exit()
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'lstar':
     lstar_table(); sys.exit()
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'glue':

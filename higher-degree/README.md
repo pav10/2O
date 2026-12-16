@@ -449,6 +449,13 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   for **all forms and every d ≤ 43, without an LP**: a degree-1 prime of norm p < d in the square-root class
   with lattice ℤ^d excludes the field, and so does a norm-4 prime with w(𝔭) ≥ 3 (d ≥ 5).  B(𝔭) > 4 forces
   p = 2 and f ≥ 5 (d ≤ 36), so Cor. 8.16 now matters only for primes above 2 of degree ≥ 5.
+* **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
+  factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
+  (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it
+  extends **Cor. 8.14 to 14 ≤ d ≤ 33** (was 17–33; also d = 29 with L = r_d) and **Cor. 8.16 to 14 ≤ d ≤ 33** with
+  L* = 4 (d = 14–23, 25), 5 (29), 6 (24, 26–28, 30, 31), 7 (32, 33)
+  (`results/etype/zd_nonprincipal_conditional_amgm.txt`).  Still open with E = 1: d ≤ 13 (19.66 vs 19.12 at
+  d = 13) and d ≥ 34 (Hermite floors).
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
