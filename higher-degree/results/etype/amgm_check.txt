@@ -1,0 +1,1 @@
+no violation in 400 random configurations; largest margin -1.440084108478203

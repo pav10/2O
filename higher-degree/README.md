@@ -366,12 +366,17 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   **No field of degree 12 ≤ d ≤ 43 with principal codifferent, L ≅ ℤ^d and a classical universal ℤ-form,
   and none with any universal ℤ-form for 33 ≤ d ≤ 43** (Theorem 6.1).  Remaining factors over ρ_d:
   classical 1.03 (d = 11) to 1.36 (d = 6); all forms ≤ 1.67, < 1.03 at d = 31, 32.  Q(√5), Q(ζ₇)⁺ stay below.
-* **All forms, d = 31, 32** (diagnostic): only the top layer binds; the LP fails at ρ_d^d once U_{r_d} is scaled
-  by 0.715 (d = 31) or 0.870 (d = 32).  More half-integral counts do not help (3·10⁶ and 5·10⁷ × classical at
-  traces 9, 10, about the extrapolated ratios, leave both open).  The loss is AM–GM, N(ν) ≤ (ℓ/d)^d: for Q(ζ₆₁)⁺ and Q(ζ₆₇)⁺ (lattices ℤ^30, ℤ^33; `src/cyclo_basis.gp`,
-  `src/amgm_slack.py`, `results/etype/amgm_slack.txt`) the sampled mean of N(ν)/(ℓ/d)^d over the dominant
-  family (unit diagonal) is 10^-2.0 to 10^-1.7 for ℓ = 5, 6 (computed, not a bound).  Problem 9.2 states the
-  averaged inequality that would suffice.
+* **Elements of nearly maximal norm** (Lemma 6.3, all totally real fields; `src/amgm.py`): distinct ν ∈ T_ℓ differ by
+  a nonzero element of O^∨, so ∏_s|ν_s − ν'_s| ≥ 1/|Δ|.  Multiplying over k elements with N(ν) ≥ θ(ℓ/d)^d and
+  maximising coordinatewise ∏|x_a − x_b|∏x_a^p e^{−qx_a} (Stieltjes: zeros of L_k^{(2p−1)}, discriminant in
+  closed form, Szegő (6.71.6)) bounds k explicitly.  Then Σ_ν N(ν) ≤ (ℓ/d)^d(θ#T_ℓ + (1−θ)(k−1)).  E.g. d = 31,
+  ℓ = 5, |Δ|^{1/31} ≤ 50.16: fewer than 92 elements have N(ν) ≥ 0.7(5/31)^31, factor 0.700 on the top layer.
+  Used with |Δ| ≤ D₁ (an established threshold) and iterated (mode `amgm`, `results/etype/zd_amgm.txt`):
+  **no field of degree 11 ≤ d ≤ 43 with principal codifferent, L ≅ ℤ^d and a classical universal ℤ-form, and
+  none with any universal ℤ-form for 31 ≤ d ≤ 43** (Theorem 6.1).  Remaining factors over ρ_d: classical 1.03
+  (d = 10) to 1.30 (d = 6); all forms ≤ 1.59, < 1.04 for 28 ≤ d ≤ 30.  Random-configuration check of the
+  lemma: `src/amgm_check.py`, `results/etype/amgm_check.txt`.  The lemma was suggested by the sampled AM–GM
+  loss (about 10^-2 on average) in Q(ζ₆₁)⁺, Q(ζ₆₇)⁺ (`src/cyclo_basis.gp`, `src/amgm_slack.py`).
 * **Factorization length** (Lemma 8.2, Cor. 8.3, all fields, d ≤ 43; `src/factorlen.gp`): by KY1, Lemma 4.6,
   a product γ of j non-units has Tr(δγ) ≥ μ(δ) + j, μ(δ) = min Tr(δ·) on O⁺.  Hence every integer n is a
   product of at most (n−1)m(K) ≤ (n−1)r_d non-units; if m(K) = 1 then 2 is irreducible (inert if h = 1).
@@ -449,7 +454,7 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
   x³−8x²+15x−7, conductor 19, or 2−ζ₉−ζ₉⁻¹), confirmed at every conjugate.  With Prop. 7.1, none of the
   50 abelian fields of degree 9, 10, 11, 13 and conductor ≤ 200 has a universal ℤ-form.
-* **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms for 9 ≤ d ≤ 32, classical 9 ≤ d ≤ 11;
+* **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms for 9 ≤ d ≤ 30, classical d = 9, 10;
   the non-principal case: bound η(K) for universal fields, or prove condition (N) over 𝔟 for elements
   of twisted trace ≤ r_d (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible); bounding n_μ is
   equivalent to the conclusion for fields with large V(K).

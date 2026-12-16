@@ -3,13 +3,15 @@
 # Run from higher-degree/:
 #   python3 src/zd_principal.py table            -> results/etype/zd_bounds.txt
 #   python3 src/zd_principal.py cover DEGREES MODES QS   (e.g. cover 17,18 1 2,3,4,5,7)
-#   python3 src/zd_principal.py large            -> results/etype/zd_largeprimes.txt
+#   python3 src/zd_principal.py large [class]    -> results/etype/zd_largeprimes[_class].txt
+#   python3 src/zd_principal.py amgm [DEGREES]   -> results/etype/zd_amgm.txt (class identity, Lemmas 4.2(4), 6.2, 6.3)
 # Notation and proofs: notes/roadmap-d43.tex, Sections 2, 5 and 6.  Everything is exact or rounded in the safe direction:
 # the LP is solved in rational arithmetic and its value is certified by an explicit dual solution.
 import sys, math
 from fractions import Fraction as Fr
 from math import comb
 import numpy as np
+import amgm
 from scipy.special import roots_genlaguerre
 from mpmath import mp, mpf, log, sqrt, ceil, pi as mpi
 mp.dps = 60
@@ -105,7 +107,11 @@ def U(mode, d, l, D, seq):          # upper bound for a_l / zeta_K(2), l >= 2: #
     X = (mpf(l) / d) ** d * D
     if X < 1: return Fr(0)
     H = hclass_bar(d, l, X) if CLASS else Hbar(seq, X)     # Hbar bounds sigma/(N zeta_K(2)): not usable here
-    return Fr(int(ceil(N * X * H * (1 + mpf(10) ** -40))))
+    if AMGM_LOGD is not None:                               # Lemma 6.3: valid for every field with log|Delta| <= AMGM_LOGD
+        f = amgm.factor(d, l, AMGM_LOGD, N)[0]
+        if f < 1: N = Fr(N) * Fr(f + 1e-12).limit_denominator(10 ** 15) + Fr(1, 10 ** 15)
+    return Fr(int(ceil(mpf(N.numerator if isinstance(N, Fr) else N) / (N.denominator if isinstance(N, Fr) else 1)
+                       * X * H * (1 + mpf(10) ** -40))))
 def hclass(d, l, Y):
     """Upper bound for sum_{c | (beta), c principal} 1/N c over totally positive beta with Tr(delta_0 beta) = l and
     N(beta) <= Y (roadmap, Lemma 6.2).  Every prime ideal has norm >= q1 (Lemma 4.2(4)).  With n0 principal and n1
@@ -136,6 +142,7 @@ def hclass_bar(d, l, X):
         if ((1 + 1 / mpf(q1)) / sqrt(mpf(q1))) ** k < best: break   # hclass(q1^j) <= (1+1/q1)^j: no later j wins
         k += 1
     return sqrt(X) * best
+AMGM_LOGD = None   # log of an upper bound for |Delta|: use the near-maximal-norm count of src/amgm.py (Lemma 6.3)
 CLASS = False      # True: Siegel's identity for the class [O_K] (etype-zeta, Prop. 2.1) with the factor hclass_bar
 def value(mode, d, D, seq, use_lp):
     """Upper bound for (-1)^d a_0 / zeta_K(2) = |Delta|^{3/2}/(4 pi^2)^d over all admissible coefficient vectors."""
@@ -253,4 +260,33 @@ if __name__ == '__main__':
                 elif ex: out.append(" EXCLUDED")
                 else: out.append(f"{threshold(mode, d, seq, True, lo=t):9.2f}")
                 out.append("|")
+            print(" ".join(out), flush=True)
+    elif sys.argv[1] == 'amgm':
+        # Class identity for [O_K], Lemma 4.2(4), Lemma 6.2 and Lemma 6.3.  For each degree: if the programme does not
+        # fail at rho_d^d, take its threshold D_hi, apply Lemma 6.3 with |Delta| <= D_hi (valid on [rho_d^d, D_hi]),
+        # recompute the threshold below D_hi, and repeat while it drops.
+        CLASS = True
+        print("# Class [O_K] identity with Lemmas 4.2(4), 6.2 and 6.3 (near-maximal norms, src/amgm.py).")
+        print("# EXCLUDED: the programme fails on [rho_d^d, oo).  Otherwise the final upper bound for |Delta|^{1/d}.")
+        print("#  d    rho_d | classical | all forms")
+        degs = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(6, 44)
+        for d in degs:
+            t0 = d * logL(d, [], []); seq = seq_large(d); out = [f"{d:3d} {math.exp(t0 / d):8.3f} |"]
+            for mode in (1, 2):
+                AMGM_LOGD = None
+                ex = excluded(mode, d, t0, seq)
+                if ex is None: out.append("      n/a |"); continue
+                hi = t0 if ex else d * math.log(threshold(mode, d, seq, True, lo=t0))
+                while not ex:
+                    AMGM_LOGD = hi
+                    if excluded(mode, d, t0, seq): ex = True; break
+                    lo_, hi_ = t0, hi
+                    for _ in range(30):
+                        mid = (lo_ + hi_) / 2
+                        if excluded(mode, d, mid, seq): hi_ = mid
+                        else: lo_ = mid
+                    if hi_ > hi - 1e-6 * d: break
+                    hi = hi_
+                AMGM_LOGD = None
+                out.append(" EXCLUDED |" if ex else f"{math.exp(hi / d):9.2f} |")
             print(" ".join(out), flush=True)
