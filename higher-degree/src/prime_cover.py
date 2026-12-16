@@ -150,14 +150,3 @@ def tree(d, m, k, R, N, base, fmin, K2, small, log=print, top=None, cap=None):
     except Cap:
         return False, nodes[0], 'node cap reached'
     return ok, nodes[0], bad
-    except Cap:
-        return False, nodes[0], 'node cap reached'
-    if top is None:
-        pass
-    else:                                       # cover only these counts of the first norm
-        ok, bad = True, None
-        for c in top:
-            ok, bad = rec({small[0]: c}, 1)
-            log(f"  {small[0]}: {c} -> {ok} ({nodes[0]} nodes)")
-            if not ok: break
-    return ok, nodes[0], bad
