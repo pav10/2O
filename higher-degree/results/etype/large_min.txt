@@ -1,0 +1,18 @@
+# Principal codifferent, lattices of minimum m >= max(2, r_d - 1): (N_m, N_{m+1}) from the theta series
+# sum_j a_j theta_3^{d-8j} Delta_8^j with N_1 = ... = N_{m-1} = 0, N_m >= 2, N_{m+1} >= 0: all values excluded?
+# Classical forms (src/large_min.py).  Only the minima
+# allowed by Rains-Sloane are listed: m <= 2 for d <= 22, m <= 3 for d = 23, m <= 4 for 24 <= d <= 43.
+d=14 r_d=3 m=2: theta determined: N_m = 252, N_m+1 = 3136: EXCLUDED (1 intervals)
+d=15 r_d=3 m=2: theta determined: N_m = 240, N_m+1 = 3640: EXCLUDED (1 intervals)
+d=16 r_d=3 m=2: N_m = 224 + t, N_m+1 = 4096 - 16t, -222 <= t <= 256: EXCLUDED (3 intervals)
+d=17 r_d=3 m=2: N_m = 204 + t, N_m+1 = 4488 - 14t, -202 <= t <= 320: EXCLUDED (9 intervals)
+d=19 r_d=3 m=2: N_m = 152 + t, N_m+1 = 5016 - 10t, -150 <= t <= 501: EXCLUDED (5 intervals)
+d=23 r_d=4 m=3: theta determined: N_m = 4600, N_m+1 = 93150: EXCLUDED (1 intervals)
+d=24 r_d=5 m=4: theta determined: N_m = 196560, N_m+1 = 0: EXCLUDED (1 intervals)
+d=25 r_d=4 m=3: N_m = 3600 + t, N_m+1 = 101250 - 22t, -3598 <= t <= 4602: EXCLUDED (3 intervals)
+d=25 r_d=4 m=4: theta determined: N_m = 180450, N_m+1 = 0: EXCLUDED (1 intervals)
+d=26 r_d=5 m=4: theta determined: N_m = 164580, N_m+1 = 908544: EXCLUDED (1 intervals)
+d=27 r_d=5 m=4: theta determined: N_m = 149094, N_m+1 = 1261440: EXCLUDED (1 intervals)
+d=28 r_d=5 m=4: theta determined: N_m = 134120, N_m+1 = 1548288: EXCLUDED (1 intervals)
+d=29 r_d=5 m=4: theta determined: N_m = 119770, N_m+1 = 1771552: EXCLUDED (1 intervals)
+d=31 r_d=5 m=4: theta determined: N_m = 93310, N_m+1 = 2041536: EXCLUDED (1 intervals)

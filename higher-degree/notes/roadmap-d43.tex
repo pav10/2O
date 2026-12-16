@@ -46,7 +46,9 @@ discriminant that grows like $1.6d$ and is attained by $\Q(\sqrt5)$ in degree $2
 Siegel's formula, and with the fact that universality makes the elements $w_i\pm w_j$ of an orthonormal
 basis units, so that every prime ideal has norm at least $d+1$, it shows that no totally real field of
 degree $3\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
-universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.
+universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.  For the other
+unimodular lattices, units coming from roots and from minimal vectors give lower bounds of the same kind,
+and no field of degree $3\le d\le17$ with principal codifferent admits a classical universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -97,8 +99,11 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices in low rank: for $3\le d\le13$ no field with principal
-codifferent admits a classical universal $\Z$-form (Corollary~\ref{cor:lowdeg}).  Part (D) is
+the method also handles the other unimodular lattices in low rank: for $3\le d\le17$ no field with principal
+codifferent admits a classical universal $\Z$-form (Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17}).  Two
+arguments make this uniform: lattices of large minimum are excluded through their theta series, since many
+squares of units in one layer force a large discriminant (Theorem~\ref{thm:largemin}), and lattices
+$\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorem~\ref{thm:deg14}).  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
 
 The first version of these notes bounded the divisor sum $\sigma(\nu\Dif)$ by the divisor sum of the
@@ -748,7 +753,8 @@ $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
 With Proposition~\ref{prop:Zd8}, the theorem shows again that no field of degree $3\le d\le8$ with principal
 codifferent admits a classical universal $\Z$-form; for these degrees this is known for all forms and every
 field \cite{KY2}, \file{notes/degrees6-7.pdf}.  In degrees $d\ge9$ other lattices occur; they are treated below
-for $d\le13$ (Corollary~\ref{cor:lowdeg}), and in general they are Problem~\ref{pr:Zd}.
+for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le17$ (Corollary~\ref{cor:deg17}), and in general they are
+Problem~\ref{pr:Zd}.
 
 \emph{Other lattices.}  Every unimodular lattice is $\Z^k\perp L_0$ with $\min L_0\ge2$, and in rank at most
 $13$ the lattice $L_0$ is $0$, $E_8$ or $D_{12}^+$ \cite[Chapter~16, Table~16.7]{CS}.  The arguments above extend.
@@ -834,6 +840,127 @@ $|\Delta_K|^{1/12}\ge16.40$, and with the lemma for $|\Delta_K|^{1/12}\le16.40$ 
 For $\Z^4\perp E_8$ the lower bound $(12/4)\rho_4=15.06$ of the summand $\Z^4$ is not enough: the programme only gives
 $|\Delta_K|^{1/12}\le15.22$.  The roots of $E_8$ give the larger bound $15.81$; the concavity certificate works for
 every root system.
+
+\subsection*{Lattices of large minimum, and degrees \texorpdfstring{$14$ to $19$}{14 to 19}}
+
+For $14\le d\le43$ the number of unimodular lattices of rank $d$ is too large to treat one by one.  We
+now give two arguments that need only the minimum and the theta series of $L$, or the root system of
+the summand $L_0$.  The first rests on the observation that Lemma~\ref{lem:nearmax}, applied to an
+exact layer, is a lower bound: the elements $\delta_0x^2$ with $x$ a unit all have norm $|\Delta_K|^{-1}$, so
+many of them force $|\Delta_K|$ to be large.
+
+\begin{theorem}\label{thm:largemin}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with $14\le d\le43$, and let $m=m(K)$, the minimum of $L$.
+Suppose that $m\ge\max(2,r_d-1)$ and that the universal form is classical.  This is impossible.
+By the bound of Rains and Sloane it covers exactly the following cases: $m=2$ and $d\in\{14,15,16,17,19\}$;
+$m=3$ and $d\in\{23,25\}$; $m=4$ and $d\in\{24,\dots,29,31\}$.
+\end{theorem}
+
+\begin{proof}
+Let $N_\ell$ be the number of vectors of norm $\ell$ in $L$.  Write $\beta\in T_\ell$ as $\delta_0\,\omega^tM\omega$ with
+$M\in\mathcal S_\ell(L)$ (Theorem~\ref{thm:principal}\ref{it:layers}).  If $M$ has rank $1$, then $M=c\,yy^t$ with
+$y$ primitive and $c\in\Z$, since $cy_i^2\in\Z$ for all $i$; so $\Tr(MG)=c|y|^2\ge cm$.  If $M$ has rank $r\ge2$,
+then $\Tr(MG)=\Tr(NH)$ with $N$ the Gram matrix of a positive definite integral form in $r$ variables and $H$ the
+Gram matrix of a sublattice of $L$ of rank $r$, as in the proof of Proposition~\ref{prop:otherL}\ref{it:oL2}.  For
+classical forms and $r\le5$, $N$ is a sum of at least $r$ squares of integral linear forms \cite{Ko,Mo}, and
+$\Tr(NH)\ge rm\ge2m$.  For $r\ge6$, $\det N\ge1$ and $\det H\ge(m/\gamma_r)^r$, so
+$\Tr(NH)\ge r(\det N\det H)^{1/r}\ge rm/\gamma_r\ge2m$, since Minkowski's bound
+$\gamma_r\le4\Gamma(1+r/2)^{2/r}/\pi$ is at most $r/2$ for $6\le r\le43$.  Hence for $\ell\in\{m,m+1\}$,
+every element of $T_\ell$ is $\delta_0x_y^2$ with $|y|^2=\ell$, and $x_y$ is a unit by Lemma~\ref{lem:length},
+since a non-unit $x$ gives $\Tr(\delta_0x^2)\ge m+2$.  So $\#T_\ell\le N_\ell/2$, every element of $T_\ell$ has
+$a_{[\OK]}(\nu)=1$ and $\N(\nu)=|\Delta_K|^{-1}$, $T_\ell=\emptyset$ for $\ell<m$, and no other layer with $\ell\le r_d$
+occurs.  Siegel's identity for the class $[\OK]$ then gives an upper bound for $|\Delta_K|$ in terms of $N_m$ and
+$N_{m+1}$ alone, by the linear programme of Theorem~\ref{thm:classical}, and it increases with both.
+
+For the lower bound, $\N(\delta_0)\le(m/d)^d$ gives $|\Delta_K|^{1/d}\ge d/m$, and Stark's inequality applies.
+Moreover, the hypothesis of Lemma~\ref{lem:nearmax} cannot hold for $k\le N_\ell/2$ elements of $T_\ell$ of norm
+$|\Delta_K|^{-1}=\theta(\ell/d)^d$; substituting $\log\theta+d\log(\ell/d)=-\log|\Delta_K|$, this says that for every $p>0$
+\[
+  \Bigl(\binom k2+pk\Bigr)\log|\Delta_K|\ \ge\ d\Bigl(\binom k2+pk\Bigr)\log q-d\,m_k(p)-qk\ell,
+  \qquad q=d\Bigl(\frac{k-1}2+p\Bigr)\Big/\ell.
+\]
+Since at least $N_\ell/2$ such elements exist, every $k\le N_\ell/2$ may be used.
+
+The theta series of a unimodular lattice of rank $d$ is $\sum_ja_j\vartheta_3^{d-8j}\Delta_8^j$ with $a_0=1$
+\cite[Chapter~7]{CS}.  The conditions $N_1=\dots=N_{m-1}=0$ determine $a_1,\dots,a_{m-1}$, and in each case of the
+theorem at most one coefficient remains free, so $(N_m,N_{m+1})$ lies on a line with an integer parameter, cut down
+by $N_m\ge2$ and $N_{m+1}\ge0$; for $d\in\{14,15\}$, for $(d,m)=(23,3)$ and for $m=4$ the theta series is
+determined.  We
+cover the parameter range by intervals, compare the upper bound at the largest values of $N_m$ and $N_{m+1}$ on the
+interval with the lower bound at the smallest, and bisect when this fails.  Every case is excluded, with at most
+$9$ intervals (\file{src/large\_min.py}, \file{results/etype/large\_min.txt}).  The cases listed follow from
+$r_d$ and the bound $m\le2\lfloor d/24\rfloor+2$, or $+3$ if $d\equiv23\pmod{24}$ \cite{RS}.
+\end{proof}
+
+For all forms the same argument applies when $m\ge3$, provided that tensors of rank $r\ge2$ have norm at least
+$m+2$.  For $r=2$ this holds, since $\det N\ge3/4$ and $\det H\ge3m^2/4$ give $\Tr(NH)\ge3m/2$, but we have no
+such bound for every rank.
+
+For example, for $d=17$ and $m=2$ the theta series gives $N_2=204+t$ and $N_3=4488-14t$ with
+$-202\le t\le320$.  When $N_2$ is small the lower bound is Stark's, and the upper bound is small too; when $N_2$
+is large, the $N_2/2$ squares of units in $T_2$ push the lower bound past the upper one.  For $m\le r_d-2$ the
+layers $T_\ell$ with $m+2\le\ell\le r_d$ are not exact, and their divisor factors need lower bounds for the norms of
+prime ideals.  Without such bounds the divisor factor of Lemma~\ref{lem:classdiv} can be as large as $(3/2)^n$
+for $n$ prime ideals of norm $2$, that is $X^{0.58}$ with $X=(\ell/d)^d|\Delta_K|\le2^d$, and the linear programme
+gives no useful bound: in a test with $d\in\{18,24\}$, $m=2$ and Delsarte's bounds for the counts, it excludes
+no value $|\Delta_K|^{1/d}\le54$.
+
+The second argument treats $L=\Z^k\perp L_0$ with $k\ge1$.  Here the units come from the roots.  For an
+irreducible root system $R$ let $g_R$ be the largest value of $\prod_{y\in R^+}(q\cdot y)^{2/|R^+|}$ over the unit
+vectors $q$ in the span of $R$, so that $g_{E_8}=g_8$ and $g_{D_n}=c_n(0)$.
+
+\begin{theorem}\label{thm:deg14}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with $14\le d\le19$ and a classical universal $\Z$-form,
+and suppose that $L=\Z^k\perp L_0$ with $k\ge1$ and $\min L_0\ge2$, $L_0\ne0$ of rank at most $17$.  This is impossible.
+\end{theorem}
+
+\begin{proof}
+By \cite[Chapter~16, Table~16.7]{CS} the lattice $L_0$ is one of $E_8$, $D_{12}^+$, $E_7^{2+}$, $A_{15}^+$,
+$E_8^2$, $D_{16}^+$, $D_8^{2+}$ and $A_{11}E_6^+$, of ranks $8$, $12$, $14$, $15$, $16$, $16$, $16$ and $17$; their
+theta series, determined by the rank and the number of roots, give the numbers of vectors of norm at most
+$5$.  We use the following ingredients.
+\begin{enumerate}[label=(\alph*)]
+\item $T_1$ consists of the $k$ squares $\delta_0w_i^2$, and $T_2$ is described by
+  Proposition~\ref{prop:otherL}\ref{it:oL1}.  For $3\le\ell\le5$ every $M\in\mathcal S_\ell(L)$ has rank at most $5$, since
+  $\Tr(MG)=\Tr(NH)\ge r(\det N\det H)^{1/r}\ge r$ for $M$ of rank $r$, so $M=\sum_iz_iz_i^t$ with $z_i\in L$ and $\sum_i|z_i|^2=\ell$ \cite{Ko,Mo}.
+  Hence $\#T_\ell$ is at most $\#\mathcal S_\ell(\Z^k)$ plus the number of multisets of vectors of $L$ up to sign,
+  with norms summing to $\ell$, that contain a vector outside $\Z^k$.  For $\Z^4\perp E_8$ this reproduces the
+  counts of Corollary~\ref{cor:lowdeg}.
+\item Every prime ideal has norm at least $2k+1$ if odd and $k+1$ if even, by the summand $\Z^k$, and greater
+  than $a$ if the roots of $L_0$ contain a system $A_a$, by Proposition~\ref{prop:otherL}\ref{it:oL4}: $a=8,11,7,15$,
+  $8,15,7,11$ for the eight lattices above.  The divisor factor is that of Lemma~\ref{lem:classdiv} with the
+  character bound, and $m(K)=1$.
+\item $|\Delta_K|^{1/d}\ge\max\bigl(d,(d/k)\rho_k,(d/n_R)/g_R\bigr)$ over the irreducible components $R$ of the
+  root system of $L_0$, with $n_R$ the rank of $R$.  The first bound is $\N(\delta_0)\le d^{-d}$.  The last is the
+  proof of Proposition~\ref{prop:otherL}\ref{it:oL3} for $E_8$, applied to the roots of $R$: their elements are
+  units, and $\sum_s|P_Ru_s|^2=n_R$ for the projection $P_R$ onto the span of $R$.  The certified values of $1/g_R$
+  are $6.5292$, $8.4022$, $10.5415$, $11.9968$, $17.5966$, $9.0720$, $15.0374$ and $21.1691$ for $E_6$, $E_7$, $E_8$,
+  $A_{11}$, $A_{15}$, $D_8$, $D_{12}$ and $D_{16}$, by the concavity certificate of
+  Proposition~\ref{prop:otherL}\ref{it:oL3}, computed in the ambient coordinates in which the roots are exact
+  (\file{src/root\_products.py}, \file{results/etype/root\_products.txt}).
+\item Lemma~\ref{lem:nearmax} with the iteration over the window below the threshold, as in
+  Theorem~\ref{thm:classical}.
+\end{enumerate}
+With these bounds the linear programme fails at the lower bound for each of the $32$ pairs $(d,L_0)$ with
+$14\le d\le19$ (\file{src/zk\_general.py}, \file{results/etype/zk\_general.txt}).  The lower bounds range from
+$17.54$ for $\Z^2\perp D_{12}^+$ in degree $14$ to $27.44$ for $\Z^{11}\perp E_8$ in degree $19$.
+\end{proof}
+
+\begin{corollary}\label{cor:deg17}
+No totally real field of degree $3\le d\le17$ with principal codifferent admits a classical universal
+$\Z$-form.  In degrees $18$ and $19$ the only twisted trace lattices not excluded are $L_0$ and $\Z\perp L_0$
+respectively, with $L_0$ unimodular of rank $18$ and minimum $2$.
+\end{corollary}
+
+\begin{proof}
+For $d\le13$ this is Corollary~\ref{cor:lowdeg}.  For $14\le d\le19$ write $L=\Z^k\perp L_0$ with $\min L_0\ge2$.
+If $L_0=0$, Theorem~\ref{thm:classical} applies.  If $k\ge1$ and $L_0$ has rank at most $17$, Theorem~\ref{thm:deg14}
+applies; this covers every $L_0\ne0$ with $k\ge1$ for $d\le18$, and for $d=19$ all but $k=1$.  If $k=0$, then
+$m(K)=\min L=2$ by the bound of Rains and Sloane, and Theorem~\ref{thm:largemin} applies for $d\ne18$.
+\end{proof}
+
+For the rank-$18$ lattices left open, Theorem~\ref{thm:deg14} would need their root systems, for $d=19$, and
+Theorem~\ref{thm:largemin} the layer $T_4$, for $d=18$, where $r_{18}=4$.
 
 The first version of the theorem covered classical forms for $16\le d\le43$ without
 Lemma~\ref{lem:Zd}\ref{it:pm}.  It split by the numbers $k_q$ of prime ideals of norm $q\in Q=\{2,3,4,5,7\}$,
@@ -1751,14 +1878,16 @@ intend to attack them.
 \begin{problem}\label{pr:Zd}
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
-and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:lowdeg} settles classical forms for every $L$ when
-$d\le13$; Proposition~\ref{prop:otherL} gives the ingredients in general, and the number of lattices to treat grows
-quickly from rank $14$ on.  Proposition~\ref{prop:T2} treats every $L$ field by field when
-$r_d=2$.  Find a uniform argument: either show that the identity of Proposition~\ref{prop:T2} fails for
-every field of such a degree except those already known, or extend Theorem~\ref{thm:pairs} to
-$\Z^k\perp L_0$ (Remark~\ref{rem:higher}).  The proof of Lemma~\ref{lem:Zd}\ref{it:pm} applies to the
-orthonormal vectors of the summand $\Z^k$, so every prime ideal then has norm at least $2k+1$, or $k+1$ if
-even.
+and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} settles classical forms for every $L$ when
+$d\le17$, and in degrees $18$ and $19$ up to the lattices built from a rank-$18$ lattice of minimum $2$.
+Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains is
+$L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$ for $d\ge20$, or $L_0$ of rank $18$ for $d=19$, and $L$ of minimum
+$2\le m\le r_d-2$; by the bound of
+Rains and Sloane, the latter means $m=2$ and $d=18$ or $20\le d\le43$, $m=3$ and $d=24$ or $26\le d\le43$, or $m=4$
+and $d=30$ or $32\le d\le43$.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
+factors need prime ideals of large norm, which the units give: $2k+1$ and $k+1$ for the summand $\Z^k$, and $a+1$
+for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}).  Find such a bound in terms of the minimal
+vectors alone, or treat the root systems of the lattices of rank $18$ to $43$ uniformly.
 \end{problem}
 
 \begin{problem}\label{pr:allforms}

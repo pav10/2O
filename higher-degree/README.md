@@ -457,7 +457,7 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   bounds within 1.33 of ρ_d for 6 ≤ d ≤ 30.  Consistency: Q(√5) (classical x²+y²+z²) survives at d = 2;
   Q(ζ₇)⁺ is excluded for classical forms, and indeed 3 of its 15 elements of T₂ need half-integral matrices
   (`src/zeta7_T2.gp`, `results/etype/zeta7_T2.txt`), so it has no classical universal form; for all forms it
-  survives (3.71 > 3.659).  Remaining in the principal classical case: L ≇ ℤ^d for d ≥ 9 (Problem 9.1).
+  survives (3.71 > 3.659).  Other lattices L ≇ ℤ^d: see the next two bullets (Problem 9.1).
 * **Other lattices, principal case** (Prop. 6.5, Cor. 6.6; `src/zk_lattice.py`, `results/etype/zk_lattice*.txt`):
   L = ℤ^k ⊥ L₀ with min L₀ ≥ 2.  By Kitaoka's E-type property, norm-2 tensors with an L₀ part are pure root ⊗ n,
   and the root elements are units (Lemma 8.2), so T₂ is almost exact; T₃ (classical) is ℤ^k-part, unit ⊗ root
@@ -468,6 +468,18 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   plane certifies g₈ ≤ 0.0948630 (`src/e8_roots.py`), giving |Δ|^{1/12} ≥ 15.81, while the programme with T₂…T₅,
   the character-sum bound for non-principal divisors (((1+x)^n + (1−x)^n)/2, Hölder + convexity) and Lemma 6.3
   fails there (`results/etype/zk_lattice_e8.txt`).  ℤ ⊥ E₈, ℤ² ⊥ E₈, ℤ ⊥ D₁₂⁺ are excluded for all forms too.
+* **Uniform arguments, principal case** (Thm 6.7, Thm 6.8, Cor 6.9).  *Large minimum* (`src/large_min.py`,
+  `results/etype/large_min.txt`): if m = min L ≥ max(2, r_d − 1), the layers T_m, T_{m+1} are exact squares of units
+  (classical: tensors of rank ≥ 2 have norm ≥ 2m), so Siegel's identity depends only on (N_m, N_{m+1}), which the theta
+  series Σ a_j θ₃^{d−8j} Δ₈^j puts on a line.  Lemma 6.3 applied to the N_m/2 unit squares of norm 1/|Δ| is a *lower*
+  bound for |Δ|.  Every case allowed by Rains–Sloane is excluded: m = 2, d ∈ {14–17, 19}; m = 3, d ∈ {23, 25};
+  m = 4, d ∈ {24–29, 31}.  *Norm-1 vectors* (`src/zk_general.py`, `results/etype/zk_general.txt`): L = ℤ^k ⊥ L₀,
+  k ≥ 1, L₀ ∈ {E₈, D₁₂⁺, E₇²⁺, A₁₅⁺, E₈², D₁₆⁺, D₈²⁺, A₁₁E₆⁺}, with #T_ℓ (ℓ ≤ 5) bounded by multisets of vectors
+  (Mordell–Ko), prime norms > a from A_a inside the roots, and lower bounds (d/rank R)/g_R from each root component
+  (certified g_R for E₆, E₇, E₈, A₁₁, A₁₅, D₈, D₁₂, D₁₆: `src/root_products.py`, `results/etype/root_products.txt`):
+  all 32 pairs with 14 ≤ d ≤ 19 excluded.  **No field of degree 3 ≤ d ≤ 17 with principal codifferent admits a
+  classical universal ℤ-form.**  Degrees 18, 19: only L₀ resp. ℤ ⊥ L₀ with L₀ of rank 18 and minimum 2 remain.
+  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 20, where layers above m + 1 need prime-norm bounds.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it
