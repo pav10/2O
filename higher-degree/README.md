@@ -356,10 +356,16 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   Lemma 8.2 (a non-unit x has Tr(δx²) ≥ μ(δ) + 2) make every w_i ± w_j a unit.  So the ±w_i have 2d distinct
   nonzero residues modulo every prime: **every prime ideal has norm ≥ 2d+1 (odd) or ≥ d+1 (even)**.  Equality
   in Q(√5) (norm 5) and Q(ζ₇)⁺ (norm 7).  With only these norms in the divisor factor (mode `large`,
-  `results/etype/zd_largeprimes.txt`), the LP fails at D = ρ_d^d: **no field of degree 13 ≤ d ≤ 43 with
-  principal codifferent, L ≅ ℤ^d and a classical universal ℤ-form, and none with any universal ℤ-form for
-  d = 34, 35, 37–43** (Theorem 6.1; no box covering needed).  Remaining factors over ρ_d: classical 1.03
-  (d = 12) to 1.47 (d = 6); all forms ≤ 1.83, and < 1.01 at d = 33, 36.
+  `results/etype/zd_largeprimes.txt`), the LP fails at D = ρ_d^d for classical forms, 13 ≤ d ≤ 43, and all
+  forms, d = 34, 35, 37–43 (no box covering needed).
+* **Class [O] divisor bound** (Lemma 6.2; mode `large class`, `results/etype/zd_largeprimes_class.txt`): use
+  Siegel's identity for the class [O] (etype-zeta Prop. 2.1; a restricted Hilbert modular form, so all LP
+  relations hold).  Then only principal divisors of β = ν/δ₀ count.  By Lemma 8.2, (β) has ≤ ℓ−1 principal
+  prime factors (≤ ℓ−2 if non-principal ones occur, and then ≥ 2 of those); by Cor. 8.3 none lies above 2
+  unless 2 is prime.  This cuts the divisor factor of the top layer from 1.29 to 1.08 (d = 33).
+  **No field of degree 12 ≤ d ≤ 43 with principal codifferent, L ≅ ℤ^d and a classical universal ℤ-form,
+  and none with any universal ℤ-form for 33 ≤ d ≤ 43** (Theorem 6.1).  Remaining factors over ρ_d:
+  classical 1.03 (d = 11) to 1.36 (d = 6); all forms ≤ 1.67, < 1.03 at d = 31, 32.  Q(√5), Q(ζ₇)⁺ stay below.
 * **Factorization length** (Lemma 8.2, Cor. 8.3, all fields, d ≤ 43; `src/factorlen.gp`): by KY1, Lemma 4.6,
   a product γ of j non-units has Tr(δγ) ≥ μ(δ) + j, μ(δ) = min Tr(δ·) on O⁺.  Hence every integer n is a
   product of at most (n−1)m(K) ≤ (n−1)r_d non-units; if m(K) = 1 then 2 is irreducible (inert if h = 1).
@@ -437,7 +443,7 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
   x³−8x²+15x−7, conductor 19, or 2−ζ₉−ζ₉⁻¹), confirmed at every conjugate.  With Prop. 7.1, none of the
   50 abelian fields of degree 9, 10, 11, 13 and conductor ≤ 200 has a universal ℤ-form.
-* **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms for 9 ≤ d ≤ 33 and d = 36, classical 9 ≤ d ≤ 12;
+* **Open** (§9): is L ≅ ℤ^d for d ≥ 9? all forms for 9 ≤ d ≤ 32, classical 9 ≤ d ≤ 11;
   the non-principal case: bound η(K) for universal fields, or prove condition (N) over 𝔟 for elements
   of twisted trace ≤ r_d (for r_d = 2 only fields with m(K) = 1, where 2 is irreducible); bounding n_μ is
   equivalent to the conclusion for fields with large V(K).

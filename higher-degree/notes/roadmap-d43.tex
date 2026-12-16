@@ -45,8 +45,8 @@ every totally real field whose twisted trace form is $\Z^d$ we prove a lower bou
 discriminant that grows like $1.6d$ and is attained by $\Q(\sqrt5)$ in degree $2$.  Combined with
 Siegel's formula, and with the fact that universality makes the elements $w_i\pm w_j$ of an orthonormal
 basis units, so that every prime ideal has norm at least $d+1$, it shows that no totally real field of
-degree $13\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
-universal $\Z$-form, and none of degree $34$, $35$ or $37\le d\le43$ admits any universal $\Z$-form.
+degree $12\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
+universal $\Z$-form, and none of degree $33\le d\le43$ admits any universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -77,9 +77,10 @@ The programme has four parts.
   (Proposition~\ref{prop:Zd8}).
 \item If $L\cong\Z^d$, the root discriminant is at least about $1.6d$ (Theorem~\ref{thm:pairs}), while
   Siegel's formula bounds it from above.  Universality makes the elements $w_i\pm w_j$ of an
-  orthonormal basis units, so every prime ideal has norm at least $d+1$ (Lemma~\ref{lem:Zd}), and then
-  the two bounds are incompatible for classical forms in every degree $13\le d\le43$, and for all
-  forms in degrees $34$, $35$ and $37\le d\le43$ (Theorem~\ref{thm:classical}).
+  orthonormal basis units, so every prime ideal has norm at least $d+1$ (Lemma~\ref{lem:Zd}).  Siegel's
+  identity for the principal class counts only principal divisors, whose number Lemma~\ref{lem:length} bounds
+  (Lemma~\ref{lem:classdiv}).  Then the two bounds are incompatible for classical forms in every degree
+  $12\le d\le43$, and for all forms in every degree $33\le d\le43$ (Theorem~\ref{thm:classical}).
 \item If $\OKd$ is not principal, the sets $T_\ell$ are not values of the form, and a different
   argument is needed.  Siegel's formula for the class of $\Dif$ reduces this case to counting the
   self-minimal elements of $\OKd$ (Proposition~\ref{prop:selfmin}), and a reducible $2$ forces
@@ -477,10 +478,10 @@ In this section we will compare the lower bound of Theorem~\ref{thm:pairs} with 
 Siegel's formula when $L\cong\Z^d$, and prove the following.
 
 \begin{theorem}\label{thm:classical}
-Let $K$ be a totally real field of degree $13\le d\le43$ with principal codifferent that admits a
+Let $K$ be a totally real field of degree $12\le d\le43$ with principal codifferent that admits a
 classical universal $\Z$-form.  Then the twisted trace lattice $L$ of
 Theorem~\textup{\ref{thm:principal}} is not isometric to $\Z^d$.  The same holds for every universal
-$\Z$-form if $d\in\{34,35\}$ or $37\le d\le43$.
+$\Z$-form if $33\le d\le43$.
 \end{theorem}
 
 \medskip
@@ -565,9 +566,60 @@ $n=8$, and the programme gains almost nothing.
 
 \emph{Prime ideals of large norm.}  The factor $\bar H$ is large only when $K$ has many prime ideals of
 small norm, and by Lemma~\ref{lem:Zd}\ref{it:pm} it has none.  So we may list only the norms $p^f\ge2d+1$
-with $p$ odd and $2^f\ge d+1$, each $\lfloor d/f\rfloor$ times.  At $D=\rho_d^d$ we have $X_n\ge1$ for
-$n\ge2$, so the programme is monotone for $D\ge\rho_d^d$, and Table~\ref{tab:large} lists the least
-$D^{1/d}\ge\rho_d$ from which it fails.
+with $p$ odd and $2^f\ge d+1$, each $\lfloor d/f\rfloor$ times.  With this list alone the programme fails
+at $D=\rho_d^d$ for classical forms when $13\le d\le43$ and for all forms when $d\in\{34,35\}$ or
+$37\le d\le43$ (\file{results/etype/zd\_largeprimes.txt}).
+
+\emph{The class of $\OK$.}  The divisor factor can be cut further with the class identity
+for $C=[\OK]$ (\file{notes/etype-zeta.pdf}, Proposition~2.1).  Put
+$S_\ell=\sum_{\nu\in T_\ell}a_{[\OK]}(\nu)$.  The proof of that proposition exhibits $\sum_\ell S_\ell q^\ell$, plus a
+constant term, as the restriction of a Hilbert modular form to the diagonal.  So the relations of the
+programme hold for the numbers $a_n=S_n/\zeta(2;[\OK])$, with the same $a_0$ as before.  Since
+$\Dif=\delta_0^{-1}\OK$, an element $\nu=\delta_0\beta\in T_\ell$ has $\nu\Dif=\beta\OK$, and
+$a_{[\OK]}(\nu)=\N(\beta)\sum_{\mathfrak c}\N\mathfrak c^{-1}$, summed over the principal ideals $\mathfrak c$
+dividing $\beta\OK$.  Lemma~\ref{lem:length} limits the number of
+principal prime factors.
+
+\begin{lemma}\label{lem:classdiv}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with $L\cong\Z^d$, and let $q_1$ be the least norm of a
+prime ideal of $K$.  Let $q'_1\le q'_2\le\dots$ be the norms $p^f$ with $p$ odd, $p^f\ge2d+1$, each listed
+$\lfloor d/f\rfloor$ times, together with $2^d$.  Let $\beta\in\OK$ be totally positive with
+$\Tr(\delta_0\beta)=\ell$ and $\N(\beta)<q_1^{k+1}$.  Then
+\[
+  \sum_{\mathfrak c\mid\beta\OK\text{ principal}}\N\mathfrak c^{-1}\le h_\ell(k)=\max_{n_0,n_1}
+  \prod_{j=1}^{n_0}\Bigl(1+\frac1{q'_j}\Bigr)\cdot\Bigl(\Bigl(1+\frac1{q_1}\Bigr)^{n_1}-\frac{n_1}{q_1}\Bigr),
+\]
+the maximum over $n_0,n_1\ge0$ with $n_0+n_1\le k$, and either $n_1=0$ and $n_0\le\ell-1$, or $n_1\ge2$ and
+$n_0\le\ell-2$, provided that $q'_{n_0}\le{q'_1}^2$ for these $n_0$.
+\end{lemma}
+
+\begin{proof}
+Let $n_0$ and $n_1$ be the numbers of principal and of non-principal prime ideals dividing $\beta\OK$,
+counted with multiplicity.  Each has norm at least $q_1$, so $n_0+n_1\le k$.  The non-principal factors have
+principal product, so $n_1\ne1$, and their product is generated by a non-unit if $n_1\ge2$.  So $\beta$ is a
+unit times a product of $n_0$, or $n_0+1$, non-units, and Lemma~\ref{lem:length} with $\mu(\delta_0)=m(K)=1$
+gives $n_0\le\ell-1$, or $n_0\le\ell-2$.
+
+A principal $\mathfrak c$ is $\mathfrak c_0\mathfrak c_1$, with $\mathfrak c_0$ composed of the principal
+prime factors and $\mathfrak c_1$ of the others with principal product, so $\mathfrak c_1$ is not a single prime.
+Bounding the choices of $\mathfrak c_1$ by the subsets of the $n_1$ factors of size other than $1$ gives the
+second factor of $h_\ell$.  For the first, let $\p_1,\dots,\p_s$ be the distinct principal prime factors, with
+exponents $e_i$ and norms $N_1\le\dots\le N_s$.  None of them lies above $2$ unless $2\OK$ is prime: if
+$2\OK=\p^e\mathfrak a$ with $\p=\pi\OK$, then $2$ is $\pi^e$ times a generator of $\mathfrak a$, a product of at
+least two non-units unless $e=1$ and $\mathfrak a=\OK$, against Corollary~\ref{cor:length}.  So
+$N_j\ge q'_j$ for $j\le s$, by Lemma~\ref{lem:Zd}\ref{it:pm}.  Finally
+$\sum_{t\le e}N^{-t}\le(1+N^{-1})(1+N^{-2})^{e-1}$ and $1+N_i^{-2}\le1+{q'_1}^{-2}\le1+1/q'_j$ for $j\le n_0$.
+\end{proof}
+
+As for $\bar H$ we put
+\[
+  \bar h_\ell(X)=X^{1/2}\sup_{Y\ge X}h_\ell(\lfloor\log Y/\log q_1\rfloor)\,Y^{-1/2},
+\]
+and bound $a_n$ by $\#\mathcal S_n(\Z^d)\,X_n\bar h_n(X_n)$; here $a_1\le d$ as before, and $\bar H$ cannot be used,
+since Lemma~\ref{lem:divisor} bounds $\sigma(\nu\Dif)/\zeta_K(2)$ rather than $a_{[\OK]}(\nu)/\zeta(2;[\OK])$.  In
+degree $33$, for example, the factor of the top layer $n=r_{33}=6$ is $\bar h_6=1.082$ against $\bar H=1.291$,
+and in degree $12$ that of $n=3$ is $1.083$ against $1.297$.  Table~\ref{tab:large} lists the
+resulting bounds.
 
 \begin{table}[ht]
 \centering
@@ -575,29 +627,31 @@ $D^{1/d}\ge\rho_d$ from which it fails.
 \toprule
 $d$ & $\rho_d$ & classical & all forms & $d$ & $\rho_d$ & classical & all forms\\
 \midrule
-6 & 8.009 & 11.78 & 14.65 & 13 & 19.12 & -- & 26.93\\
-7 & 9.549 & 10.31 & 10.31 & 16 & 24.03 & -- & 31.57\\
-8 & 11.11 & 13.75 & 18.41 & 20 & 30.65 & -- & 36.83\\
-9 & 12.69 & 14.91 & 20.75 & 25 & 39.00 & -- & 43.50\\
-10 & 14.28 & 15.87 & 22.08 & 30 & 47.40 & -- & 50.46\\
-11 & 15.88 & 16.83 & 23.54 & 33 & 52.46 & -- & 52.69\\
-12 & 17.50 & 17.96 & 25.34 & 36 & 57.54 & -- & 57.80\\
+6 & 8.009 & 10.89 & 13.31 & 13 & 19.12 & -- & 26.10\\
+7 & 9.549 & 10.31 & 10.31 & 16 & 24.03 & -- & 30.89\\
+8 & 11.11 & 13.34 & 17.60 & 20 & 30.65 & -- & 36.08\\
+9 & 12.69 & 14.52 & 19.87 & 25 & 39.00 & -- & 42.82\\
+10 & 14.28 & 15.36 & 21.18 & 30 & 47.40 & -- & 49.86\\
+11 & 15.88 & 16.33 & 22.76 & 31 & 49.09 & -- & 50.16\\
+12 & 17.50 & -- & 24.35 & 32 & 50.77 & -- & 51.22\\
 \bottomrule
 \end{tabular}
-\caption{Upper bounds for $|\Delta_K|^{1/d}$ when $L\cong\Z^d$ and every prime ideal has norm at least
-$2d+1$, or $d+1$ if even.  A dash means that the programme fails already at $D=\rho_d^d$.  All degrees
-are in \file{results/etype/zd\_largeprimes.txt}.}
+\caption{Upper bounds for $|\Delta_K|^{1/d}$ when $L\cong\Z^d$, from the class identity for $[\OK]$ with
+Lemmas~\ref{lem:Zd} and~\ref{lem:classdiv}.  A dash means that the programme fails already at
+$D=\rho_d^d$; it fails there in all degrees $33\le d\le43$ for all forms.  All degrees are in
+\file{results/etype/zd\_largeprimes\_class.txt}.}
 \label{tab:large}
 \end{table}
 
 \begin{proof}[Proof of Theorem~$\ref{thm:classical}$]
-Assume that $L\cong\Z^d$.  By Theorem~\ref{thm:principal} and Lemma~\ref{lem:Zd}, the field satisfies
-the constraints above with the shortened list of norms, and $|\Delta_K|\ge\rho_d^d$ by
-Theorem~\ref{thm:pairs}.  For classical forms and $13\le d\le43$, and for all forms and $d\in\{34,35\}$ or
-$37\le d\le43$, the programme fails at $D=\rho_d^d$, hence at every $D\ge\rho_d^d$
-(\file{src/zd\_principal.py}, mode \texttt{large}, output \file{results/etype/zd\_largeprimes.txt}).  The
-numbers $\rho_d$ were evaluated in double precision from the Laguerre zeros, with a margin of $10^{-9}$
-in $\log c_d(a)$.  They agree with the $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
+Assume that $L\cong\Z^d$.  By Theorem~\ref{thm:principal}, Lemma~\ref{lem:Zd} and Lemma~\ref{lem:classdiv},
+the numbers $a_n$ for the class $[\OK]$ satisfy the constraints above, and $|\Delta_K|\ge\rho_d^d$ by
+Theorem~\ref{thm:pairs}.  At $D=\rho_d^d$ we have $X_n\ge1$ for $n\ge2$, so the programme is monotone for
+$D\ge\rho_d^d$ as before.  For classical forms and $12\le d\le43$, and for all forms and $33\le d\le43$, it fails
+at $D=\rho_d^d$, hence at every $D\ge\rho_d^d$ (\file{src/zd\_principal.py}, mode \texttt{large class}, output
+\file{results/etype/zd\_largeprimes\_class.txt}).  The numbers $\rho_d$ were evaluated in double precision
+from the Laguerre zeros, with a margin of $10^{-9}$ in $\log c_d(a)$.  They agree with the $60$-digit values of
+\file{src/pair\_bound.gp} to $15$ digits.
 \end{proof}
 
 The first version of the theorem covered classical forms for $16\le d\le43$ without
@@ -609,9 +663,9 @@ $q<2d+1$ occurs.
 
 The fields $\Q(\sqrt5)$ and $\Q(\zeta_7+\zeta_7^{-1})$, with root discriminants $2.236$ and $3.659$, lie
 below the bounds $2.35$ and $3.71$ of the same programme, as they must.  The remaining gaps are
-small: for classical forms and $6\le d\le12$ the bound exceeds $\rho_d$ by a factor between $1.03$
-($d=12$) and $1.47$ ($d=6$), and for all forms and $d\le33$ or $d=36$ by a factor of at most $1.83$, and
-of less than $1.01$ for $d\in\{33,36\}$.
+small: for classical forms and $6\le d\le11$ the bound exceeds $\rho_d$ by a factor between $1.03$
+($d=11$) and $1.36$ ($d=6$), and for all forms and $d\le32$ by a factor of at most $1.67$, and of less than
+$1.03$ for $d\in\{31,32\}$.
 
 \section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
 
@@ -1438,9 +1492,9 @@ even.
 \end{problem}
 
 \begin{problem}\label{pr:allforms}
-Extend Theorem~\ref{thm:classical} to all forms in degrees $9\le d\le33$ and $d=36$, and to classical
-forms in degrees $9\le d\le12$.  Table~\ref{tab:large} shows how small the remaining factors are, below
-$1.01$ for all forms in degrees $33$ and $36$ and below $1.03$ for classical forms in degree $12$.  For
+Extend Theorem~\ref{thm:classical} to all forms in degrees $9\le d\le32$, and to classical forms in
+degrees $9\le d\le11$.  Table~\ref{tab:large} shows how small the remaining factors are, below $1.03$ for
+all forms in degrees $31$ and $32$ and for classical forms in degree $11$.  For
 all forms the bottleneck is the number of half-integral matrices, which we counted only up to trace
 $8$.  Counting distinct elements $\omega^tM\omega$ rather than matrices, or using that $T_2$ contains the
 $d(d-1)$ elements $\delta_0(w_i\pm w_j)^2$ with $\sigma(\nu\Dif)=1$, would help in both cases.  Proposition~\ref{prop:threshold} offers a

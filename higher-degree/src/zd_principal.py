@@ -104,7 +104,39 @@ def U(mode, d, l, D, seq):          # upper bound for a_l / zeta_K(2), l >= 2: #
     if N is None: return None
     X = (mpf(l) / d) ** d * D
     if X < 1: return Fr(0)
-    return Fr(int(ceil(N * X * Hbar(seq, X) * (1 + mpf(10) ** -40))))
+    H = hclass_bar(d, l, X) if CLASS else Hbar(seq, X)     # Hbar bounds sigma/(N zeta_K(2)): not usable here
+    return Fr(int(ceil(N * X * H * (1 + mpf(10) ** -40))))
+def hclass(d, l, Y):
+    """Upper bound for sum_{c | (beta), c principal} 1/N c over totally positive beta with Tr(delta_0 beta) = l and
+    N(beta) <= Y (roadmap, Lemma 6.2).  Every prime ideal has norm >= q1 (Lemma 4.2(4)).  With n0 principal and n1
+    non-principal prime factors, counted with multiplicity: n0 + n1 <= log Y / log q1; n1 = 0 or n1 >= 2; and
+    n0 <= l - 1, resp. l - 2 if n1 >= 2, since beta is a product of at most l - 1 non-units (Lemma 8.2).  The
+    principal primes are not above 2 unless 2 is prime (Corollary 8.3), so their distinct norms dominate the list L0
+    of norms not of the form 2^f, f < d; each repeated factor costs at most 1 + 1/q^2 <= 1 + 1/L0[n0-1] (checked).
+    The sum is at most prod_{j<n0} (1 + 1/L0[j]) * ((1+1/q1)^n1 - n1/q1)."""
+    q1 = min(seq_large(d)); x = 1 / mpf(q1)
+    L0 = sorted(q for q in seq_large(d) if PF[q][0] != 2) + [2 ** d]
+    def P0(n0):
+        assert n0 == 0 or L0[n0 - 1] <= L0[0] ** 2
+        out = mpf(1)
+        for j in range(n0): out *= 1 + 1 / mpf(L0[j])
+        return out
+    k = int(math.floor(float(log(mpf(Y)) / log(mpf(q1))) + 1e-12)) if Y >= q1 else 0
+    best = P0(min(l - 1, k))
+    for n0 in range(0, min(l - 2, k - 2) + 1):
+        n1 = k - n0; best = max(best, P0(n0) * ((1 + x) ** n1 - n1 * x))
+    return best
+def hclass_bar(d, l, X):
+    """X^{1/2} sup_{Y >= X} hclass(Y) Y^{-1/2}: hclass jumps only at Y = q1^k, so the sup is over X and those points."""
+    q1 = min(seq_large(d)); X = max(mpf(X), mpf(1)); best = hclass(d, l, X) / sqrt(X)
+    k = int(math.floor(float(log(X) / log(mpf(q1))))) + 1
+    while True:
+        Y = mpf(q1) ** k; v = hclass(d, l, Y) / sqrt(Y)
+        if v > best: best = v
+        if ((1 + 1 / mpf(q1)) / sqrt(mpf(q1))) ** k < best: break   # hclass(q1^j) <= (1+1/q1)^j: no later j wins
+        k += 1
+    return sqrt(X) * best
+CLASS = False      # True: Siegel's identity for the class [O_K] (etype-zeta, Prop. 2.1) with the factor hclass_bar
 def value(mode, d, D, seq, use_lp):
     """Upper bound for (-1)^d a_0 / zeta_K(2) = |Delta|^{3/2}/(4 pi^2)^d over all admissible coefficient vectors."""
     R = rows(d); r = len(R[0]); s = (-1) ** d
@@ -209,6 +241,9 @@ if __name__ == '__main__':
         print("# Principal codifferent, L = Z^d, every prime ideal of norm >= 2d+1 (odd) or >= d+1 (even), Lemma 4.2(4).")
         print("# Linear programme at D = rho_d^d: EXCLUDED, or the least upper bound for |Delta|^{1/d} above rho_d")
         print("# (bisection, monotone for D >= rho_d^d since then X_n >= 1 for n >= 2).  n/a: counts missing.")
+        if len(sys.argv) > 2 and sys.argv[2] == 'class':
+            CLASS = True
+            print("# Siegel's identity for the class [O_K]: divisor factor hclass_bar (principal divisors only, Lemma 8.2).")
         print("#  d    rho_d | classical | all forms")
         for d in range(2, 44):
             t = d * logL(d, [], []); seq = seq_large(d); out = [f"{d:3d} {math.exp(t / d):8.3f} |"]
