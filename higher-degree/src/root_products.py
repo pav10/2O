@@ -62,6 +62,7 @@ if __name__ == '__main__':
     def p(t): print(t, flush=True); out.write(t + '\n')
     p("# g_R = max over unit q in span(R) of prod_{y in R+} (q.y)^{2/|R+|}: numerical value and certified upper bound")
     p("# name rank |R+| g_numerical g_certified 1/g_certified")
-    for name, n in (('E', 6), ('E', 7), ('E', 8), ('A', 9), ('A', 11), ('A', 15), ('A', 17), ('D', 6), ('D', 8), ('D', 10), ('D', 12), ('D', 16)):
-        r, N, g, gc = certify(system(name, n))
+    systems = [('E', 6), ('E', 7), ('E', 8)] + [('A', n) for n in range(1, 24)] + [('D', n) for n in range(4, 24)]
+    for name, n in systems:
+        r, N, g, gc = certify(system(name, n), starts=400 if n <= 12 else 120)
         p(f"{name}{n} {r} {N} {g:.10f} {gc:.10f} {1 / gc:.6f}")

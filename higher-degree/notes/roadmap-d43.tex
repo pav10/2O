@@ -48,7 +48,7 @@ basis units, so that every prime ideal has norm at least $d+1$, it shows that no
 degree $3\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
 universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.  For the other
 unimodular lattices, units coming from roots and from minimal vectors give lower bounds of the same kind,
-and no field of degree $3\le d\le19$ with principal codifferent admits a classical universal $\Z$-form.
+and no field of degree $3\le d\le21$ with principal codifferent admits a classical universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -99,11 +99,12 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices in low rank: for $3\le d\le19$ no field with principal
+the method also handles the other unimodular lattices in low rank: for $3\le d\le21$ no field with principal
 codifferent admits a classical universal $\Z$-form (Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17}).  Two
 arguments make this uniform: lattices of large minimum are excluded through their theta series, since many
 squares of units in one layer force a large discriminant (Theorem~\ref{thm:largemin}), and lattices
-$\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorems~\ref{thm:deg14} and~\ref{thm:rank18}).  Part (D) is
+$\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorems~\ref{thm:deg14}, \ref{thm:rank18} and~\ref{thm:deg20}), the latter helped by prime ideals of small
+norm, which raise the lower bound (Lemma~\ref{lem:collide}).  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
 
 The first version of these notes bounded the divisor sum $\sigma(\nu\Dif)$ by the divisor sum of the
@@ -753,7 +754,7 @@ $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
 With Proposition~\ref{prop:Zd8}, the theorem shows again that no field of degree $3\le d\le8$ with principal
 codifferent admits a classical universal $\Z$-form; for these degrees this is known for all forms and every
 field \cite{KY2}, \file{notes/degrees6-7.pdf}.  In degrees $d\ge9$ other lattices occur; they are treated below
-for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le19$ (Corollary~\ref{cor:deg17}), and in general they are
+for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le21$ (Corollary~\ref{cor:deg17} and Theorem~\ref{thm:deg20}), and in general they are
 Problem~\ref{pr:Zd}.
 
 \emph{Other lattices.}  Every unimodular lattice is $\Z^k\perp L_0$ with $\min L_0\ge2$, and in rank at most
@@ -1009,6 +1010,79 @@ If $L_0=0$, Theorem~\ref{thm:classical} applies.  If $k\ge1$ and $L_0$ has rank 
 applies.  If $k=0$, then $m(K)=\min L=2$ by the bound of Rains and Sloane, and Theorem~\ref{thm:largemin} applies for
 $d\ne18$.  The remaining lattices, $L_0$ for $d=18$ and $\Z\perp L_0$ for $d=19$ with $L_0$ of rank $18$, are
 Theorem~\ref{thm:rank18}.
+\end{proof}
+
+\subsection*{Degrees \texorpdfstring{$20$}{20} and higher}
+
+From degree $20$ on, the summands $L_0$ have small root systems, and two more ingredients are needed: a
+bound for the norms of prime ideals that uses all the units of small trace together with the glue of $L$, and a
+version of Lemma~\ref{lem:nearmax} that profits from prime ideals of small norm.
+
+\begin{lemma}\label{lem:phi}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}}, and let $\p$ be a prime ideal of norm $p^f$.  Then there is an
+additive surjection $\varphi\colon L\to\F_p^f$ with $\varphi(z)\ne0$ for every $z\in L$ with $0<|z|^2\le m(K)+1$.
+\end{lemma}
+
+\begin{proof}
+Take $\varphi(z)=x_z\bmod\p$, where $L=\OK$ as groups.  If $0<|z|^2\le m(K)+1$, then $x_z$ is a unit by
+Lemma~\ref{lem:length}, since a non-unit $x$ has $\Tr(\delta_0x^2)\ge m(K)+2$.
+\end{proof}
+
+For $\Z^d$ the lemma gives Lemma~\ref{lem:Zd}\ref{it:pm}, and for a root system $D_n$ it gives Lemma~\ref{lem:Dn}.  For a
+given $L$ and $p$ we find the least $f$ for which such a map exists, by a depth-first search over its values on a
+basis of $L/pL$ consisting of short vectors (\file{src/prime\_phi.py}); a search that exceeds $2\cdot10^6$ nodes counts
+as a success, so the bounds are safe.  When $m(K)=2$ the vectors of norm $3$ tie the components of the root system
+together.  For most lattices of rank $20$ and $21$ without vectors of norm $1$ it shows that $2$, $4$, $8$, $3$, $9$,
+$5$, $7$ and $11$ are not norms of prime ideals (\file{results/etype/unimod/phi*.txt}).
+
+\begin{lemma}\label{lem:collide}
+Let $K$ be a totally real field of degree $d$, let $\nu_a=\delta_0x_a^2$, $1\le a\le k$, be distinct elements of
+$T_\ell$ with units $x_a$, and let $\p_1,\dots,\p_r$ be distinct prime ideals of norms $q_1,\dots,q_r$.  Put $e_i=2$
+and $c_i=q_i-1$ if $q_i$ is even, and $e_i=1$ and $c_i=(q_i-1)/2$ if $q_i$ is odd, and let $P(k,c)$ be the least
+number of pairs in a partition of $k$ points into $c$ classes, pairs counted within classes.  Then for every $p>0$,
+with $q=d((k-1)/2+p)/\ell$,
+\[
+  \Bigl(\binom k2+pk\Bigr)\log|\Delta_K|\ \ge\ d\Bigl(\binom k2+pk\Bigr)\log q-d\,m_k(p)-qk\ell
+  +\sum_{i=1}^rP(k,c_i)\,e_i\log q_i.
+\]
+\end{lemma}
+
+\begin{proof}
+For $r=0$ this is Lemma~\ref{lem:nearmax}, as in the proof of Theorem~\ref{thm:largemin}.  In its proof the product
+of $|\N(\nu_a-\nu_b)|$ over the pairs is bounded below by $|\Delta_K|^{-\binom k2}$.  If $x_a\equiv\pm x_b\bmod\p_i$, then
+$\nu_a-\nu_b=\delta_0(x_a-x_b)(x_a+x_b)$ lies in $\delta_0\p_i$, and in $\delta_0\p_i^2$ if $\p_i\mid2$, since then
+$x_a+x_b\equiv x_a-x_b\bmod 2$.  The residues $\pm x_a\bmod\p_i$ are nonzero, so they fall into $c_i$ classes, and at
+least $P(k,c_i)$ pairs gain the factor $q_i^{e_i}$.
+\end{proof}
+
+So each prime ideal of small norm raises the lower bound, while it raises the upper bound of Siegel's
+identity only through one more factor in the divisor sum.  We therefore cover the number $k_0$ of prime ideals of
+the least norm $q_0$ that Lemma~\ref{lem:phi} allows, and, where needed, the number $k_1$ of the next one, in the
+divisor factor of Lemma~\ref{lem:classdiv}, with the multiset of norms that dominates all others: above each $p$ the
+residue degrees sum to at most $d$ (\file{src/prime\_cover.py}).
+
+\begin{theorem}\label{thm:deg20}
+Let $K$ be a totally real field of degree $d\in\{20,21\}$ with principal codifferent.  Then $K$ admits no classical
+universal $\Z$-form.
+\end{theorem}
+
+\begin{proof}
+Write $L=\Z^k\perp L_0$ with $\min L_0\ge2$; $L_0=0$ is Theorem~\ref{thm:classical}.  The lattices $L_0$ of rank $n\le23$
+without vectors of norm $1$ number $1$, $1$, $1$, $1$, $3$, $1$, $4$, $3$, $12$, $12$, $28$ and $49$ for $n=8$, $12$,
+$14$, $15$, $16$, $17$, \dots, $23$ \cite[Chapter~16]{CS}, \cite[Table~1.2]{Ch}, counting the even ones in ranks $8$ and
+$16$; for $n\le23$ such a lattice is determined by its root system \cite[Section~1.5]{Ch}.  A search over
+$p$-neighbours of $\Z^n$ and $2$-neighbours of the lattices already found, started from $D_{20}^+$, $E_8\perp D_{12}^+$,
+$E_8\perp E_7^{2+}$ and $E_8\perp A_{15}^+$, finds this many distinct root systems for $19\le n\le23$, the shorter Leech
+lattice being the one without roots (\file{src/unimod\_search.gp}, \file{src/unimod\_construct.gp},
+\file{results/etype/unimod/rank*.txt}).  For each pair $(d,L_0)$ we run the programme of Theorem~\ref{thm:deg14} if
+$k\ge1$, now with the layers up to $T_6$, and that of Theorem~\ref{thm:rank18} if $k=0$, where $m(K)=2$; the prime
+ideals have the norms allowed by the components of the root system, by $\Z^k$ and by Lemma~\ref{lem:phi}, and for $k=0$
+the lower bound includes Lemma~\ref{lem:nearmax} for the $N_2/2$ squares of units in $T_2$.  For $\ell\le6$ the matrices
+in $\mathcal S_\ell(L)$ of rank at most $5$ are sums of squares \cite{Ko,Mo}, and one of rank $6$ has trace $6$ only if
+$N$ is unimodular of rank $6$, that is $N\cong\Z^6$.  All $66$ pairs are excluded except three, which the cover over the
+small prime ideals excludes: $D_4^{5+}$ for $d=20$ ($q_0=8$, $0\le k_0\le6$), $A_3^{7+}$ for $d=21$ ($q_0=8$,
+$0\le k_0\le7$), and $\Z\perp D_4^{5+}$ for $d=21$ ($q_0=4$ and $q_1=7$) (\file{src/general\_d20.py},
+\file{results/etype/general/d20.txt}, \file{d21.txt}).
 \end{proof}
 
 The first version of the theorem covered classical forms for $16\le d\le43$ without
@@ -1927,12 +2001,12 @@ intend to attack them.
 \begin{problem}\label{pr:Zd}
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
-and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} settles classical forms for every $L$ when
-$d\le19$.
-Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge20$,
+and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorem~\ref{thm:deg20} settle classical forms for every $L$
+when $d\le21$.
+Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge22$,
 is $L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$, and $L$ of minimum $2\le m\le r_d-2$; by the bound of
-Rains and Sloane, the latter means $m=2$ and $20\le d\le43$, $m=3$ and $d=24$ or $26\le d\le43$, or $m=4$
-and $d=30$ or $32\le d\le43$.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
+Rains and Sloane, the latter means $m=2$ and $22\le d\le43$, $m=3$ and $d=24$ or $26\le d\le43$, or $m=4$
+and $d=30$ or $32\le d\le43$.  For $d\le23$ the lattices are known (Theorem~\ref{thm:deg20}).  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
 factors need prime ideals of large norm, which the units give: $2k+1$ and $k+1$ for the summand $\Z^k$, and $a+1$
 for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}), and $2n-1$ for odd norms and a root system $D_n$
 (Lemma~\ref{lem:Dn}).  Find such a bound in terms of the minimal

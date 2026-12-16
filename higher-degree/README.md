@@ -484,7 +484,16 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   disjoint orbits of t ↦ c − t, c = x_{2e₁}); this is needed for ℤ ⊥ D₆³⁺ (19.63 vs 19.76 otherwise).  L₀ (d = 18,
   with T₄–T₆ bounded by multisets) and ℤ ⊥ L₀ (d = 19) are excluded.  **No field of degree 3 ≤ d ≤ 19 with
   principal codifferent admits a classical universal ℤ-form** (Cor 6.11).
-  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 20, where layers above m + 1 need prime-norm bounds.
+* **Degrees 20 and 21** (Lemmas 6.12, 6.13, Thm 6.14; `src/unimod_search.gp`, `src/unimod_construct.gp`,
+  `src/prime_phi.py`, `src/prime_cover.py`, `src/general_d20.py`, `results/etype/unimod/`, `results/etype/general/`):
+  all lattices without norm-1 vectors of rank 19–23 (3, 12, 12, 28, 49: Chenevier's Table 1.2; determined by root
+  system) found by p-neighbours of ℤⁿ and 2-neighbours of found lattices, plus D₂₀⁺, E₈ ⊥ D₁₂⁺, E₈ ⊥ E₇²⁺, E₈ ⊥ A₁₅⁺.
+  *Lemma 6.12*: a prime of norm p^f gives an additive surjection L → F_p^f nonzero on all vectors of norm ≤ m(K)+1
+  (units); a DFS finds the least f (mostly 2, 4, 8, 3, 9, 5, 7, 11 excluded when m = 2).  *Lemma 6.13*: unit squares
+  δ₀x² colliding mod 𝔭 differ by an element of δ₀𝔭 (δ₀𝔭² if 𝔭 | 2), so small primes *raise* the Lemma 6.3 lower bound;
+  failing cases are covered over the number of primes of the least small norm (and the next).  **No field of degree
+  3 ≤ d ≤ 21 with principal codifferent admits a classical universal ℤ-form.**
+  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 22, where layers above m + 1 need prime-norm bounds.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it

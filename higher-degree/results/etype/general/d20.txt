@@ -1,0 +1,30 @@
+# Classical forms, principal codifferent, degree 20: L = Z^k + L_0, every L_0 != 0 of rank <= 20 with min >= 2
+# and nonzero roots (src/general_d20.py).  q >= all/odd prime norms; EXCLUDED = Siegel's identity fails at the lower bound.
+d=20 k=12 L_0=E8                     N_2..4=[240, 0, 2160] q>=13/25 lower 29.165: EXCLUDED
+d=20 k= 8 L_0=D12+                   N_2..4=[264, 2048, 7944] q>=12/23 lower 27.775: EXCLUDED
+d=20 k= 6 L_0=E7^2+                  N_2..4=[252, 3136, 17388] q>=8/13 lower 26.696: EXCLUDED
+d=20 k= 5 L_0=A15+                   N_2..4=[240, 3640, 23790] q>=16/16 lower 25.984: EXCLUDED
+d=20 k= 4 L_0=D8^2+                  N_2..4=[224, 4096, 31200] q>=8/15 lower 25.094: EXCLUDED
+d=20 k= 4 L_0=E8^2                   N_2..4=[480, 0, 61920] q>=9/15 lower 26.354: EXCLUDED
+d=20 k= 4 L_0=D16+                   N_2..4=[480, 0, 61920] q>=16/31 lower 26.461: EXCLUDED
+d=20 k= 3 L_0=A11E6+                 N_2..4=[204, 4488, 39474] q>=12/12 lower 23.941: EXCLUDED
+d=20 k= 2 L_0=A9^2+                  N_2..4=[180, 4800, 48420] q>=10/10 lower 22.361: EXCLUDED
+d=20 k= 2 L_0=D6^3+                  N_2..4=[180, 4800, 48420] q>=6/11 lower 22.361: EXCLUDED
+d=20 k= 2 L_0=A17A1+                 N_2..4=[308, 3264, 56100] q>=18/18 lower 24.092: EXCLUDED
+d=20 k= 2 L_0=D10E7A1+               N_2..4=[308, 3264, 56100] q>=10/19 lower 24.054: EXCLUDED
+d=20 k= 1 L_0=D5A7A7+                N_2..4=[152, 5016, 57798] q>=8/9 lower 20.000: EXCLUDED
+d=20 k= 1 L_0=D7A11+                 N_2..4=[216, 4376, 60102] q>=12/13 lower 21.812: EXCLUDED
+d=20 k= 1 L_0=E6E6E6+                N_2..4=[216, 4376, 60102] q>=6/9 lower 21.764: EXCLUDED
+d=20 k= 0 L_0=D8D8D4+                N_2..4=[248, 4096, 69368] q>=16/15 lower 22.680: EXCLUDED
+d=20 k= 0 L_0=D20+                   N_2..4=[760, 0, 77560] q>=20/39 lower 27.398: EXCLUDED
+d=20 k= 0 L_0=D5A7A7+                N_2..4=[152, 4864, 67832] q>=16/13 lower 19.259: EXCLUDED
+d=20 k= 0 L_0=D4D4D4D4D4+            N_2..4=[120, 5120, 67320] q>=8/13 lower 17.320: upper 18.295
+d=20 k= 0 L_0=A5A5A5A5+              N_2..4=[120, 5120, 67320] q>=16/13 lower 17.331: EXCLUDED
+d=20 k= 0 L_0=D5A15+                 N_2..4=[280, 3840, 69880] q>=16/16 lower 23.462: EXCLUDED
+d=20 k= 0 L_0=D6D6D6A1A1+            N_2..4=[184, 4608, 68344] q>=16/13 lower 20.667: EXCLUDED
+d=20 k= 0 L_0=A9A9A1A1+              N_2..4=[184, 4608, 68344] q>=16/13 lower 20.693: EXCLUDED
+d=20 k= 0 L_0=E6A11A3+               N_2..4=[216, 4352, 68856] q>=16/17 lower 21.812: EXCLUDED
+d=20 k= 0 L_0=E8D12+                 N_2..4=[504, 2048, 73464] q>=16/23 lower 26.354: EXCLUDED
+d=20 k= 0 L_0=D12D8+                 N_2..4=[376, 3072, 71416] q>=16/23 lower 25.062: EXCLUDED
+d=20 k= 0 L_0=E7E7D6+                N_2..4=[312, 3584, 70392] q>=16/17 lower 24.006: EXCLUDED
+d=20 k= 0 L_0=D4D4D4D4D4+            cover over q0=8, k0 = 0..6: EXCLUDED
