@@ -96,7 +96,10 @@ The programme has four parts.
   (Lemma~\ref{lem:collision}), so a prime ideal of degree $1$ and norm $p<d$ with lattice $\Z^d$ excludes
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
-Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  Part (D) is
+Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
+the method also handles the other unimodular lattices in low rank: for $3\le d\le13$, $d\ne12$, no field with
+principal codifferent admits a classical universal $\Z$-form, and in degree $12$ only $L\cong\Z^4\perp E_8$
+remains (Corollary~\ref{cor:lowdeg}).  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
 
 The first version of these notes bounded the divisor sum $\sigma(\nu\Dif)$ by the divisor sum of the
@@ -736,8 +739,83 @@ $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
 
 With Proposition~\ref{prop:Zd8}, the theorem shows again that no field of degree $3\le d\le8$ with principal
 codifferent admits a classical universal $\Z$-form; for these degrees this is known for all forms and every
-field \cite{KY2}, \file{notes/degrees6-7.pdf}.  In degrees $d\ge9$ the hypothesis $L\cong\Z^d$ remains
-(Problem~\ref{pr:Zd}).
+field \cite{KY2}, \file{notes/degrees6-7.pdf}.  In degrees $d\ge9$ other lattices occur; they are treated below
+for $d\le13$ (Corollary~\ref{cor:lowdeg}), and in general they are Problem~\ref{pr:Zd}.
+
+\emph{Other lattices.}  Every unimodular lattice is $\Z^k\perp L_0$ with $\min L_0\ge2$, and in rank at most
+$13$ the lattice $L_0$ is $0$, $E_8$ or $D_{12}^+$ \cite[Chapter~16, Table~16.7]{CS}.  The arguments above extend.
+
+\begin{proposition}\label{prop:otherL}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with $L=\Z^k\perp L_0$, $\min L_0\ge2$, and let $w_1,\dots,w_k$
+be an orthonormal basis of $\Z^k$.  For a vector $y$ of $L_0$ let $x_y\in\OK$ be the corresponding element.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:oL1} Every element of $T_2$ is $\delta_0w^tMw$ with $M\in\mathcal S_2(\Z^k)$ or $\delta_0x_y^2$ with $y$ a root
+  of $L_0$, and $x_y$ is then a unit.  In particular $a_{[\OK]}(\nu)=1$ for these $\nu$, and also for
+  $\nu=\delta_0(w_i\pm w_j)^2$, while $a_{[\OK]}(\delta_0\cdot2w_i^2)=1+2^d$ if $k\ge1$.
+\item\label{it:oL2} If the universal form is classical, every element of $T_3$ is $\delta_0w^tMw$ with
+  $M\in\mathcal S_3(\Z^k)$, $\delta_0(w_i^2+2cw_ix_y+x_y^2)$ with $c\in\{0,\pm1\}$ and $y$ a root, or $\delta_0x_y^2$ with
+  $|y|^2=3$.
+\item\label{it:oL3} $|\Delta_K|^{1/d}\ge(d/k)\rho_k$ if $k\ge1$, with $\rho_1=1$.  If the roots of $L$ contain
+  $e_i\pm e_j$ for an orthonormal basis $e_1,\dots,e_d$ of $L\otimes\R$, then $|\Delta_K|^{1/d}\ge1/c_d(0)$, where
+  $c_d(0)$ is the largest value of $\prod_{i<j}|u_i^2-u_j^2|^{2/(d(d-1))}$ on the unit sphere.
+\item\label{it:oL4} If $n$ units of $K$ have pairwise differences that are units, every prime ideal has
+  norm greater than $n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:oL1} An element of $T_2$ is $\delta_0Q(v)$ with $v=x_1+x_2$, $x_1\in\Z^k\otimes N$ and
+$x_2\in L_0\otimes N$, where $N=(\Z^r,Q)$, and $|x_1|^2+|x_2|^2=2$.  By Kitaoka's theorem \cite[Theorem~4.2]{KY1} the
+lattice $L_0\otimes N$ has minimum $\min L_0\cdot\min N$, which is at least $2$ also when $Q$ is not classical
+(apply the theorem to the even lattice $(\Z^r,2B)$ and divide by $2$), and its minimal vectors are split.  So
+either $x_2=0$, or $x_1=0$ and $x_2=y\otimes n$ with $y$ a root and $Q(n)=1$, and then $\delta_0Q(v)=\delta_0x_y^2$.  Since
+$\Tr(\delta_0x_y^2)=2$ and $\mu(\delta_0)=m(K)\ge1$, Lemma~\ref{lem:length} shows that $x_y$ is a unit.  The other claims
+are Lemma~\ref{lem:T2exact}, whose proof uses only the summand $\Z^k$ and $m(K)=1$.
+
+\ref{it:oL2} Now $|x_1|^2+|x_2|^2=3$.  Write $x_2=\sum_ty_t\otimes m_t$ with the $m_t$ independent; then $|x_2|^2=\Tr(YM)$
+for the Gram matrices $Y$ of the $y_t$ and $M$ of the $m_t$, which are integral, positive definite, and have
+diagonal entries at least $2$ and $1$.  After reducing $M$ by a unimodular change of basis, which does not change
+$\Tr(YM)$, a rank $2$ gives $\Tr(YM)\ge4$.  So $x_2=0$, or $x_2=y\otimes n$ with $|y|^2Q(n)\in\{2,3\}$.  In the first case
+$|y|^2=2$, $Q(n)=1$ and $x_1=w_i\otimes n'$ with $Q(n')=1$ and $B(n,n')=c\in\{0,\pm1\}$; in the second $x_1=0$.
+
+\ref{it:oL3} The first bound is Remark~\ref{rem:higher}.  For the second, the elements $x_{e_i\pm e_j}$ are units by
+\ref{it:oL1}, so the proof of Theorem~\ref{thm:pairs} applies with the exponent $a=0$.  The maximum is attained
+with one coordinate $0$ and the others proportional to the zeros of $L_{d-1}^{(1)}$, by the argument of
+Section~\ref{sec:lower}.
+
+\ref{it:oL4} The residues of the $n$ units modulo a prime ideal $\p$ are nonzero and pairwise distinct, as in
+Lemma~\ref{lem:Zd}\ref{it:pm}.
+\end{proof}
+
+For example, the $8$ roots $e_0-e_i$ of $A_8\subset E_8$ have pairwise inner product $1$, so their elements are
+units with unit differences, and every prime ideal has norm at least $9$ when $L_0=E_8$; for $D_{12}^+$ the $11$
+roots $e_1+e_j$ give norm at least $12$.  With these ingredients the linear programme of this section runs for
+each lattice (\file{src/zk\_lattice.py}).  When $r_d=2$ it needs only $a_1\le k$ and the bound \ref{it:oL1} for
+$a_2$, in which only the $\binom k2$ elements $\delta_0(w_i^2+w_j^2)$, or $3\binom k2$ for all forms, are not exact.  When
+$r_d=3$ we add \ref{it:oL2}, and, for $\Z^4\perp E_8$, the analogous counts of $T_4$ and $T_5$, by the configurations
+of the $E_8$ part: a root, a vector of norm $4$, a root with $Q(n)=2$, or two roots with orthonormal coefficients.
+
+\begin{corollary}\label{cor:lowdeg}
+Let $K$ be a totally real field of degree $3\le d\le13$, $d\ne12$, with principal codifferent.  Then $K$ admits no
+classical universal $\Z$-form.  In degree $12$ the same holds unless $L\cong\Z^4\perp E_8$.  For all forms, the
+lattices $\Z\perp E_8$, $\Z^2\perp E_8$ and $\Z\perp D_{12}^+$ are excluded in degrees $9$, $10$ and $13$.
+\end{corollary}
+
+\begin{proof}
+For $d\le8$, $L\cong\Z^d$ by Proposition~\ref{prop:Zd8}, and Theorem~\ref{thm:classical} applies.  For $9\le d\le11$,
+$L$ is $\Z^d$ or $\Z^{d-8}\perp E_8$; for $d=12$ it is $\Z^{12}$, $\Z^4\perp E_8$ or $D_{12}^+$; for $d=13$ it is
+$\Z^{13}$, $\Z^5\perp E_8$ or $\Z\perp D_{12}^+$.  The lattices $\Z^d$ are Theorem~\ref{thm:classical}.  For the others
+the programme fails at the lower bound of Proposition~\ref{prop:otherL}\ref{it:oL3}: $9$, $11.18$, $13.17$ and
+$16.89$ for $\Z^k\perp E_8$ with $k=1,2,3,5$, $13$ for $\Z\perp D_{12}^+$, and $15.04$ for $D_{12}^+$, where $m(K)=2$, $T_1$ is
+empty and $T_2$ consists of $132$ squares of units (\file{results/etype/zk\_lattice.txt},
+\file{zk\_lattice\_r3.txt}).  For $\Z\perp E_8$, for example, $a_1\le1$ and $a_2\le(1+2^9)+120$, and Siegel's identity
+gives $|\Delta_K|^{1/9}<8.8$.
+\end{proof}
+
+For $\Z^4\perp E_8$ the programme gives $|\Delta_K|^{1/12}\le15.28$ against the lower bound $15.06$ (output
+\file{results/etype/zk\_lattice\_e8.txt}).  The lower bound uses only the summand $\Z^4$.  The $120$ roots of $E_8$
+give units as well, but the corresponding maximisation over the unit sphere of $E_8\otimes\R$ is not of Laguerre
+type.
 
 The first version of the theorem covered classical forms for $16\le d\le43$ without
 Lemma~\ref{lem:Zd}\ref{it:pm}.  It split by the numbers $k_q$ of prime ideals of norm $q\in Q=\{2,3,4,5,7\}$,
@@ -1655,7 +1733,9 @@ intend to attack them.
 \begin{problem}\label{pr:Zd}
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
-and $10$ (Section~\ref{sec:T2}).  Proposition~\ref{prop:T2} treats every $L$ field by field when
+and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:lowdeg} settles classical forms for every $L$ when
+$d\le13$, except $\Z^4\perp E_8$ in degree $12$; Proposition~\ref{prop:otherL} gives the ingredients in general, and
+the number of lattices to treat grows quickly from rank $14$ on.  Proposition~\ref{prop:T2} treats every $L$ field by field when
 $r_d=2$.  Find a uniform argument: either show that the identity of Proposition~\ref{prop:T2} fails for
 every field of such a degree except those already known, or extend Theorem~\ref{thm:pairs} to
 $\Z^k\perp L_0$ (Remark~\ref{rem:higher}).  The proof of Lemma~\ref{lem:Zd}\ref{it:pm} applies to the

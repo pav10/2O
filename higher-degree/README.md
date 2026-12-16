@@ -458,6 +458,13 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   Q(ζ₇)⁺ is excluded for classical forms, and indeed 3 of its 15 elements of T₂ need half-integral matrices
   (`src/zeta7_T2.gp`, `results/etype/zeta7_T2.txt`), so it has no classical universal form; for all forms it
   survives (3.71 > 3.659).  Remaining in the principal classical case: L ≇ ℤ^d for d ≥ 9 (Problem 9.1).
+* **Other lattices, principal case** (Prop. 6.5, Cor. 6.6; `src/zk_lattice.py`, `results/etype/zk_lattice*.txt`):
+  L = ℤ^k ⊥ L₀ with min L₀ ≥ 2.  By Kitaoka's E-type property, norm-2 tensors with an L₀ part are pure root ⊗ n,
+  and the root elements are units (Lemma 8.2), so T₂ is almost exact; T₃ (classical) is ℤ^k-part, unit ⊗ root
+  combinations, or norm-3 vectors of L₀.  Lower bounds: (d/k)ρ_k (Remark 4.5) or the a = 0 pair bound for a D_d
+  frame of roots.  **For 3 ≤ d ≤ 13, d ≠ 12, no field with principal codifferent admits a classical universal
+  ℤ-form; in degree 12 only L = ℤ⁴ ⊥ E₈ remains (15.28 vs 15.06).**  E.g. ℤ ⊥ E₈ (d = 9): a₁ ≤ 1, a₂ ≤ 513 + 120,
+  so |Δ|^{1/9} < 8.8 < 9.  ℤ ⊥ E₈, ℤ² ⊥ E₈, ℤ ⊥ D₁₂⁺ are excluded for all forms too.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it

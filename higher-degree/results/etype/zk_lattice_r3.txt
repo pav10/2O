@@ -1,0 +1,3 @@
+# Classical forms, principal codifferent, r_d = 3: L = Z^k + L_0 with roots R and norm-3 vectors R3 of L_0 (src/zk_lattice.py r3).
+d=12 L=Z^4+E8  lower bound  15.057 | classical: upper 16.789
+d=12 L=D12+    lower bound  15.037 | classical: EXCLUDED

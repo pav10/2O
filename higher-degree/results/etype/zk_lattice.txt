@@ -1,0 +1,7 @@
+# Principal codifferent, L = Z^k + L_0 (min L_0 >= 2), r_d = 2: lower bound (d/k) rho_k against Siegel's identity with
+# a_1 <= k and a_2 <= k(1+2^d) + k(k-1) + R/2 + G X_2 h (src/zk_lattice.py).  EXCLUDED: fails at the lower bound.
+d= 9 L=Z+E8     lower bound   9.000 | classical: EXCLUDED       | all forms: EXCLUDED
+d=10 L=Z^2+E8   lower bound  11.180 | classical: EXCLUDED       | all forms: EXCLUDED
+d=11 L=Z^3+E8   lower bound  13.167 | classical: EXCLUDED       | all forms: upper 16.139
+d=13 L=Z^5+E8   lower bound  16.890 | classical: EXCLUDED       | all forms: upper 19.396
+d=13 L=Z+D12+   lower bound  13.000 | classical: EXCLUDED       | all forms: EXCLUDED
