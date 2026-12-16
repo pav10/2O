@@ -491,9 +491,13 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   *Lemma 6.12*: a prime of norm p^f gives an additive surjection L → F_p^f nonzero on all vectors of norm ≤ m(K)+1
   (units); a DFS finds the least f (mostly 2, 4, 8, 3, 9, 5, 7, 11 excluded when m = 2).  *Lemma 6.13*: unit squares
   δ₀x² colliding mod 𝔭 differ by an element of δ₀𝔭 (δ₀𝔭² if 𝔭 | 2), so small primes *raise* the Lemma 6.3 lower bound;
-  failing cases are covered over the number of primes of the least small norm (and the next).  **No field of degree
-  3 ≤ d ≤ 21 with principal codifferent admits a classical universal ℤ-form.**
-  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 22, where layers above m + 1 need prime-norm bounds.
+  failing cases are covered by a tree over the numbers of primes of the small norms (two LPs per node: guessed window
+  end D₁), with the least number of collisions over all admissible residue maps (22A₁: all 22 roots collide mod a
+  prime of norm 4, by the S(3,6,22) structure of its norm-3 vectors).  **No field of degree 3 ≤ d ≤ 22 with
+  principal codifferent admits a classical universal ℤ-form.**  Degree 23: 110 of 115 pairs excluded; open:
+  ℤ² ⊥ A₃⁷⁺, ℤ ⊥ A₃⁶A₁²⁺, ℤ ⊥ A₂¹⁰⁺ (trees running), ℤ ⊥ L₂₂ (22A₁; only 22 orthogonal root units, needs a weighted
+  pair bound), and the rank-23 lattice with roots 16A₁ (`results/etype/general/d23.txt`).
+  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 23, where layers above m + 1 need prime-norm bounds.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it

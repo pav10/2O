@@ -14,6 +14,8 @@
 import sys, math, ast, os
 sys.path.insert(0, 'src')
 import zd_principal as Z, zk_general as G, rank18 as R18, large_min as LM, amgm
+TREECAP = 300                                # nodes per tree cover; beyond this the case is reported open
+FAST = True                                  # first pass through src/prime_cover.py (multiset of norms from fm)
 G.LMAXT = 6                                  # T_3, ..., T_6 for Z^k + L_0 (rank <= 6 matrices are sums of squares)
 from mpmath import mp
 from multiprocessing import Pool
@@ -74,6 +76,11 @@ def counts(n, R, top):
     return N
 def case(args):
     d, name, n, comps = args
+    if FAST:
+        import prime_cover as PC
+        k, m, R, fm, base, N, K2 = setup(d, n, comps)
+        low, res = PC.run_case(d, m, k, R, N, base, fm, None, None, K2, fixed={})
+        return f"d={d} k={k:2d} L_0={name:22s} N_2..4={N[2:5]} f={[fm[p] for p in (2, 3, 5, 7)]} lower {low:.3f}: {res}"
     k = d - n; R = sum(roots(c) for c in comps)
     qe = max(primes(c)[0] for c in comps); qo = max(primes(c)[1] for c in comps)
     ph = phi_bounds(n, 3 if k == 0 else 2, comps) if k <= 1 else None
@@ -90,46 +97,40 @@ def case(args):
         N = counts(n, R, 6)
         res = run_m2(d, N, low, qo, qe)
     return f"d={d} k={k:2d} L_0={name:22s} N_2..4={N[2:5]} q>={qe}/{qo} lower {low:.3f}: {res}"
-def cover_case(args):
-    """Second pass for a case that fails: Theorem 6.14, the cover over the number k0 of prime ideals of the least
-    admissible norm q0 < 16 (above 2) or q0 < 13 (odd), with Lemma 6.13 in the lower bound."""
-    import prime_cover as PC
-    d, name, n, comps = args
+def small_norms(fm, top=18):
+    out = []
+    for p in (2, 3, 5, 7, 11, 13, 17):
+        f = fm.get(p, 1)
+        while p ** f < top: out.append(p ** f); f += 1
+    return sorted(out)
+def setup(d, n, comps):
+    """common data: k, m, R, residue-degree bounds fm, base lower bound, counts N, number K2 of unit squares in T_2"""
     k = d - n; R = sum(roots(c) for c in comps)
     qe = max(primes(c)[0] for c in comps); qo = max(primes(c)[1] for c in comps)
     if k >= 1: qe, qo = max(qe, k + 1), max(qo, 2 * k + 1)
     fm = {}
-    for p in (2, 3, 5, 7, 11, 13):
+    for p in (2, 3, 5, 7, 11, 13, 17):
         f = 1
         while p ** f < (qe if p == 2 else qo): f += 1
         fm[p] = f
-    for p, f in phi_f(n, 3 if k == 0 else 2, comps).items():
-        if k <= 1: fm[p] = max(fm[p], f)
+    if k <= 1:
+        for p, f in phi_f(n, 3 if k == 0 else 2, comps).items(): fm[p] = max(fm[p], f)
     m = 1 if k else 2
     rootlow = max((d / c[1]) * INVG[c] for c in comps) * (1 - 1e-6)
     K2 = R // 2 + k * (k - 1)
-    if k >= 1:
-        base = max(d, (d / k) * math.exp(Z.logL(k, [], [])) if k > 1 else d, rootlow); N = counts(n, R, 6)
-    else:
-        base = max(d / 2, rootlow, LM.lower_pts(R // 2, 2, d)); N = counts(n, R, 6)
-    small = sorted(p ** fm[p] for p in (2, 3, 5, 7, 11) if p ** fm[p] < (16 if p == 2 else 13))
-    if not small: return f"d={d} k={k:2d} L_0={name:22s} cover: no small norm"
-    q0 = small[0]; g0 = Z.PF[q0][1]; out = []
-    def try_(fixed):
-        return PC.run_case(d, m, k, R, N, base, fm, None, None, K2, fixed=fixed)
-    for k0 in range(0, d // g0 + 1):
-        low, res = try_({q0: k0})
-        if res == 'EXCLUDED': continue
-        # second norm: cover over the number of prime ideals of the next small norm as well
-        if len(small) < 2: return f"d={d} k={k:2d} L_0={name:22s} cover q0={q0}: open at k0={k0} (lower {low:.3f}, {res})"
-        q1 = small[1]; g1 = Z.PF[q1][1]
-        for k1 in range(0, d // g1 + 1):
-            low, res = try_({q0: k0, q1: k1})
-            if res != 'EXCLUDED':
-                return f"d={d} k={k:2d} L_0={name:22s} cover q0={q0}, q1={q1}: open at ({k0}, {k1}) (lower {low:.3f}, {res})"
-        out.append(k0)
-    extra = f", with q1={small[1]} for k0 in {out}" if out else ""
-    return f"d={d} k={k:2d} L_0={name:22s} cover over q0={q0}, k0 = 0..{d // g0}{extra}: EXCLUDED"
+    if k >= 1: base = max(d, (d / k) * math.exp(Z.logL(k, [], [])) if k > 1 else d, rootlow)
+    else: base = max(d / 2, rootlow, LM.lower_pts(R // 2, 2, d))
+    return k, m, R, fm, base, counts(n, R, 6), K2
+def cover_case(args):
+    """Second pass for a case that fails: Theorem 6.14, the tree cover over the numbers of prime ideals of the small
+    norms (< 18), with Lemma 6.13 in the lower bound."""
+    import prime_cover as PC
+    d, name, n, comps = args
+    k, m, R, fm, base, N, K2 = setup(d, n, comps)
+    small = small_norms(fm)
+    ok, nodes, bad = PC.tree(d, m, k, R, N, base, fm, K2, small, log=lambda t: None, cap=TREECAP)
+    if ok: return f"d={d} k={k:2d} L_0={name:22s} tree cover over the norms {small}: {nodes} nodes, EXCLUDED"
+    return f"d={d} k={k:2d} L_0={name:22s} tree cover over the norms {small}: open at {bad}"
 def run_m2(d, N, low, qo, qe):
     t0 = d * math.log(low); ex = lambda t, : R18.excl18(N, mp.e ** t, qo, qe, d)
     R18.LOGD1 = None; lo, hi = t0, d * math.log(300.0)
@@ -154,11 +155,12 @@ if __name__ == '__main__':
     os.makedirs('results/etype/general', exist_ok=True)
     for d in degs:
         jobs = [(d, name, n, comps) for name, n, comps in lattices() if n <= d]
+        res = []
         with Pool(procs) as P:
-            res = P.map(case, jobs, chunksize=1)
+            for r in P.imap(case, jobs, chunksize=1): res.append(r); print(r, flush=True)
             bad = [j for j, r in zip(jobs, res) if not r.endswith('EXCLUDED')]
-            res += P.map(cover_case, bad, chunksize=1)
+            for r in P.imap(cover_case, bad, chunksize=1): res.append(r); print(r, flush=True)
         with open(f'results/etype/general/d{d}.txt', 'w') as out:
             out.write(f"# Classical forms, principal codifferent, degree {d}: L = Z^k + L_0, every L_0 != 0 of rank <= {d} with min >= 2\n")
             out.write("# and nonzero roots (src/general_d20.py).  q >= all/odd prime norms; EXCLUDED = Siegel's identity fails at the lower bound.\n")
-            for r in res: out.write(r + '\n'); print(r, flush=True)
+            for r in res: out.write(r + '\n')

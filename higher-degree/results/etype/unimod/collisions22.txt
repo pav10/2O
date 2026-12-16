@@ -1,0 +1,5 @@
+# Lemma 6.13 with the residue maps of Lemma 6.12 (src/prime_phi.py, min_collisions): for the rank-22 lattice with root
+# system 22A1 (m(K) = 2, vectors of norm <= 3), every additive map L -> F_4 that is nonzero on the vectors of norm 2
+# and 3 takes the same value on all 22 roots: 6144 maps enumerated, least number of colliding pairs 231 = C(22, 2).
+# (The norm-3 vectors are (1/2) sum_{i in B} +-y_i over the 77 blocks B of S(3,6,22), with all signs.)
+22A1  q=4  min_collisions=231  maps=6144

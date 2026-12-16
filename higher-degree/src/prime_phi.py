@@ -127,3 +127,46 @@ if __name__ == '__main__':
             if f is not None and p ** f >= 32: pass
         line = f"{rs}  #short={len(Z)}  " + ' '.join(res)
         print(line, flush=True); out.write(line + '\n')
+
+def min_collisions(Z, roots, p, f, n, cap=2 * 10 ** 6):
+    """Least number of pairs of roots {a, b} (classes up to sign) with phi(a) = +-phi(b), over all additive maps
+    phi: L -> F_p^f that are nonzero on the rows of Z (roots among them); None if there is no such map or the
+    enumeration exceeds the cap (then the balanced count must be used).  Used in Lemma 6.13."""
+    q = p ** f
+    order = basis_order(Z, p, n)
+    digits = np.array([[(x // p ** e) % p for e in range(f)] for x in range(q)])
+    enc = lambda v: int(sum(int(v[e]) * p ** e for e in range(f)))
+    add = [[enc((digits[x] + digits[y]) % p) for y in range(q)] for x in range(q)]
+    mul = [[enc((a * digits[x]) % p) for x in range(q)] for a in range(p)]
+    neg = [mul[p - 1][x] for x in range(q)]
+    m = len(order); Bm = Z[order] % p
+    for e in np.eye(n, dtype=np.int64):
+        if Bm.shape[0] < n and rank_mod(np.vstack([Bm, e]), p) > Bm.shape[0]: Bm = np.vstack([Bm, e])
+    A = solve_coords(Bm, Z, p)[:, :m]; Ar = solve_coords(Bm, roots, p)[:, :m]
+    last = [max(np.nonzero(a)[0]) if a.any() else -1 for a in A]
+    by = [[] for _ in range(m)]
+    for t, a in enumerate(A):
+        if last[t] >= 0: by[last[t]].append([(int(i), int(a[i])) for i in np.nonzero(a)[0]])
+    for j in range(m): by[j] = [list(s) for s in {tuple(s) for s in by[j]}]
+    rs = [[(int(i), int(a[i])) for i in np.nonzero(a)[0]] for a in Ar]
+    c = [0] * m; best = [None]; cnt = [0]
+    def val(sup):
+        s = 0
+        for i, a in sup: s = add[s][mul[a][c[i]]]
+        return s
+    def rec(j):
+        if j == m:
+            cnt[0] += 1
+            if cnt[0] > cap: raise TimeoutError
+            vals = [min(val(r), neg[val(r)]) for r in rs]
+            from collections import Counter
+            col = sum(math.comb(v, 2) for v in Counter(vals).values())
+            if best[0] is None or col < best[0]: best[0] = col
+            return
+        for v in range(1, q):
+            c[j] = v
+            if all(val(sup) for sup in by[j]): rec(j + 1)
+    import math
+    try: rec(0)
+    except TimeoutError: return None, cnt[0]
+    return best[0], cnt[0]
