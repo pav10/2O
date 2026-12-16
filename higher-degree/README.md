@@ -366,6 +366,12 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   **No field of degree 12 ≤ d ≤ 43 with principal codifferent, L ≅ ℤ^d and a classical universal ℤ-form,
   and none with any universal ℤ-form for 33 ≤ d ≤ 43** (Theorem 6.1).  Remaining factors over ρ_d:
   classical 1.03 (d = 11) to 1.36 (d = 6); all forms ≤ 1.67, < 1.03 at d = 31, 32.  Q(√5), Q(ζ₇)⁺ stay below.
+* **All forms, d = 31, 32** (diagnostic): only the top layer binds; the LP fails at ρ_d^d once U_{r_d} is scaled
+  by 0.715 (d = 31) or 0.870 (d = 32).  More half-integral counts do not help (3·10⁶ and 5·10⁷ × classical at
+  traces 9, 10, about the extrapolated ratios, leave both open).  The loss is AM–GM, N(ν) ≤ (ℓ/d)^d: for Q(ζ₆₁)⁺ and Q(ζ₆₇)⁺ (lattices ℤ^30, ℤ^33; `src/cyclo_basis.gp`,
+  `src/amgm_slack.py`, `results/etype/amgm_slack.txt`) the sampled mean of N(ν)/(ℓ/d)^d over the dominant
+  family (unit diagonal) is 10^-2.0 to 10^-1.7 for ℓ = 5, 6 (computed, not a bound).  Problem 9.2 states the
+  averaged inequality that would suffice.
 * **Factorization length** (Lemma 8.2, Cor. 8.3, all fields, d ≤ 43; `src/factorlen.gp`): by KY1, Lemma 4.6,
   a product γ of j non-units has Tr(δγ) ≥ μ(δ) + j, μ(δ) = min Tr(δ·) on O⁺.  Hence every integer n is a
   product of at most (n−1)m(K) ≤ (n−1)r_d non-units; if m(K) = 1 then 2 is irreducible (inert if h = 1).

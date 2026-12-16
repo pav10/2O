@@ -667,6 +667,21 @@ small: for classical forms and $6\le d\le11$ the bound exceeds $\rho_d$ by a fac
 ($d=11$) and $1.36$ ($d=6$), and for all forms and $d\le32$ by a factor of at most $1.67$, and of less than
 $1.03$ for $d\in\{31,32\}$.
 
+For all forms in degrees $31$ and $32$ the programme is decided by the top layer alone: at the optimum every
+$a_j$ sits at its upper bound, and the programme fails at $D=\rho_d^d$ as soon as the bound for $a_{r_d}$ is
+multiplied by $0.715$ ($d=31$) or $0.870$ ($d=32$).  Counts of half-integral matrices at higher traces do not
+help: counts at traces $9$ and $10$ of $3\cdot10^6$ and $5\cdot10^7$ times the classical ones, about the ratios
+extrapolated from traces up to $8$, leave both degrees open.  The loss
+lies in the bound $\N(\nu)\le(\ell/d)^d$, which treats every element of $T_\ell$ as if its conjugates were
+equal.  For $\nu=\delta_0w^tMw$ we have $\N(\nu)=\prod_su_s^tMu_s$, with $u_s$ the rows of the orthogonal matrix
+$E$ of the proof of Theorem~\ref{thm:pairs}.  We sampled matrices $M$ of the family that dominates
+$\#\mathcal S_\ell(\Z^d)$, those with unit diagonal of size $\ell$, for the real cyclotomic fields of conductors
+$61$ and $67$, whose lattices are $\Z^{30}$ and $\Z^{33}$ (\file{src/cyclo\_basis.gp}, \file{src/amgm\_slack.py},
+\file{results/etype/amgm\_slack.txt}).  For $\ell\in\{5,6\}$ the mean of $\N(\nu)/(\ell/d)^d$ lies between
+$10^{-2.0}$ and $10^{-1.7}$, and the largest sampled value is below $0.3$.  This is a computation for two fields
+that admit no universal form, with a sampler that is not uniform on $\mathcal S_\ell(\Z^d)$, and not a bound.
+It suggests that an averaged form of the inequality would settle both degrees with a wide margin.
+
 \section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
 
 In this section we will show that Siegel's identity decides, field by field, whether the layer $T_2$ is
@@ -1494,7 +1509,15 @@ even.
 \begin{problem}\label{pr:allforms}
 Extend Theorem~\ref{thm:classical} to all forms in degrees $9\le d\le32$, and to classical forms in
 degrees $9\le d\le11$.  Table~\ref{tab:large} shows how small the remaining factors are, below $1.03$ for
-all forms in degrees $31$ and $32$ and for classical forms in degree $11$.  For
+all forms in degrees $31$ and $32$ and for classical forms in degree $11$.  For all forms in degrees $31$ and
+$32$ it would suffice to prove
+\[
+  \sum_{M\in\mathcal S_\ell(\Z^d)}\ \prod_{s=1}^du_s^tMu_s\ \le\ \gamma\,\#\mathcal S_\ell(\Z^d)\,(\ell/d)^d,
+  \qquad \ell=r_d,
+\]
+with $\gamma=0.715$ and $0.870$, for every orthogonal matrix with rows $u_s$ such that
+$\prod_s(u_s\cdot v)^2=|\Delta_K|^{-1}$ for all $v\in\{e_i,e_i\pm e_j\}$ (Lemma~\ref{lem:Zd}); the computation
+after Table~\ref{tab:large} suggests $\gamma\approx10^{-2}$.  For
 all forms the bottleneck is the number of half-integral matrices, which we counted only up to trace
 $8$.  Counting distinct elements $\omega^tM\omega$ rather than matrices, or using that $T_2$ contains the
 $d(d-1)$ elements $\delta_0(w_i\pm w_j)^2$ with $\sigma(\nu\Dif)=1$, would help in both cases.  Proposition~\ref{prop:threshold} offers a
