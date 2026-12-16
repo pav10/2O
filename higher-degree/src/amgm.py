@@ -43,17 +43,21 @@ def kstar(d, l, logD, theta, Kmax=1 << 14):
     p, _ = best_p(hi, d, l, logD, theta)
     assert margin(hi, p, d, l, logD, theta, exact=True) > 0
     return hi
-THETAS = [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1]
+THETAS = [round(1 - 0.02 * i, 2) for i in range(1, 50)]       # 0.98, 0.96, ..., 0.02
 _cache = {}
 def factor(d, l, logD, nS):
-    """min over theta of theta + (1 - theta)(K - 1)/nS, a valid factor for sum_{nu in T_l} N(nu) / ((l/d)^d #T_l-bound)."""
+    """Staircase bound: with k_j from kstar at theta_1 > theta_2 > ... (fewer than k_j elements have normalised norm
+    >= theta_j), the largest possible sum of N(nu)/(l/d)^d over nS elements, divided by nS.  The values are at most 1;
+    at most k_1 - 1 exceed theta_1, at most k_j - 1 exceed theta_j, and the rest are below the last theta used."""
     key = (d, l, round(logD, 9), nS)
     if key not in _cache:
-        best = (1.0, None, None)
+        tot, used, prev, last = 0.0, 0, 1.0, 1.0
         for th in THETAS:
             K = kstar(d, l, logD, th)
-            if K is None: break                      # smaller theta only makes it harder
-            f = th + (1 - th) * (K - 1) / nS
-            if f < best[0]: best = (f, th, K)
-        _cache[key] = best
+            if K is None: break
+            c = min(K - 1, nS)
+            tot += (c - used) * prev; used = c; prev = th; last = th
+            if used >= nS: break
+        tot += (nS - used) * prev
+        _cache[key] = (min(1.0, tot / nS), prev, used)
     return _cache[key]

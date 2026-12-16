@@ -1,0 +1,8 @@
+degree 2, Tr delta0 = 1
+reduced Gram = identity: 1
+#T_2 = 5
+T_2 in the classical image: 5 of 5; in the half-integral image: 5
+degree 3, Tr delta0 = 1
+reduced Gram = identity: 1
+#T_2 = 15
+T_2 in the classical image: 12 of 15; in the half-integral image: 15

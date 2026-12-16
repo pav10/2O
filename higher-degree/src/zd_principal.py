@@ -106,11 +106,16 @@ def U(mode, d, l, D, seq):          # upper bound for a_l / zeta_K(2), l >= 2: #
     if N is None: return None
     X = (mpf(l) / d) ** d * D
     if X < 1: return Fr(0)
+    exact = Fr(0)
+    if EXACT_T2 and CLASS and l == 2:
+        # Lemma 6.4: in S_2(Z^d) the d matrices 2E_ii give delta_0 2 w_i^2 with a_[O] = 1 + 2^d (2 is irreducible),
+        # and the d(d-1) matrices with off-diagonal entry +-1 give delta_0 (w_i +- w_j)^2, squares of units, a_[O] = 1.
+        exact = Fr(d * (1 + 2 ** d) + d * (d - 1)); N = N - d - d * (d - 1)
     H = hclass_bar(d, l, X) if CLASS else Hbar(seq, X)     # Hbar bounds sigma/(N zeta_K(2)): not usable here
     if AMGM_LOGD is not None:                               # Lemma 6.3: valid for every field with log|Delta| <= AMGM_LOGD
         f = amgm.factor(d, l, AMGM_LOGD, N)[0]
         if f < 1: N = Fr(N) * Fr(f + 1e-12).limit_denominator(10 ** 15) + Fr(1, 10 ** 15)
-    return Fr(int(ceil(mpf(N.numerator if isinstance(N, Fr) else N) / (N.denominator if isinstance(N, Fr) else 1)
+    return exact + Fr(int(ceil(mpf(N.numerator if isinstance(N, Fr) else N) / (N.denominator if isinstance(N, Fr) else 1)
                        * X * H * (1 + mpf(10) ** -40))))
 def hclass(d, l, Y):
     """Upper bound for sum_{c | (beta), c principal} 1/N c over totally positive beta with Tr(delta_0 beta) = l and
@@ -142,6 +147,7 @@ def hclass_bar(d, l, X):
         if ((1 + 1 / mpf(q1)) / sqrt(mpf(q1))) ** k < best: break   # hclass(q1^j) <= (1+1/q1)^j: no later j wins
         k += 1
     return sqrt(X) * best
+EXACT_T2 = False   # Lemma 6.4: exact divisor terms for the known elements of T_2 (class mode)
 AMGM_LOGD = None   # log of an upper bound for |Delta|: use the near-maximal-norm count of src/amgm.py (Lemma 6.3)
 CLASS = False      # True: Siegel's identity for the class [O_K] (etype-zeta, Prop. 2.1) with the factor hclass_bar
 def value(mode, d, D, seq, use_lp):
@@ -261,7 +267,8 @@ if __name__ == '__main__':
                 else: out.append(f"{threshold(mode, d, seq, True, lo=t):9.2f}")
                 out.append("|")
             print(" ".join(out), flush=True)
-    elif sys.argv[1] == 'amgm':
+    elif sys.argv[1] in ('amgm', 'exact2'):
+        EXACT_T2 = sys.argv[1] == 'exact2'
         # Class identity for [O_K], Lemma 4.2(4), Lemma 6.2 and Lemma 6.3.  For each degree: if the programme does not
         # fail at rho_d^d, take its threshold D_hi, apply Lemma 6.3 with |Delta| <= D_hi (valid on [rho_d^d, D_hi]),
         # recompute the threshold below D_hi, and repeat while it drops.

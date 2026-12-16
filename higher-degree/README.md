@@ -449,6 +449,15 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   for **all forms and every d ≤ 43, without an LP**: a degree-1 prime of norm p < d in the square-root class
   with lattice ℤ^d excludes the field, and so does a norm-4 prime with w(𝔭) ≥ 3 (d ≥ 5).  B(𝔭) > 4 forces
   p = 2 and f ≥ 5 (d ≤ 36), so Cor. 8.18 now matters only for primes above 2 of degree ≥ 5.
+* **Exact layer T₂ and staircase** (Lemma 6.4; mode `exact2`, `results/etype/zd_exact2.txt`, `zd_exact2_small.txt`):
+  δ₀·2w_i² has a_[O] = 1 + 2^d (2 is irreducible, Cor. 8.3) and δ₀(w_i ± w_j)² has a_[O] = 1 (units), so only
+  C(d,2) (classical) or 3C(d,2) (all forms) elements of T₂ need the general bound.  Lemma 6.3 is used with all
+  thresholds θ = 0.98, …, 0.02 at once (staircase).  **Theorem 6.1 now: no field of degree 3 ≤ d ≤ 43 with
+  principal codifferent and L ≅ ℤ^d admits a classical universal ℤ-form**; all forms excluded for 31 ≤ d ≤ 43,
+  bounds within 1.33 of ρ_d for 6 ≤ d ≤ 30.  Consistency: Q(√5) (classical x²+y²+z²) survives at d = 2;
+  Q(ζ₇)⁺ is excluded for classical forms, and indeed 3 of its 15 elements of T₂ need half-integral matrices
+  (`src/zeta7_T2.gp`, `results/etype/zeta7_T2.txt`), so it has no classical universal form; for all forms it
+  survives (3.71 > 3.659).  Remaining in the principal classical case: L ≇ ℤ^d for d ≥ 9 (Problem 9.1).
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it
