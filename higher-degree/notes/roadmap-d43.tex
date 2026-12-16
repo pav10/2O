@@ -1540,6 +1540,70 @@ Corollary~\ref{cor:glue} was designed for are settled instead by Corollary~\ref{
 forms and without the linear programme.  So the glue code yields condition~(N) at the traces that
 Corollary~\ref{cor:conditional} needs only for prime ideals above $2$ of norm at least $d+1$.
 
+\subsection*{Condition (N) at primitive elements}
+
+Condition~(N) over $\mathfrak g$ is needed only at few elements.  Call a totally positive $\delta\in\OKd$
+\emph{primitive} if $\delta\Dif$ has no principal divisor other than $\OK$.  For example, the elements of
+$T_{m(K)}$ are primitive by condition~(1.1), and so is $\lambda c_j^2$ under the hypotheses of
+Lemma~\ref{lem:collision}.  Let $D(\mathrm{Cl}_K)$ be the Davenport constant of the class group,
+the least $n$ such that every sequence of $n$ elements has a nonempty subsequence with sum $0$.
+
+\begin{proposition}\label{prop:primitive}
+Let $K$ be a totally real field of degree $d\le43$ that admits a universal $\Z$-form $Q$ of rank $r$, and let
+$\mathfrak g$, $\lambda$ and $c_1,\dots,c_d$ be as in Theorem~\textup{\ref{thm:denominator}}, with
+$(\mathfrak g,\Tr(\lambda xy))\cong\Z^d$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:pr1} Every $\nu\in T_\ell$ is $\delta\gamma$ with $\gamma\in\OK^+$ and $\delta$ primitive and
+  self-minimal of trace at most $\ell$.
+\item\label{it:pr2} If $\delta$ is primitive, then $\delta\Dif$ is a product of at most $D(\mathrm{Cl}_K)-1$
+  non-principal prime ideals.
+\item\label{it:pr3} If $\delta=\lambda\beta$ and $\beta\mathfrak g^{-2}=\mathfrak c^2$ for an ideal $\mathfrak c$
+  in the class of $\mathfrak g^{-1}$, then $\beta=Q(v)$ for some $v\in\mathfrak g^r$.
+\item\label{it:pr4} Assume that $Q$ is classical, and that every primitive self-minimal $\delta=\lambda\beta$ with
+  $\Tr\delta\le L$ is $Q(v)$ for some $v\in\mathfrak g^r$ (condition~(N) over $\mathfrak g$ at these elements).
+  Then $T_\ell\subseteq\lambda\{c^tMc:M\in\mathcal S_\ell(\Z^d),\ M\text{ integral}\}$ for every $\ell\le L$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:pr1} By the proof of Proposition~\ref{prop:selfmin}, $\nu u^2$ is self-minimal for a unit $u$,
+of trace $\mu(\nu)\le\ell$.  Let $\delta$ be self-minimal with $\nu\in\delta\OK^+$.  If $\delta$ is not primitive, there
+is a totally positive non-unit $\alpha$ with $\alpha\OK\mid\delta\Dif$, so $\delta'=\delta/\alpha\in\OKd$ is totally
+positive, and by Lemma~\ref{lem:length} its self-minimal representative $\delta'u'^2$ has trace
+$\mu(\delta')\le\Tr(\delta'\alpha)-1=\Tr\delta-1$.  Moreover $\nu\in\delta'u'^2\OK^+$.  The trace decreases, so after
+finitely many steps $\delta$ is primitive.
+
+\ref{it:pr2} If the classes of the prime factors of $\delta\Dif$, counted with multiplicity, had a nonempty
+subsequence with sum $0$, the product of the corresponding prime ideals would be a principal divisor.  So
+they form a zero-sum free sequence, which has at most $D(\mathrm{Cl}_K)-1$ terms, and none of them is $0$.
+
+\ref{it:pr3} The ideal $\mathfrak g\mathfrak c$ is principal, say $g\OK$ with $g\in\mathfrak g$, and
+$\beta\OK=(\mathfrak g\mathfrak c)^2=g^2\OK$.  So $\beta=g^2\varepsilon$ with a totally positive unit $\varepsilon=u^2$
+\cite[Corollary~4.5]{KY1}.  Since $Q$ represents $1$ by a vector $n_0\in\Z^r$, we may take $v=gu\,n_0$.
+
+\ref{it:pr4} Let $\nu\in T_\ell$ with $\ell\le L$, and write $\nu=\delta\gamma$ as in \ref{it:pr1}, with
+$\delta=\lambda Q(v)$, $v\in\mathfrak g^r$, and $\gamma=Q(n)$, $n\in\OK^r$.  Let $N=(\Z^r,Q)$, with bilinear form
+$B$.  In $K^r\otimes K^r$ the tensor form satisfies $(Q\otimes Q)(v\otimes n)=Q(v)Q(n)$, and
+$v\otimes n\in\mathfrak g\otimes_\Z(N\otimes N)$, so $v\otimes n=\sum_kc_k\otimes z_k$ with $z_k\in N\otimes N$.  Hence
+$\nu=\lambda\sum_{k,l}c_kc_l\,(B\otimes B)(z_k,z_l)$.  The matrix $M_{kl}=(B\otimes B)(z_k,z_l)$ is integral because
+$B$ is, positive semidefinite, and $\Tr M=\sum_k(Q\otimes Q)(z_k)=\Tr\nu=\ell$, since $\Tr(\lambda c_kc_l)=\delta_{kl}$.
+\end{proof}
+
+So for classical forms condition~(N) over $\mathfrak g$ is needed only at primitive self-minimal elements of
+trace at most $12$, and by \ref{it:pr3} only at those $\delta$ for which $\delta\Dif$ is not the square of an
+ideal in the class of $\mathfrak g^{-1}$.  In Corollary~\ref{cor:conditional} the element $\beta$ can therefore
+be taken with $\lambda\beta$ primitive and self-minimal and $\beta\mathfrak g^{-2}$ not such a square.  By \ref{it:pr2} these elements are rigid when the class group is small: for the nonic
+fields of conductors $133$, $171$ and $189$, whose class group is $\Z/3\Z$, $\delta\Dif$ is a single prime
+ideal or a product of two prime ideals in the same non-trivial class.  The product structure in \ref{it:pr4}
+is where classical forms differ from all forms: for a non-classical $Q$ the form $B\otimes B$ is only
+$\frac14$-integral.  We have not found a proof of condition~(N) at primitive elements.  The local
+obstruction is the one described after Corollary~\ref{cor:conditional}, since a representation of $\beta$ by
+$\OK^r$ lies in $\mathfrak g^r$ exactly when its reduction modulo $\mathfrak g$ vanishes.  Equivalently,
+condition~(N) at $\beta$ asks whether the $\OK$-lattice $\mathfrak g\otimes_\Z N$ represents $\beta$; its
+completions represent $\mathfrak g_\p^2$ at every prime $\p$, because $\OK\otimes_\Z N$ represents the dense set
+of totally positive integers and $Q(\OK_\p\otimes N)$ is closed.  So the question is global, about one lattice
+in a genus that represents $\beta$ everywhere locally.
+
 \subsection*{Nonic abelian fields}
 
 The five fields of Section~\ref{sec:T2} with non-principal codifferent are the nonic abelian fields of
@@ -1588,7 +1652,10 @@ and applies to every $L$.
 \begin{problem}\label{pr:nonprincipal}
 In the non-principal case, prove condition (N) over an integral ideal $\mathfrak g\in\mathcal G(K)$ for
 the totally positive $\beta\in\mathfrak g^2$ with $\Tr(\lambda\beta)\le12$, that is, exclude
-representations all of whose reductions modulo $\mathfrak g$ are nonzero isotropic vectors.  By
+representations all of whose reductions modulo $\mathfrak g$ are nonzero isotropic vectors.  For classical
+forms it suffices to do this when $\lambda\beta$ is primitive and self-minimal and $\beta\mathfrak g^{-2}$ is not
+the square of an ideal in the class of $\mathfrak g^{-1}$ (Proposition~\ref{prop:primitive}); then
+$\lambda\beta\Dif$ has at most $D(\mathrm{Cl}_K)-1$ prime factors.  By
 Corollary~\ref{cor:conditional} this settles classical forms for $14\le d\le33$ when the lattice is
 $\Z^d$.  Theorem~\ref{thm:glue} does this when the class of $\mathfrak g$ contains a prime ideal $\p$ with
 $B(\p)>L^*_d$ (Corollary~\ref{cor:glue}), but by Corollary~\ref{cor:collision} such a prime lies above $2$

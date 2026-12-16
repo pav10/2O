@@ -431,7 +431,7 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   (N) over O versus (N) over 𝔤, a local question: a representation κν = Q(v), v ∈ O^r, lies in 𝔤^r iff its
   reduction mod 𝔤 (always isotropic) vanishes.  For d ≤ 16 and d ≥ 34 a gap remains at E = 1 (AM–GM norm
   bound; Hermite floors near 1).  Problem 9.3 now asks for (N) over 𝔤 at traces ≤ 12.
-* **Condition (N) over a prime ideal** (Theorem 8.15, Cor. 8.16; modes `glue`, `lstar`,
+* **Condition (N) over a prime ideal** (Theorem 8.15, Cor. 8.18; modes `glue`, `lstar`,
   `results/etype/zd_nonprincipal_glue.txt`, `results/etype/zd_nonprincipal_lstar.txt`): let 𝔭 have degree f,
   norm q = p^f, 𝔭²𝔇 = (κ), and (𝔭, Tr(λxy)) ≅ ℤ^d with orthonormal c_j.  The **glue code** C_𝔭 ⊆ F_p^d is the
   image of O/𝔭 under x ↦ (p⟨x, c_j⟩ mod p)_j; it has dimension f (unimodularity) and no zero coordinate
@@ -440,7 +440,7 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   ē ∈ F_q ⊗ (ℤ/p)^r of a representation is isotropic; if it has tensor rank 1, every coordinate in the support
   of its codeword costs ≥ 1/p (p | Q(z_j)); otherwise ≥ 1/p² on a support ≥ s.  Degree 1: w = d, B = d/p;
   norm 4: s = d, B = min(w/2, d/4).  L*_d (least trace bound that excludes, via the LP): 4 for d = 17–23, 25;
-  6 for 24, 26–31; 7 for 32, 33; none ≤ 12 for d ≤ 16 or d ≥ 34.  **Cor. 8.16:** for 17 ≤ d ≤ 33, B(𝔭) > L*_d
+  6 for 24, 26–31; 7 for 32, 33; none ≤ 12 for d ≤ 16 or d ≥ 34.  **Cor. 8.18:** for 17 ≤ d ≤ 33, B(𝔭) > L*_d
   rules out classical universal forms (degree 1 and norm 2 or 3 always; norm 5 for d = 21, 22, 23, 25, 31;
   norm 4 if d ≠ 24 and w > 2L*_d, i.e. no column type of the code occupies d − 2L*_d or more coordinates).
 * **Collision lemma** (Lemma 8.16, Cor. 8.17): if (𝔤, Tr λxy) ≅ ℤ^d and T₁ = {λc_j²}, then for x ∈ 𝔤 with
@@ -448,14 +448,22 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   nonzero and distinct up to sign modulo 𝔤².  For a prime 𝔭 with B(𝔭) > 1: N𝔭 ≥ 2d+1 (odd) or ≥ d+1.  Hence,
   for **all forms and every d ≤ 43, without an LP**: a degree-1 prime of norm p < d in the square-root class
   with lattice ℤ^d excludes the field, and so does a norm-4 prime with w(𝔭) ≥ 3 (d ≥ 5).  B(𝔭) > 4 forces
-  p = 2 and f ≥ 5 (d ≤ 36), so Cor. 8.16 now matters only for primes above 2 of degree ≥ 5.
+  p = 2 and f ≥ 5 (d ≤ 36), so Cor. 8.18 now matters only for primes above 2 of degree ≥ 5.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it
-  extends **Cor. 8.14 to 14 ≤ d ≤ 33** (was 17–33; also d = 29 with L = r_d) and **Cor. 8.16 to 14 ≤ d ≤ 33** with
+  extends **Cor. 8.14 to 14 ≤ d ≤ 33** (was 17–33; also d = 29 with L = r_d) and **Cor. 8.18 to 14 ≤ d ≤ 33** with
   L* = 4 (d = 14–23, 25), 5 (29), 6 (24, 26–28, 30, 31), 7 (32, 33)
   (`results/etype/zd_nonprincipal_conditional_amgm.txt`).  Still open with E = 1: d ≤ 13 (19.66 vs 19.12 at
   d = 13) and d ≥ 34 (Hermite floors).
+* **Condition (N) at primitive elements** (Prop. 8.19): δ ∈ O^∨ is *primitive* if δ𝔇 has no principal divisor ≠ O.
+  (1) Every ν ∈ T_ℓ is δγ with γ ∈ O⁺ and δ primitive self-minimal of trace ≤ ℓ (descent by Lemma 8.2).
+  (2) δ𝔇 then has ≤ D(Cl_K) − 1 prime factors (zero-sum free; Davenport constant).  (3) (N) holds at δ if
+  δ𝔇 = 𝔠² with 𝔠 in the class of 𝔤⁻¹.  (4) For classical Q, (N) at primitive self-minimal δ of trace ≤ L
+  gives T_ℓ ⊆ λ{cᵗMc : M integral} for all ℓ ≤ L, since Q(v)Q(n) = (Q⊗Q)(v⊗n) with v⊗n ∈ 𝔤⊗(N⊗N).  So
+  Problem 9.3 needs (N) only at primitive self-minimal non-square elements of trace ≤ 12; for Cl = ℤ/3 (the
+  nonic fields) δ𝔇 is one prime or two primes in one class.  (N) is locally always true; the question is
+  global (representation by the O-lattice 𝔤⊗N).  Not proved.
 * **Non-principal nonic fields** (`src/nonprincipal_check.gp`, `results/etype/nonprincipal_nonic.txt`): the
   5 abelian nonic fields of conductor ≤ 200 with non-principal codifferent (conductors 133, 171, 189;
   h = 3, all unit signatures) fail condition (N) at an element of a cubic subfield (minimal polynomial
