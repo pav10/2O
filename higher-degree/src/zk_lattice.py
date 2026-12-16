@@ -185,6 +185,12 @@ def joint_count(k, trA):
                 M = np.zeros((k + 1, k + 1)); M[:k, :k] = A; M[:k, k] = c; M[k, :k] = c; M[k, k] = 1
                 if np.linalg.eigvalsh(M)[0] > -1e-9: cnt += 1
     return cnt
+EVENSUB = False
+def EVEN(x, n):
+    """Lemma 6.2': the sum over zero-sum sub-multisets T of n non-principal prime factors of prod_{i in T} 1/N p_i is
+    avg_chi prod_i (1 + x_i chi(g_i)) <= prod_i (avg_chi |1 + x_i chi(g_i)|^n)^{1/n} <= ((1+x)^n + (1-x)^n)/2 (Hoelder;
+    chi(g_i) is uniform on mu_m, m >= 2, and c -> (1 + x^2 + 2xc)^{n/2} is convex, so the chord bound applies)."""
+    return ((1 + x) ** n + (1 - x) ** n) / 2 if n >= 2 else mpf(1)
 def hbar_k2(d, qmin, l, X):
     """Lemma 6.2 with every prime norm >= qmin (m(K) = 1, Corollary 8.3 for the primes above 2)."""
     seq = [q for q, p, f in Z.PP if q >= qmin for _ in range(d // f)]
@@ -197,7 +203,7 @@ def hbar_k2(d, qmin, l, X):
         kk = int(math.floor(float(log(mpf(Y)) / log(mpf(q1))) + 1e-12)) if Y >= q1 else 0
         best = P0(min(l - 1, kk))
         for n0 in range(0, min(l - 2, kk - 2) + 1):
-            n1 = kk - n0; best = max(best, P0(n0) * ((1 + x) ** n1 - n1 * x))
+            n1 = kk - n0; best = max(best, P0(n0) * (EVEN(x, n1) if EVENSUB else (1 + x) ** n1 - n1 * x))
         return best
     X = max(mpf(X), mpf(1)); best = hc(X) / sqrt(X); j = int(math.floor(float(log(X) / log(mpf(q1))))) + 1
     while True:
@@ -304,6 +310,7 @@ def excluded_e8b(d, k, D, qmin, T):
     v = Z.simplex_max(c, A, b)
     return mpf(v.numerator) / v.denominator < D ** mpf(1.5) / (4 * mpi ** 2) ** d
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'e8b':
+    EVENSUB = len(sys.argv) > 2 and sys.argv[2] == 'even'
     k, d = 4, 12; T = counts_e8(k); print("counts", T, flush=True)
     lowb = 3 * math.exp(Z.logL(4, [], [])); t0 = d * math.log(lowb)
     ex = lambda t: excluded_e8b(d, k, mp.e ** t, 9, T)
@@ -320,3 +327,25 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'e8b':
         print("bound", math.exp(hi_ / d), flush=True)
         if hi_ > hi - 1e-7 * d: break
         hi = hi_
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'e8c':
+    # Z^4 + E8, d = 12, classical: lower bound (12/8)/g8 from the E8 roots (src/e8_roots.py), then the window chain.
+    EVENSUB = True
+    k, d = 4, 12; T = counts_e8(k); G8 = 0.09486297850921312; low = 1.5 / G8; t0 = d * math.log(low)
+    ex = lambda t: excluded_e8b(d, k, mp.e ** t, 9, T)
+    out = open('results/etype/zk_lattice_e8.txt', 'w')
+    def p(t): print(t, flush=True); out.write(t + '\n')
+    p("# Classical forms, principal codifferent, L = Z^4 + E8 (d = 12), src/zk_lattice.py e8c.  Counts of T_3, T_4, T_5 by the")
+    p("# configurations of the E8 part: " + str(T) + "; prime norms >= 9 (A8 in E8); Lemma 6.2 with the character bound.")
+    p(f"# Lower bound: max((12/4) rho_4, (12/8)/g8) with g8 <= {G8} (results/etype/e8_roots.txt): {low:.4f}")
+    LOGD1 = None
+    lo, hi = t0, d * math.log(100.0)
+    assert ex(hi)
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if ex(mid): hi = mid
+        else: lo = mid
+    p(f"without Lemma 6.3 the programme fails for |Delta|^(1/12) >= {math.exp(hi / d):.4f}")
+    LOGD1 = hi
+    r = ex(t0)
+    p(f"with Lemma 6.3 for |Delta|^(1/12) <= {math.exp(hi / d):.4f}: fails at the lower bound {low:.4f}: {r}")
+    p("EXCLUDED" if r else "not excluded")

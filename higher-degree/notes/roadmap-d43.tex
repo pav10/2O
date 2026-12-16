@@ -97,9 +97,8 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices in low rank: for $3\le d\le13$, $d\ne12$, no field with
-principal codifferent admits a classical universal $\Z$-form, and in degree $12$ only $L\cong\Z^4\perp E_8$
-remains (Corollary~\ref{cor:lowdeg}).  Part (D) is
+the method also handles the other unimodular lattices in low rank: for $3\le d\le13$ no field with principal
+codifferent admits a classical universal $\Z$-form (Corollary~\ref{cor:lowdeg}).  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
 
 The first version of these notes bounded the divisor sum $\sigma(\nu\Dif)$ by the divisor sum of the
@@ -616,6 +615,15 @@ $N_j\ge q'_j$ for $j\le s$, by Lemma~\ref{lem:Zd}\ref{it:pm}.  Finally
 $\sum_{t\le e}N^{-t}\le(1+N^{-1})(1+N^{-2})^{e-1}$ and $1+N_i^{-2}\le1+{q'_1}^{-2}\le1+1/q'_j$ for $j\le n_0$.
 \end{proof}
 
+The second factor of $h_\ell$ can be replaced by $\bigl((1+1/q_1)^{n_1}+(1-1/q_1)^{n_1}\bigr)/2$.  Indeed, if
+$g_1,\dots,g_{n_1}$ are the classes of the non-principal prime factors and $x_i\le1/q_1$ their inverse norms, then the
+sum over the zero-sum sub-multisets $T$ of $\prod_{i\in T}x_i$ is the average over the characters $\chi$ of the class group
+of $\prod_i(1+x_i\chi(g_i))$.  By H\"older's inequality it is at most $\prod_i\bigl(\mathrm{avg}_\chi|1+x_i\chi(g_i)|^{n_1}\bigr)^{1/n_1}$.
+For each $i$ the value $\chi(g_i)$ is uniformly distributed on the roots of unity of some order $m\ge2$, whose real
+parts average to $0$, and $c\mapsto(1+x_i^2+2x_ic)^{n_1/2}$ is convex on $[-1,1]$; the chord bound gives
+$\mathrm{avg}_\chi|1+x_i\chi(g_i)|^{n_1}\le((1+x_i)^{n_1}+(1-x_i)^{n_1})/2$.  We use this refinement only in the proof of
+Corollary~\ref{cor:lowdeg} below.
+
 As for $\bar H$ we put
 \[
   \bar h_\ell(X)=X^{1/2}\sup_{Y\ge X}h_\ell(\lfloor\log Y/\log q_1\rfloor)\,Y^{-1/2},
@@ -757,7 +765,9 @@ be an orthonormal basis of $\Z^k$.  For a vector $y$ of $L_0$ let $x_y\in\OK$ be
   $|y|^2=3$.
 \item\label{it:oL3} $|\Delta_K|^{1/d}\ge(d/k)\rho_k$ if $k\ge1$, with $\rho_1=1$.  If the roots of $L$ contain
   $e_i\pm e_j$ for an orthonormal basis $e_1,\dots,e_d$ of $L\otimes\R$, then $|\Delta_K|^{1/d}\ge1/c_d(0)$, where
-  $c_d(0)$ is the largest value of $\prod_{i<j}|u_i^2-u_j^2|^{2/(d(d-1))}$ on the unit sphere.
+  $c_d(0)$ is the largest value of $\prod_{i<j}|u_i^2-u_j^2|^{2/(d(d-1))}$ on the unit sphere.  If $L_0=E_8$, then
+  $|\Delta_K|^{1/d}\ge(d/8)/g_8$, where $g_8\le0.0948630$ is the largest value of $\prod_y(q\cdot y)^{2/120}$ over the unit
+  vectors $q$ of $E_8\otimes\R$, the product over the $120$ positive roots.
 \item\label{it:oL4} If $n$ units of $K$ have pairwise differences that are units, every prime ideal has
   norm greater than $n$.
 \end{enumerate}
@@ -781,7 +791,13 @@ $|y|^2=2$, $Q(n)=1$ and $x_1=w_i\otimes n'$ with $Q(n')=1$ and $B(n,n')=c\in\{0,
 \ref{it:oL3} The first bound is Remark~\ref{rem:higher}.  For the second, the elements $x_{e_i\pm e_j}$ are units by
 \ref{it:oL1}, so the proof of Theorem~\ref{thm:pairs} applies with the exponent $a=0$.  The maximum is attained
 with one coordinate $0$ and the others proportional to the zeros of $L_{d-1}^{(1)}$, by the argument of
-Section~\ref{sec:lower}.
+Section~\ref{sec:lower}.  For $E_8$, write the rows as $u_s=(p_s,q_s)$ with $q_s\in E_8\otimes\R$; the roots give units, so
+$\prod_s\prod_y(q_s\cdot y)^{2/120}=|\Delta_K|^{-1}$, and the left side is at most $\prod_sg_8|q_s|^2\le g_8^d(8/d)^d$ by homogeneity and the inequality of
+arithmetic and geometric means, since $\sum_s|q_s|^2=8$.  On a Weyl chamber
+$q\mapsto\sum_y\log(q\cdot y)$ is concave, so its maximum on the unit ball, which is its maximum on the unit sphere by
+homogeneity, is at most the value of its tangent plane at any interior point; the Weyl group permutes the chambers.
+At a point $q_0$ found numerically this certificate gives $g_8\le0.09486298$ (\file{src/e8\_roots.py},
+\file{results/etype/e8\_roots.txt}).
 
 \ref{it:oL4} The residues of the $n$ units modulo a prime ideal $\p$ are nonzero and pairwise distinct, as in
 Lemma~\ref{lem:Zd}\ref{it:pm}.
@@ -796,9 +812,9 @@ $r_d=3$ we add \ref{it:oL2}, and, for $\Z^4\perp E_8$, the analogous counts of $
 of the $E_8$ part: a root, a vector of norm $4$, a root with $Q(n)=2$, or two roots with orthonormal coefficients.
 
 \begin{corollary}\label{cor:lowdeg}
-Let $K$ be a totally real field of degree $3\le d\le13$, $d\ne12$, with principal codifferent.  Then $K$ admits no
-classical universal $\Z$-form.  In degree $12$ the same holds unless $L\cong\Z^4\perp E_8$.  For all forms, the
-lattices $\Z\perp E_8$, $\Z^2\perp E_8$ and $\Z\perp D_{12}^+$ are excluded in degrees $9$, $10$ and $13$.
+Let $K$ be a totally real field of degree $3\le d\le13$ with principal codifferent.  Then $K$ admits no classical
+universal $\Z$-form.  For all forms, the lattices $\Z\perp E_8$, $\Z^2\perp E_8$ and $\Z\perp D_{12}^+$ are excluded in
+degrees $9$, $10$ and $13$.
 \end{corollary}
 
 \begin{proof}
@@ -809,13 +825,15 @@ the programme fails at the lower bound of Proposition~\ref{prop:otherL}\ref{it:o
 $16.89$ for $\Z^k\perp E_8$ with $k=1,2,3,5$, $13$ for $\Z\perp D_{12}^+$, and $15.04$ for $D_{12}^+$, where $m(K)=2$, $T_1$ is
 empty and $T_2$ consists of $132$ squares of units (\file{results/etype/zk\_lattice.txt},
 \file{zk\_lattice\_r3.txt}).  For $\Z\perp E_8$, for example, $a_1\le1$ and $a_2\le(1+2^9)+120$, and Siegel's identity
-gives $|\Delta_K|^{1/9}<8.8$.
+gives $|\Delta_K|^{1/9}<8.8$.  For $\Z^4\perp E_8$ the lower bound is $(12/8)/g_8\ge15.81$, from the roots of $E_8$.  With
+the bounds for $T_2,\dots,T_5$ and the refined factor $h_\ell$, the programme without Lemma~\ref{lem:nearmax} fails for
+$|\Delta_K|^{1/12}\ge16.40$, and with the lemma for $|\Delta_K|^{1/12}\le16.40$ it fails at $15.81$
+(\file{results/etype/zk\_lattice\_e8.txt}).
 \end{proof}
 
-For $\Z^4\perp E_8$ the programme gives $|\Delta_K|^{1/12}\le15.28$ against the lower bound $15.06$ (output
-\file{results/etype/zk\_lattice\_e8.txt}).  The lower bound uses only the summand $\Z^4$.  The $120$ roots of $E_8$
-give units as well, but the corresponding maximisation over the unit sphere of $E_8\otimes\R$ is not of Laguerre
-type.
+For $\Z^4\perp E_8$ the lower bound $(12/4)\rho_4=15.06$ of the summand $\Z^4$ is not enough: the programme only gives
+$|\Delta_K|^{1/12}\le15.22$.  The roots of $E_8$ give the larger bound $15.81$; the concavity certificate works for
+every root system.
 
 The first version of the theorem covered classical forms for $16\le d\le43$ without
 Lemma~\ref{lem:Zd}\ref{it:pm}.  It split by the numbers $k_q$ of prime ideals of norm $q\in Q=\{2,3,4,5,7\}$,
@@ -1734,8 +1752,8 @@ intend to attack them.
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
 and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:lowdeg} settles classical forms for every $L$ when
-$d\le13$, except $\Z^4\perp E_8$ in degree $12$; Proposition~\ref{prop:otherL} gives the ingredients in general, and
-the number of lattices to treat grows quickly from rank $14$ on.  Proposition~\ref{prop:T2} treats every $L$ field by field when
+$d\le13$; Proposition~\ref{prop:otherL} gives the ingredients in general, and the number of lattices to treat grows
+quickly from rank $14$ on.  Proposition~\ref{prop:T2} treats every $L$ field by field when
 $r_d=2$.  Find a uniform argument: either show that the identity of Proposition~\ref{prop:T2} fails for
 every field of such a degree except those already known, or extend Theorem~\ref{thm:pairs} to
 $\Z^k\perp L_0$ (Remark~\ref{rem:higher}).  The proof of Lemma~\ref{lem:Zd}\ref{it:pm} applies to the

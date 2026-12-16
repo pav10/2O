@@ -1,6 +1,6 @@
-# Classical forms, principal codifferent, L = Z^4 + E8 (d = 12): T_2 exact, T_3, T_4, T_5 counted by the configurations of
-# the E8 part (src/zk_lattice.py e8b), prime norms >= 9 (A8 in E8), Lemma 6.3 staircase.  Lower bound (12/4) rho_4 = 15.057.
-counts {3: 1524, 4: 17999, 5: 204752}
-without Lemma 6.3: False
-bound 15.27570780610332
-bound 15.27570780610332
+# Classical forms, principal codifferent, L = Z^4 + E8 (d = 12), src/zk_lattice.py e8c.  Counts of T_3, T_4, T_5 by the
+# configurations of the E8 part: {3: 1524, 4: 17999, 5: 204752}; prime norms >= 9 (A8 in E8); Lemma 6.2 with the character bound.
+# Lower bound: max((12/4) rho_4, (12/8)/g8) with g8 <= 0.09486297850921312 (results/etype/e8_roots.txt): 15.8123
+without Lemma 6.3 the programme fails for |Delta|^(1/12) >= 16.3960
+with Lemma 6.3 for |Delta|^(1/12) <= 16.3960: fails at the lower bound 15.8123: True
+EXCLUDED

@@ -462,9 +462,12 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   L = ℤ^k ⊥ L₀ with min L₀ ≥ 2.  By Kitaoka's E-type property, norm-2 tensors with an L₀ part are pure root ⊗ n,
   and the root elements are units (Lemma 8.2), so T₂ is almost exact; T₃ (classical) is ℤ^k-part, unit ⊗ root
   combinations, or norm-3 vectors of L₀.  Lower bounds: (d/k)ρ_k (Remark 4.5) or the a = 0 pair bound for a D_d
-  frame of roots.  **For 3 ≤ d ≤ 13, d ≠ 12, no field with principal codifferent admits a classical universal
-  ℤ-form; in degree 12 only L = ℤ⁴ ⊥ E₈ remains (15.28 vs 15.06).**  E.g. ℤ ⊥ E₈ (d = 9): a₁ ≤ 1, a₂ ≤ 513 + 120,
-  so |Δ|^{1/9} < 8.8 < 9.  ℤ ⊥ E₈, ℤ² ⊥ E₈, ℤ ⊥ D₁₂⁺ are excluded for all forms too.
+  frame of roots.  **For 3 ≤ d ≤ 13, no field with principal codifferent admits a classical universal
+  ℤ-form, for every lattice L.**  E.g. ℤ ⊥ E₈ (d = 9): a₁ ≤ 1, a₂ ≤ 513 + 120, so |Δ|^{1/9} < 8.8 < 9.
+  ℤ⁴ ⊥ E₈ (d = 12) needs the E₈ roots in the lower bound: on a Weyl chamber Σ log(q·y) is concave, so a tangent
+  plane certifies g₈ ≤ 0.0948630 (`src/e8_roots.py`), giving |Δ|^{1/12} ≥ 15.81, while the programme with T₂…T₅,
+  the character-sum bound for non-principal divisors (((1+x)^n + (1−x)^n)/2, Hölder + convexity) and Lemma 6.3
+  fails there (`results/etype/zk_lattice_e8.txt`).  ℤ ⊥ E₈, ℤ² ⊥ E₈, ℤ ⊥ D₁₂⁺ are excluded for all forms too.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it
