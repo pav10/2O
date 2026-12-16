@@ -468,7 +468,7 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   plane certifies g₈ ≤ 0.0948630 (`src/e8_roots.py`), giving |Δ|^{1/12} ≥ 15.81, while the programme with T₂…T₅,
   the character-sum bound for non-principal divisors (((1+x)^n + (1−x)^n)/2, Hölder + convexity) and Lemma 6.3
   fails there (`results/etype/zk_lattice_e8.txt`).  ℤ ⊥ E₈, ℤ² ⊥ E₈, ℤ ⊥ D₁₂⁺ are excluded for all forms too.
-* **Uniform arguments, principal case** (Thm 6.7, Thm 6.8, Cor 6.9).  *Large minimum* (`src/large_min.py`,
+* **Uniform arguments, principal case** (Thm 6.7, Thm 6.8, Lemma 6.9, Thm 6.10, Cor 6.11).  *Large minimum* (`src/large_min.py`,
   `results/etype/large_min.txt`): if m = min L ≥ max(2, r_d − 1), the layers T_m, T_{m+1} are exact squares of units
   (classical: tensors of rank ≥ 2 have norm ≥ 2m), so Siegel's identity depends only on (N_m, N_{m+1}), which the theta
   series Σ a_j θ₃^{d−8j} Δ₈^j puts on a line.  Lemma 6.3 applied to the N_m/2 unit squares of norm 1/|Δ| is a *lower*
@@ -477,8 +477,13 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   k ≥ 1, L₀ ∈ {E₈, D₁₂⁺, E₇²⁺, A₁₅⁺, E₈², D₁₆⁺, D₈²⁺, A₁₁E₆⁺}, with #T_ℓ (ℓ ≤ 5) bounded by multisets of vectors
   (Mordell–Ko), prime norms > a from A_a inside the roots, and lower bounds (d/rank R)/g_R from each root component
   (certified g_R for E₆, E₇, E₈, A₁₁, A₁₅, D₈, D₁₂, D₁₆: `src/root_products.py`, `results/etype/root_products.txt`):
-  all 32 pairs with 14 ≤ d ≤ 19 excluded.  **No field of degree 3 ≤ d ≤ 17 with principal codifferent admits a
-  classical universal ℤ-form.**  Degrees 18, 19: only L₀ resp. ℤ ⊥ L₀ with L₀ of rank 18 and minimum 2 remain.
+  all 32 pairs with 14 ≤ d ≤ 19 excluded.  *Rank 18* (Lemma 6.9, Thm 6.10; `src/rank18_search.gp`,
+  `src/rank18.py`, `results/etype/rank18*.txt`): the four rank-18 lattices without norm-1 vectors (count from
+  Chenevier, *Unimodular hunting*, arXiv:2410.18788, Table 1.2) are found as p-neighbours of ℤ¹⁸ with distinct root
+  systems A₉², D₆³, A₁₇A₁, D₁₀E₇A₁.  A D_n in the roots forces odd prime norms ≥ 2n − 1 (residues of x_{e₁±e_j} are
+  disjoint orbits of t ↦ c − t, c = x_{2e₁}); this is needed for ℤ ⊥ D₆³⁺ (19.63 vs 19.76 otherwise).  L₀ (d = 18,
+  with T₄–T₆ bounded by multisets) and ℤ ⊥ L₀ (d = 19) are excluded.  **No field of degree 3 ≤ d ≤ 19 with
+  principal codifferent admits a classical universal ℤ-form** (Cor 6.11).
   Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 20, where layers above m + 1 need prime-norm bounds.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%

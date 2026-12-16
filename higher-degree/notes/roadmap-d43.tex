@@ -48,7 +48,7 @@ basis units, so that every prime ideal has norm at least $d+1$, it shows that no
 degree $3\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
 universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.  For the other
 unimodular lattices, units coming from roots and from minimal vectors give lower bounds of the same kind,
-and no field of degree $3\le d\le17$ with principal codifferent admits a classical universal $\Z$-form.
+and no field of degree $3\le d\le19$ with principal codifferent admits a classical universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -99,11 +99,11 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices in low rank: for $3\le d\le17$ no field with principal
+the method also handles the other unimodular lattices in low rank: for $3\le d\le19$ no field with principal
 codifferent admits a classical universal $\Z$-form (Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17}).  Two
 arguments make this uniform: lattices of large minimum are excluded through their theta series, since many
 squares of units in one layer force a large discriminant (Theorem~\ref{thm:largemin}), and lattices
-$\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorem~\ref{thm:deg14}).  Part (D) is
+$\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorems~\ref{thm:deg14} and~\ref{thm:rank18}).  Part (D) is
 open, and we state it as a precise problem in Section~\ref{sec:programme}.
 
 The first version of these notes bounded the divisor sum $\sigma(\nu\Dif)$ by the divisor sum of the
@@ -753,7 +753,7 @@ $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
 With Proposition~\ref{prop:Zd8}, the theorem shows again that no field of degree $3\le d\le8$ with principal
 codifferent admits a classical universal $\Z$-form; for these degrees this is known for all forms and every
 field \cite{KY2}, \file{notes/degrees6-7.pdf}.  In degrees $d\ge9$ other lattices occur; they are treated below
-for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le17$ (Corollary~\ref{cor:deg17}), and in general they are
+for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le19$ (Corollary~\ref{cor:deg17}), and in general they are
 Problem~\ref{pr:Zd}.
 
 \emph{Other lattices.}  Every unimodular lattice is $\Z^k\perp L_0$ with $\min L_0\ge2$, and in rank at most
@@ -946,21 +946,70 @@ $14\le d\le19$ (\file{src/zk\_general.py}, \file{results/etype/zk\_general.txt})
 $17.54$ for $\Z^2\perp D_{12}^+$ in degree $14$ to $27.44$ for $\Z^{11}\perp E_8$ in degree $19$.
 \end{proof}
 
+For a summand $D_n$ the subsystem $A_{n-1}$ gives prime ideals of norm at least $n$; for odd norms the whole
+of $D_n$ does better, as the units $w_i\pm w_j$ of $\Z^d$ do in Lemma~\ref{lem:Zd}\ref{it:pm}.
+
+\begin{lemma}\label{lem:Dn}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with $m(K)\le2$, and suppose that the roots of $L$ contain a
+system $D_n$ with $n\ge4$.  Then every prime ideal of $\OK$ has norm at least $n$, and every prime ideal of odd
+norm has norm at least $2n-1$.
+\end{lemma}
+
+\begin{proof}
+Let $e_1,\dots,e_n$ be an orthonormal basis of $D_n\otimes\R$ with roots $\pm e_i\pm e_j$.  The roots of $L$ give
+units: they are minimal vectors if $m(K)=2$ (Theorem~\ref{thm:principal}\ref{it:units}), and
+Proposition~\ref{prop:otherL}\ref{it:oL1} applies if $m(K)=1$.  The $n-1$ units $x_{e_1+e_j}$ have the unit
+differences $x_{e_j-e_i}$, so the first claim is Proposition~\ref{prop:otherL}\ref{it:oL4}.  Let $\p$ have odd norm
+$q$, and let $\alpha_j$, $\beta_j$ and $c$ be the residues of $x_{e_1+e_j}$, $x_{e_1-e_j}$ and $x_{2e_1}$, so that
+$\alpha_j+\beta_j=c$ for $2\le j\le n$, since $y\mapsto x_y$ is linear.  The involution $\sigma(t)=c-t$ of $\F_q$ has the
+single fixed point $c/2$, hence $(q+1)/2$ orbits.  The orbits $\{\alpha_j,\beta_j\}$ are pairwise disjoint, because
+$\alpha_i-\alpha_j$, $\alpha_i-\beta_j$ and $\beta_i-\beta_j$ are, for $i\ne j$, residues of the units $x_{e_i-e_j}$, $x_{e_i+e_j}$
+and $x_{e_j-e_i}$.  They are also disjoint from the orbit $\{0,c\}$, since $\alpha_j$ and $\beta_j=c-\alpha_j$ are residues of
+units.  So $(q+1)/2\ge n$.
+\end{proof}
+
+In rank $18$ there are exactly four unimodular lattices without vectors of norm $1$ \cite[Table~1.2]{Ch}; we
+identify them by a short search.
+
+\begin{theorem}\label{thm:rank18}
+Let $K$ be as in Theorem~\textup{\ref{thm:principal}} with a classical universal $\Z$-form, and suppose that $L=L_0$
+with $d=18$, or $L=\Z\perp L_0$ with $d=19$, where $L_0$ is unimodular of rank $18$ and minimum $2$.  This is impossible.
+\end{theorem}
+
+\begin{proof}
+Random $p$-neighbours of $\Z^{18}$, $p\in\{3,5,7,11,13\}$, give four lattices of rank $18$ without vectors of norm $1$
+whose root systems $A_9^2$, $D_6^3$, $A_{17}A_1$ and $D_{10}E_7A_1$ are distinct, so these are the four lattices; their
+Gram matrices are in \file{results/etype/rank18.txt} (\file{src/rank18\_search.gp}).  Their numbers of vectors of norm
+$2$, $3$ and $4$ are $180$, $4800$, $48420$ for the first two and $308$, $3264$, $56100$ for the last two, as computed
+from the Gram matrices and from the theta series.  By Lemma~\ref{lem:Dn} and Proposition~\ref{prop:otherL}\ref{it:oL4},
+prime ideals of odd norm have norm at least $10$, $11$, $18$ and $19$, and all prime ideals at least $10$, $6$, $18$ and $10$.
+The certified values of $1/g_R$ are $9.3119$, $6.1999$, $20.4786$, $12.0268$ and $8.4022$ for $A_9$, $D_6$, $A_{17}$, $D_{10}$ and $E_7$
+(\file{results/etype/root\_products.txt}).
+
+For $d=19$ we run the programme of Theorem~\ref{thm:deg14}.  For $d=18$ we have $m(K)=2$ and $r_{18}=4$.  As in the
+proof of Theorem~\ref{thm:largemin}, $T_2$ and $T_3$ consist of $N_2/2$ and $N_3/2$ squares of units.  The layers
+$T_4$, $T_5$ and $T_6$ are bounded by the multisets of vectors of $L_0$, up to sign, with norms summing to $\ell$
+\cite{Ko,Mo}, and the divisor factor is that of Lemma~\ref{lem:classdiv} with at most $\ell-2$ principal prime factors,
+and at most $\ell-3$ if there are non-principal ones (Lemma~\ref{lem:length}), and with the character bound.  The
+lower bound is $\max(d/m(K),(d/n_R)/g_R)$.  In all eight cases the programme fails at the lower bound, which is
+between $18.60$ and $21.68$ for $d=18$ and between $19.63$ and $22.89$ for $d=19$ (\file{src/rank18.py},
+\file{results/etype/rank18\_exclusion.txt}).
+\end{proof}
+
+For $\Z\perp D_6^{3+}$ the bound $6$ from $A_5\subset D_6$ is not enough: with odd prime ideals of norm $7$ allowed, the
+programme gives only $|\Delta_K|^{1/19}\le19.76$, against the lower bound $19.63$.
+
 \begin{corollary}\label{cor:deg17}
-No totally real field of degree $3\le d\le17$ with principal codifferent admits a classical universal
-$\Z$-form.  In degrees $18$ and $19$ the only twisted trace lattices not excluded are $L_0$ and $\Z\perp L_0$
-respectively, with $L_0$ unimodular of rank $18$ and minimum $2$.
+No totally real field of degree $3\le d\le19$ with principal codifferent admits a classical universal $\Z$-form.
 \end{corollary}
 
 \begin{proof}
 For $d\le13$ this is Corollary~\ref{cor:lowdeg}.  For $14\le d\le19$ write $L=\Z^k\perp L_0$ with $\min L_0\ge2$.
 If $L_0=0$, Theorem~\ref{thm:classical} applies.  If $k\ge1$ and $L_0$ has rank at most $17$, Theorem~\ref{thm:deg14}
-applies; this covers every $L_0\ne0$ with $k\ge1$ for $d\le18$, and for $d=19$ all but $k=1$.  If $k=0$, then
-$m(K)=\min L=2$ by the bound of Rains and Sloane, and Theorem~\ref{thm:largemin} applies for $d\ne18$.
+applies.  If $k=0$, then $m(K)=\min L=2$ by the bound of Rains and Sloane, and Theorem~\ref{thm:largemin} applies for
+$d\ne18$.  The remaining lattices, $L_0$ for $d=18$ and $\Z\perp L_0$ for $d=19$ with $L_0$ of rank $18$, are
+Theorem~\ref{thm:rank18}.
 \end{proof}
-
-For the rank-$18$ lattices left open, Theorem~\ref{thm:deg14} would need their root systems, for $d=19$, and
-Theorem~\ref{thm:largemin} the layer $T_4$, for $d=18$, where $r_{18}=4$.
 
 The first version of the theorem covered classical forms for $16\le d\le43$ without
 Lemma~\ref{lem:Zd}\ref{it:pm}.  It split by the numbers $k_q$ of prime ideals of norm $q\in Q=\{2,3,4,5,7\}$,
@@ -1879,15 +1928,16 @@ intend to attack them.
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
 and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} settles classical forms for every $L$ when
-$d\le17$, and in degrees $18$ and $19$ up to the lattices built from a rank-$18$ lattice of minimum $2$.
-Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains is
-$L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$ for $d\ge20$, or $L_0$ of rank $18$ for $d=19$, and $L$ of minimum
-$2\le m\le r_d-2$; by the bound of
-Rains and Sloane, the latter means $m=2$ and $d=18$ or $20\le d\le43$, $m=3$ and $d=24$ or $26\le d\le43$, or $m=4$
+$d\le19$.
+Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge20$,
+is $L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$, and $L$ of minimum $2\le m\le r_d-2$; by the bound of
+Rains and Sloane, the latter means $m=2$ and $20\le d\le43$, $m=3$ and $d=24$ or $26\le d\le43$, or $m=4$
 and $d=30$ or $32\le d\le43$.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
 factors need prime ideals of large norm, which the units give: $2k+1$ and $k+1$ for the summand $\Z^k$, and $a+1$
-for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}).  Find such a bound in terms of the minimal
-vectors alone, or treat the root systems of the lattices of rank $18$ to $43$ uniformly.
+for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}), and $2n-1$ for odd norms and a root system $D_n$
+(Lemma~\ref{lem:Dn}).  Find such a bound in terms of the minimal
+vectors alone, or treat the root systems uniformly.  For $L_0$ of rank at most $18$ the lattices and their root
+systems are known, and the data of Theorems~\ref{thm:deg14} and~\ref{thm:rank18} are available.
 \end{problem}
 
 \begin{problem}\label{pr:allforms}
@@ -1946,6 +1996,9 @@ Math. Ann. 296 (1993), 625--635.
 E.~Bayer-Fluckiger, F.~Oggier, E.~Viterbo, New algebraic constructions of rotated
 $\Z^n$-lattice constellations for the Rayleigh fading channel, IEEE Trans. Inform. Theory 50 (2004),
 702--714.
+
+\bibitem[Ch]{Ch}
+G.~Chenevier, Unimodular hunting, arXiv:2410.18788.
 
 \bibitem[CS]{CS}
 J.~H. Conway, N.~J.~A. Sloane,

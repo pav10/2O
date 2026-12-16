@@ -1,0 +1,10 @@
+# Classical forms, principal codifferent, L = L_0 (d = 18) and Z + L_0 (d = 19) for the four rank-18 lattices L_0
+# without norm-1 vectors (src/rank18.py).  N_b(L_0) for b <= 6, prime norms >= q_odd/q_even, lower bound, result.
+d=18 L=A9^2+     N(L_0)=[180, 4800, 48420, 290304, 1242240] q>=10/10 lower 18.624: EXCLUDED
+d=19 L=Z+A9^2+     N(L_0)=[180, 4800, 48420, 290304, 1242240] q>=10/10 lower 19.659: EXCLUDED
+d=18 L=D6^3+     N(L_0)=[180, 4800, 48420, 290304, 1242240] q>=11/6 lower 18.600: EXCLUDED
+d=19 L=Z+D6^3+     N(L_0)=[180, 4800, 48420, 290304, 1242240] q>=11/6 lower 19.633: EXCLUDED
+d=18 L=A17A1+    N(L_0)=[308, 3264, 56100, 269824, 1272960] q>=18/18 lower 21.683: EXCLUDED
+d=19 L=Z+A17A1+    N(L_0)=[308, 3264, 56100, 269824, 1272960] q>=18/18 lower 22.888: EXCLUDED
+d=18 L=D10E7A1+  N(L_0)=[308, 3264, 56100, 269824, 1272960] q>=19/10 lower 21.648: EXCLUDED
+d=19 L=Z+D10E7A1+  N(L_0)=[308, 3264, 56100, 269824, 1272960] q>=19/10 lower 22.851: EXCLUDED
