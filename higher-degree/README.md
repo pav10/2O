@@ -494,9 +494,11 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   failing cases are covered by a tree over the numbers of primes of the small norms (two LPs per node: guessed window
   end D₁), with the least number of collisions over all admissible residue maps (22A₁: all 22 roots collide mod a
   prime of norm 4, by the S(3,6,22) structure of its norm-3 vectors).  **No field of degree 3 ≤ d ≤ 22 with
-  principal codifferent admits a classical universal ℤ-form.**  Degree 23: 112 of 115 pairs excluded; open:
-  ℤ ⊥ A₂¹⁰⁺, ℤ ⊥ L₂₂ (22A₁; only 22 orthogonal root units, needs a weighted pair bound), and the rank-23 lattice with
-  roots 16A₁ (tree caps reached) (`results/etype/general/d23.txt`).
+  principal codifferent admits a classical universal ℤ-form.**  Degree 23: every lattice except ℤ ⊥ L₂₂ (L₂₂: roots 22A₁) excluded
+  (114 of 115 pairs; 16A₁ by a box cover with 120 forced collisions mod norm-4 primes, ℤ ⊥ A₂¹⁰⁺ by a box cover in
+  two parts; `results/etype/general/d23_boxes/`).  ℤ ⊥ L₂₂ (m = 1, units only 1 and 22 orthogonal roots, lower bound
+  23): excluded without small primes and for no norm-2 prime, at most 12 norm-2 primes (Lemma 6.12(2)); the rest of
+  the box cover (≈ 100 core-hours estimated) is not done (`results/etype/general/d23.txt`).
   Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 23, where layers above m + 1 need prime-norm bounds.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
