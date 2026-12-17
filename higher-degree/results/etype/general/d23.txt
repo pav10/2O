@@ -1,3 +1,5 @@
+# SUPERSEDED: computed before the repeated-factor correction of src/prime_cover.py (hsafe); see safe_first23.txt,
+# safe_covers.txt and d23_L22.txt for the degree-23 results of roadmap Theorem 6.15.
 # Classical forms, principal codifferent, degree 23: L = Z^k + L_0, every L_0 != 0 of rank <= 23 with min >= 2
 # and nonzero roots (src/general_d20.py).  f = least residue degrees above 2, 3, 5, 7; EXCLUDED = Siegel's identity fails
 # at the lower bound; failures are covered over the numbers of prime ideals of small norm (tree, at most 300 nodes).

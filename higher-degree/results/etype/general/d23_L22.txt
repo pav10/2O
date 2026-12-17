@@ -1,0 +1,22 @@
+# Z + L22 (roots 22A1) in degree 23, roadmap Theorem 6.15: python3 src/l22_cover.py
+# One-parameter cover over the total gain G of the prime ideals of norm <= 17 (src/gain_cover.py), with the higher
+# congruences of Lemma 6.13 (prime_cover.pgain), the repeated-factor correction, prime ideals of norm 2 and 3 ramified
+# (Lemma 6.14, at most 11 of each) and the staircase of Lemma 6.3 in steps of 0.01.  Each line: the identity with the
+# divisor factor M(right end) fails at the lower bound for the left end.  The box cover then finds every box inside
+# the covered range: (True, boxes, None) means Z + L22 is excluded.
+  G in [0.0, 1932.1]: lower 23.000, excluded
+  G in [1932.1, 2092.7]: lower 23.426, excluded
+  G in [2092.7, 2311.4]: lower 23.992, excluded
+  G in [2311.4, 2605.8]: lower 24.800, excluded
+  G in [2605.8, 3013.1]: lower 25.959, excluded
+  G in [3013.1, 3552.2]: lower 27.705, excluded
+  G in [3552.2, 4377.0]: lower 30.280, excluded
+  G in [4377.0, 5728.9]: lower 34.828, excluded
+  G in [5728.9, 7999.2]: lower 43.929, excluded
+  G in [7999.2, 11928.8]: lower 64.892, excluded
+  G in [11928.8, 19189.0]: lower 127.490, excluded
+  G in [19189.0, 28952.3]: lower 443.946, excluded
+  G in [28952.3, 28952.5]: lower 2376.832, excluded
+  G in [28952.5, 28952.5]: lower 2376.910, excluded
+one-parameter cover: gains up to 28952.49
+(True, 10, None)

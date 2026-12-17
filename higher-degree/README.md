@@ -494,12 +494,22 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   failing cases are covered by a tree over the numbers of primes of the small norms (two LPs per node: guessed window
   end D₁), with the least number of collisions over all admissible residue maps (22A₁: all 22 roots collide mod a
   prime of norm 4, by the S(3,6,22) structure of its norm-3 vectors).  **No field of degree 3 ≤ d ≤ 22 with
-  principal codifferent admits a classical universal ℤ-form.**  Degree 23: every lattice except ℤ ⊥ L₂₂ (L₂₂: roots 22A₁) excluded
-  (114 of 115 pairs; 16A₁ by a box cover with 120 forced collisions mod norm-4 primes, ℤ ⊥ A₂¹⁰⁺ by a box cover in
-  two parts; `results/etype/general/d23_boxes/`).  ℤ ⊥ L₂₂ (m = 1, units only 1 and 22 orthogonal roots, lower bound
-  23): excluded without small primes and for no norm-2 prime, at most 12 norm-2 primes (Lemma 6.12(2)); the rest of
-  the box cover (≈ 100 core-hours estimated) is not done (`results/etype/general/d23.txt`).
-  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 23, where layers above m + 1 need prime-norm bounds.
+  principal codifferent admits a classical universal ℤ-form.**
+* **Degree 23** (Lemmas 6.13, 6.14, Thm 6.15; `src/rerun_safe.py`, `src/rerun_higher.py`, `src/gain_cover.py`,
+  `src/l22_cover.py`, `results/etype/general/safe_*.txt`, `d23_L22.txt`).  *Repeated-factor correction*: the divisor
+  factor over a multiset of norms (`prime_cover.hgen`) treated each listed norm as a distinct prime; with
+  Σ_{t≤a} y^t ≤ (1+y) Σ_j y^{2j} the bound becomes max_j hgen(Y/P_j) Π_{i≤j} (1 − q_i^{−2})^{−1} (`hsafe`), and every
+  computation that used it (first pass in degree 23, all covers in degrees 20–23) was repeated; the degree 20–22 first
+  passes used the older bounds, which count multiplicities.  *Higher congruences* (Lemma 6.13): the lower bound gains
+  Σ_{a<b} v_𝔭(x_a² − x_b²) log N𝔭, and counting x_a ≡ ±x_b mod 𝔭^j for every j gives, for 23 points, 916 (norm 2) and
+  349 (norm 3) instead of 506 and 253 (`prime_cover.pgain`).  *Frame lemma* (Lemma 6.14): for L = ℤ ⊥ L₂₂ (roots 22A₁),
+  δ₀⁻¹ = 1 + ½Σ x_i² over the 22 root units, and the glue code (self-dual, contains the all-one word) gives Σ x_i ∈ 2O;
+  hence every prime of norm 2 or 3 divides the different, at most 11 of each.  Results: the first pass excludes 104 of
+  115 pairs, the box cover 9 more (16A₁: 1808 boxes), ℤ ⊥ A₂¹⁰⁺ needs the higher congruences (1171 boxes), and ℤ ⊥ L₂₂
+  falls to a one-parameter cover over the total gain G (fractional knapsack for the divisor factor of the small primes):
+  14 intervals up to G_max = 28952, lower bound rising from 23 to 2377.  **No field of degree 3 ≤ d ≤ 23 with
+  principal codifferent admits a classical universal ℤ-form.**
+  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 24, where layers above m + 1 need prime-norm bounds.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it

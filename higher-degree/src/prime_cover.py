@@ -61,13 +61,26 @@ def hgen(seq, l, m, no2, Y):
             best = max(best, v)
     _HC[key] = best
     return best
+SAFE = True
+def hsafe(seq, l, m, no2, Y):
+    """Repeated prime factors (Lemma 6.2'): sum_{t <= a} y^t <= (1 + y) sum_j y^{2j} coefficientwise, so the principal
+    divisor sum of beta is at most hgen for its distinct prime factors times prod over the repeated ones of
+    1/(1 - N p^-2); the distinct factors have norm product <= Y / prod_{repeated} N p.  Maximising over the repeated
+    set (the worst one is an initial segment of seq) gives max_j hgen(Y/P_j) prod_{i<=j} 1/(1 - q_i^-2)."""
+    if not SAFE: return hgen(seq, l, m, no2, Y)
+    Y = mpf(Y); best = hgen(seq, l, m, no2, Y); P = mpf(1); fac = mpf(1)
+    for q in seq:
+        P *= q; fac /= 1 - mpf(1) / q ** 2
+        if P > Y: break
+        best = max(best, hgen(seq, l, m, no2, Y / P) * fac)
+    return best
 def hbar_gen(seq, l, m, no2, X):
-    X = max(mpf(X), mpf(1)); best = hgen(seq, l, m, no2, X) / sqrt(X)
+    X = max(mpf(X), mpf(1)); best = hsafe(seq, l, m, no2, X) / sqrt(X)
     prod = mpf(1); crude = mpf(1)
     for q in seq:
-        prod *= q; crude *= 1 + 1 / mpf(q)
+        prod *= q; crude *= mpf(q) / (q - 1)              # bounds hsafe as well (distinct primes, any exponents)
         if prod <= X: continue
-        best = max(best, hgen(seq, l, m, no2, prod) / sqrt(prod))
+        best = max(best, hsafe(seq, l, m, no2, prod) / sqrt(prod))
         if crude / sqrt(prod) < best and q >= 3: break     # every later value is below crude/sqrt(prod)
     return sqrt(X) * best
 def collisions(K, c):
@@ -88,6 +101,25 @@ def lower_gain(K, l, d, gain, S=None):
         return (-q * S - d * amgm._logM1(K, p) + d * (K2 + p * K) * math.log(q) + gain) / (K2 + p * K)
     r = minimize_scalar(lambda lp: -Ls(math.exp(lp)), bounds=(-10, 12), method='bounded')
     return math.exp(float(Ls(math.exp(r.x), True)) / d) * (1 - 1e-12)
+HIGHER = True   # count the congruences modulo all powers of the prime ideal (Lemma 6.13, higher congruences)
+def pgain(K, q, c1=0):
+    """Least value of sum_{a<b} v_p(x_a^2 - x_b^2) over K units x_a with x_a != +-x_b, for a prime ideal p of norm q
+    (in units of log q): level j counts the pairs with x_a = x_b or x_a = -x_b mod p^j.  The units mod p^j number
+    (q-1) q^(j-1); for odd q, or j > e(p) when q is even, the two congruences are exclusive and the classes are the
+    units mod +-1; for even q and j <= e they coincide and count twice.  Minimum over e >= 1 for even q.  c1: a known
+    lower bound for the colliding pairs at level 1 (prime_phi)."""
+    def lev(j, half):
+        u = (q - 1) * q ** (j - 1)
+        P = collisions(K, u // 2 if half else u)
+        return max(P, c1) if j == 1 else P
+    if not HIGHER:
+        return (2 * max(collisions(K, q - 1), c1)) if q % 2 == 0 else max(collisions(K, (q - 1) // 2), c1)
+    J = 1
+    while (q - 1) * q ** (J - 1) // 2 < K: J += 1          # levels beyond J contribute nothing
+    if q % 2:
+        return sum(lev(j, True) for j in range(1, J + 1))
+    return min(2 * sum(lev(j, False) for j in range(1, e + 1)) + sum(lev(j, True) for j in range(e + 1, J + 1))
+               for e in range(1, J + 1))
 COLL = {}     # {q: least number of colliding pairs among the K2 points for every admissible residue map (prime_phi)}
 def run_case(d, m, k, R, N, base_low, fmin, q0, k0, K2pts, qodd=3, qeven=2, fixed=None):
     """m = 1: L = Z^k + L_0 (zk_general); m = 2: L = L_0 (rank18).  Returns (lower, result).  fixed: {q: count} for
@@ -96,15 +128,12 @@ def run_case(d, m, k, R, N, base_low, fmin, q0, k0, K2pts, qodd=3, qeven=2, fixe
     seq = make_seq_multi(d, fmin, fixed)
     gain = 0
     for q, kq in fixed.items():
-        c = q - 1 if q % 2 == 0 else (q - 1) // 2
-        e = 2 if q % 2 == 0 else 1
-        gain += kq * max(collisions(K2pts, c), COLL.get(q, 0)) * e * math.log(q)
+        gain += kq * pgain(K2pts, q, COLL.get(q, 0)) * math.log(q)
     low = max(base_low, lower_gain(K2pts, 2, d, gain))
     if m == 1:                                  # add delta_0 = delta_0 * 1^2 (trace 1): K2pts + 1 points, total trace 2 K2pts + 1
         gm = 0
         for q, kq in fixed.items():
-            c = q - 1 if q % 2 == 0 else (q - 1) // 2
-            gm += kq * collisions(K2pts + 1, c) * (2 if q % 2 == 0 else 1) * math.log(q)
+            gm += kq * pgain(K2pts + 1, q, COLL.get(q, 0)) * math.log(q)
         low = max(low, lower_gain(K2pts + 1, 2, d, gm, S=2 * K2pts + 1))
     if m == 1:
         G.hbar2 = lambda d_, qo, qe, l, X: hbar_gen(seq, l, 1, True, X)
@@ -165,6 +194,7 @@ def tree(d, m, k, R, N, base, fmin, K2, small, log=print, top=None, cap=None):
         return False, nodes[0], 'node cap reached'
     return ok, nodes[0], bad
 
+RAM = {}      # {q: e}: prime ideals of norm q have ramification index >= e (e.g. Lemma 6.15 for Z + L22: {2: 2, 3: 2})
 def seq_box(d, fmin, lo, hi, pmax=6000):
     """Multiset of prime-ideal norms dominating every configuration with lo[q] <= #(norm q) <= hi[q] for the norms q in
     lo (several q above one p allowed): above p the listed norms appear hi[q] times, and the other prime ideals above p,
@@ -175,7 +205,8 @@ def seq_box(d, fmin, lo, hi, pmax=6000):
         if any(p % r == 0 for r in range(2, int(p ** 0.5) + 1)): continue
         f = fmin.get(p, 1); budget = d
         for g, q in sorted(byp.get(p, [])):
-            seq += [q] * hi[q]; budget -= g * lo[q]; f = max(f, g + 1)
+            seq += [q] * min(hi[q], (budget - g * RAM.get(q, 1) * 0) // (g * RAM.get(q, 1)))
+            budget -= g * RAM.get(q, 1) * lo[q]; f = max(f, g + 1)
         if p ** f < pmax and budget > 0: seq += [p ** f] * (budget // f)
     return sorted(seq)
 def qwin(t, d, step=0.002):
@@ -209,10 +240,8 @@ def run_box(d, m, k, R, N, base_low, fmin, K2pts, lo, hi):
     seq = seq_box(d, fmin, lo, hi)
     gain = gm = 0
     for q, kq in lo.items():
-        c = q - 1 if q % 2 == 0 else (q - 1) // 2
-        e = 2 if q % 2 == 0 else 1
-        gain += kq * max(collisions(K2pts, c), COLL.get(q, 0)) * e * math.log(q)
-        gm += kq * collisions(K2pts + 1, c) * e * math.log(q)
+        gain += kq * pgain(K2pts, q, COLL.get(q, 0)) * math.log(q)
+        gm += kq * pgain(K2pts + 1, q, COLL.get(q, 0)) * math.log(q)
     low = max(base_low, lower_gain(K2pts, 2, d, gain))
     if m == 1: low = max(low, lower_gain(K2pts + 1, 2, d, gm, S=2 * K2pts + 1))
     if m == 1:
@@ -232,7 +261,10 @@ def run_box(d, m, k, R, N, base_low, fmin, K2pts, lo, hi):
     if all(lo[q] == hi[q] for q in lo):        # a single point: the window iteration decides
         return low, decide(ex, mod, t0, d)
     return low, False
-def box_cover(d, m, k, R, N, base, fmin, K2, small, log=print, cap=None, maxcount=None, start_lo=None, start_hi=None):
+def box_cover(d, m, k, R, N, base, fmin, K2, small, log=print, cap=None, maxcount=None, start_lo=None, start_hi=None,
+              skip=None):
+    """skip = (gains {q: g}, G0): boxes whose largest total gain sum_q hi[q] g[q] is at most G0 are already excluded
+    (src/gain_cover.py) and are dropped."""
     """Cover of all count vectors (0 <= #(norm q) <= maxcount[q]) by boxes, bisecting the smallest splittable norm."""
     if maxcount is None: maxcount = {q: d // Z.PF[q][1] for q in small}
     lo0 = {q: 0 for q in small}
@@ -243,7 +275,8 @@ def box_cover(d, m, k, R, N, base, fmin, K2, small, log=print, cap=None, maxcoun
     while boxes:
         lo, hi = boxes.pop()
         # skip boxes violating the degree budget at the bottom
-        if any(sum(Z.PF[q][1] * lo[q] for q in small if Z.PF[q][0] == p) > d for p in {Z.PF[q][0] for q in small}): continue
+        if any(sum(Z.PF[q][1] * RAM.get(q, 1) * lo[q] for q in small if Z.PF[q][0] == p) > d for p in {Z.PF[q][0] for q in small}): continue
+        if skip and sum(skip[0][q] * hi[q] for q in small) <= skip[1]: continue
         nodes += 1
         if cap and nodes > cap: return False, nodes, ('cap', lo, hi)
         low, ok = run_box(d, m, k, R, N, base, fmin, K2, lo, hi)
