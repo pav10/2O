@@ -48,7 +48,9 @@ basis units, so that every prime ideal has norm at least $d+1$, it shows that no
 degree $3\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
 universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.  For the other
 unimodular lattices, units coming from roots and from minimal vectors give lower bounds of the same kind,
-and no field of degree $3\le d\le25$ with principal codifferent admits a classical universal $\Z$-form.
+and no field of degree $3\le d\le29$ with principal codifferent admits a classical universal $\Z$-form.  For
+$14\le d\le29$ the proof uses only the theta series of the lattice: a prime ideal of small norm raises the
+unconditional lower bound from the explicit formula more than it raises the upper bound from Siegel's formula.
 \end{abstract}
 
 \maketitle
@@ -99,9 +101,11 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices in low rank: for $3\le d\le25$ no field with principal
+the method also handles the other unimodular lattices: for $3\le d\le29$ no field with principal
 codifferent admits a classical universal $\Z$-form (Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17} and
-Theorems~\ref{thm:deg20}, \ref{thm:deg24} and~\ref{thm:deg25}).  Two
+Theorems~\ref{thm:deg20}, \ref{thm:deg24}, \ref{thm:deg25} and~\ref{thm:uniform}).  For $14\le d\le29$
+Theorem~\ref{thm:uniform} needs no list of lattices: the prime ideals of small norm only raise the lower bound of
+the explicit formula faster than the upper bound (Lemma~\ref{lem:tradeoff}), so the theta series of $L$ decides.  Two
 arguments make this uniform: lattices of large minimum are excluded through their theta series, since many
 squares of units in one layer force a large discriminant (Theorem~\ref{thm:largemin}), and lattices
 $\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorems~\ref{thm:deg14}, \ref{thm:rank18} and~\ref{thm:deg20}), the latter helped by prime ideals of small
@@ -1336,6 +1340,151 @@ with between $3$ and $59$ boxes (\file{src/degree25.py}, \file{src/z\_noroots.py
 \file{results/etype/general/d25\_*.txt}).
 \end{proof}
 
+\medskip
+
+\emph{A uniform criterion.}  In degrees $20$ to $25$ every lattice that the programme did not exclude at once was excluded
+by a cover over the numbers of prime ideals of small norm, and every cover succeeded.  The reason is that a prime ideal of
+small norm raises the lower bound of Lemma~\ref{lem:poitou} more than it can raise the upper bound from Siegel's identity.
+So the worst case is a field with no prime ideals of small norm, and then the lattice enters only through its theta
+series.  We make this precise and obtain a proof that uses neither a list of lattices nor a cover.
+
+For $Q\ge3$ and $X>0$ put $\kappa_Q(X)=(Q/(Q-1))^{\lfloor\log X/\log Q\rfloor}$ if $X\ge1$ and $\kappa_Q(X)=1$ otherwise.
+For $c>0$ and a prime power $q$ put $g_q(c)=2\sum_{j\ge1}q^{-j/2}\log q\,F(j\log q)$, with $F$ as in
+Lemma~\ref{lem:poitou}, so that a prime ideal of norm $q$ adds $g_q(c)$ to the lower bound there, and let
+$P_0(d,c)=\exp(\Lambda/d)$, where $\Lambda$ is the right-hand side of Lemma~\ref{lem:poitou} for $n=d$ and $P=\emptyset$.  Let $K$ be as in Theorem~\ref{thm:principal} with a classical
+universal $\Z$-form and $14\le d\le31$, so that $r_d\le6$, and write $L=\Z^k\perp L_0$ with $\min L_0\ge2$.  Let
+$N_b$ be the number of vectors of norm $b$ in $L_0$.  We take the layers of Theorems~\ref{thm:deg14}
+and~\ref{thm:rank18}: if $k\ge1$, then $T_1$ consists of $k$ squares of units, $T_2$ contains $k(1+2^d)+k(k-1)+N_2/2$
+known values of $a_{[\OK]}$ and $\binom k2$ other elements (Proposition~\ref{prop:otherL}\ref{it:oL1}), and for
+$3\le\ell\le6$ the number $C_\ell$ of elements of $T_\ell$ is bounded by multisets of vectors.  If $k=0$ and $m=\min L$,
+then $T_m$ and $T_{m+1}$ consist of $N_m/2$ and $N_{m+1}/2$ squares of units (Theorem~\ref{thm:largemin}), and
+$T_\ell$ for $m+2\le\ell\le6$ is bounded by multisets of vectors.  Write $E_\ell$ for the sum of the known values of
+$a_{[\OK]}$ in $T_\ell$ and $C_\ell$ for the bound for the number of the others.  For $D>0$ let $V_{L,Q}(D)$ be the
+largest value of the linear programme of Theorem~\ref{thm:classical} for the class $[\OK]$ with the bounds
+$U_\ell=E_\ell+C_\ell X_\ell\kappa_Q(X_\ell)$, $X_\ell=(\ell/d)^dD$, for the layers $\ell\le6$.
+
+\begin{lemma}\label{lem:tradeoff}
+Let $K$ and $L$ be as above, and let $c>0$ and $Q\ge3$.  Let $\mathcal Q$ be the set of prime powers $q<Q$ with
+$q\ge2k+1$ if $q$ is odd and $q\ge k+1$ if $q$ is even, and put
+\[
+  \rho=\min_{q\in\mathcal Q}\frac{g_q(c)}{2\log(q/(q-1))},\qquad \varepsilon=\frac{\log(Q/(Q-1))}{\log Q},\qquad
+  P_0=P_0(d,c).
+\]
+Suppose that $\rho(1-2\varepsilon)\ge1$, and that $B\ge P_0$ satisfies $|\Delta_K|^{1/d}\ge B$.  Then
+\[
+  V_{L,Q}(B^d)\,\frac{(4\pi^2)^d}{B^{3d/2}}\cdot\frac Q{Q-1}\cdot\Bigl(\frac B{P_0}\Bigr)^{d/(2\rho)}\ \ge\ 1.
+\]
+\end{lemma}
+
+\begin{proof}
+If $k\ge2$, the elements $w_i\pm w_j$ are units by Lemma~\ref{lem:length}, since they have norm $2=m(K)+1$.  So the
+$2k$ elements $\pm w_i$ are distinct and nonzero modulo every prime ideal $\p$ of odd norm, since $2w_i\notin\p$, and
+the $k$ elements $w_i$ are distinct and nonzero modulo every $\p$ of even norm.  Hence the set $\mathcal P$ of prime
+ideals of norm less than $Q$ has all its norms in $\mathcal Q$, also for $k\le1$.  Put
+$H=\prod_{\p\in\mathcal P}\N\p/(\N\p-1)$ and $D=|\Delta_K|$.
+
+For $\nu=\delta_0\beta\in T_\ell$ we have $a_{[\OK]}(\nu)\le\N(\beta)\prod_{\p\mid\beta}(1-\N\p^{-1})^{-1}$, as in the
+proof of Lemma~\ref{lem:divisor}, with $\N(\beta)\le X_\ell$ and at most $\lfloor\log X_\ell/\log Q\rfloor$ prime factors
+of norm at least $Q$.  So the numbers $a_\ell=S_\ell/\zeta(2;[\OK])$ of Theorem~\ref{thm:classical} for the class
+$[\OK]$ satisfy $0\le a_\ell\le S_\ell\le E_\ell+C_\ell X_\ell H\kappa_Q(X_\ell)\le HU_\ell$, since $H\ge1$.  In the variables $y_\ell=a_\ell$ the
+linear programme maximises a linear form over the set cut out by $0\le y_\ell\le U_\ell$ and by the relations for the
+coefficients of index greater than $r_d$, whose right-hand sides are $0$ or bounds of the same kind.  So its value is
+nondecreasing in the bounds and homogeneous of degree $1$ in them, and
+\[
+  \frac{D^{3/2}}{(4\pi^2)^d}\le H\,V_{L,Q}(D).
+\]
+By Lemma~\ref{lem:poitou} with $P=\mathcal P$, $\log D\ge d\log P_0+\sum_{\p\in\mathcal P}g_{\N\p}(c)\ge
+d\log P_0+2\rho\log H$, so
+$H\le(D/P_0^d)^{1/(2\rho)}$.  Write $D=tB^d$ with $t\ge1$.  Since $\lfloor x+y\rfloor\le\lfloor x\rfloor+y+1$ for
+$y\ge0$, we have $\kappa_Q(tX)\le(Q/(Q-1))t^{\varepsilon}\kappa_Q(X)$, and $X_\ell$ is proportional to $D$, so
+$U_\ell(D)\le(Q/(Q-1))t^{1+\varepsilon}U_\ell(B^d)$ for every $\ell$ and $V_{L,Q}(D)\le(Q/(Q-1))t^{1+\varepsilon}V_{L,Q}(B^d)$.
+Together,
+\[
+  t^{3/2}\frac{B^{3d/2}}{(4\pi^2)^d}\le t^{1/(2\rho)+1+\varepsilon}\Bigl(\frac B{P_0}\Bigr)^{d/(2\rho)}\frac Q{Q-1}V_{L,Q}(B^d),
+\]
+and $1/(2\rho)+1+\varepsilon\le3/2$ because $\rho(1-2\varepsilon)\ge1$.  Dividing by $t^{3/2}\ge t^{1/(2\rho)+1+\varepsilon}$
+gives the claim.
+\end{proof}
+
+We take $c$ maximising $P_0(d,c)$ on the grid $\frac18\Z$.  For $d=24$ and $c=8.375$ the ratio
+$g_q(c)/(2\log(q/(q-1)))$ is $1.28$ at $q=2$, rises to $3.16$ at $q=19$, and falls below $1$ only between $q=331$ and
+$q=353$.  We take $Q$ to be the largest
+power of $2$ up to $256$ with $\rho(1-2\varepsilon)\ge1$: $Q=64$ for $14\le d\le17$, $Q=128$ for $18\le d\le22$, and
+$Q=256$ for $23\le d\le31$, with $\rho$ between $1.03$ and $1.33$ (\file{results/etype/general/uniform\_sweep.txt}).
+The lemma replaces the cover over the numbers $k_q$: the small prime ideals are moved to the lower bound, where they
+can only help.
+
+The criterion needs only the numbers $N_b$, $b\le6$, and these are linear in a few parameters.  The following lemma cuts
+off the theta series with the most roots.
+
+\begin{lemma}\label{lem:Dcomp}
+Let $L_0$ be a unimodular lattice of rank $n$ and minimum at least $2$, and suppose that its root system has an
+irreducible component $D_r$ with $r\ge5$ and $r\ge n-2$.  Then $r=n\equiv0\pmod4$ and $L_0\cong D_n^+$.
+\end{lemma}
+
+\begin{proof}
+Let $M=L_0\cap(\R D_r)$, so that $D_r\subseteq M\subseteq D_r^*$, and let $N=M^\perp$ in $L_0$, of rank $n-r\le2$.  The
+class of $e_1$ in $D_r^*/D_r$ is not in $M$, since $\min L_0\ge2$.  If $M=D_r$, then the projection of $L_0$ to
+$\R D_r$ is $M^*=D_r^*$, since $L_0$ is unimodular and $M$ is primitive, so $L_0$ contains $e_1+y$ with $y\in N^*$ not
+in $N$, and $|y|^2\in\Z$.
+For $r=n$ this is impossible.  For $r=n-1$, $N=\Z v$ with $|v|^2=\det M=4$, so $y=v/2$ up to $N$.  For $r=n-2$, $N$ is
+a lattice of rank $2$, determinant $4$ and minimum at least $2$, hence $N\cong A_1^2$, and the only nonzero class of
+$N^*/N$ of integral norm has minimum $1$, so $y$ can be taken of norm $1$.
+In both cases $e_1+y$ is a root with $(e_1+y)\cdot(e_1-e_2)=1$, so $D_r$ is not a component.  Hence $M=D_r^+$ is
+obtained by adjoining a spinor class, which requires $r\equiv0\pmod4$, and $M$ is unimodular.  Then
+$L_0=M\perp N$ with $N$ unimodular of rank at most $2$, so $N=0$ since $\min L_0\ge2$.
+\end{proof}
+
+Let $R(n)$ be the largest number of roots of a root system of rank at most $n$ with simply laced components and no
+component $D_r$ with $r\ge n-2$.  A theta series $\sum_{j\le n/8}a_j\theta_3^{n-8j}\Delta_8^j$, $\Delta_8=q\prod_{i\ge1}
+(1-q^{2i-1})^8(1-q^{4i})^8$, is \emph{admissible} if $a_0=1$, $a_1=-2n$, $a_2\in\Z$, the coefficients $N_b$ for
+$2\le b\le6$ are even and nonnegative, $N_2\le R(n)$, and the coefficients of $q^{n/4-2J+i}$, $0\le i\le5$,
+$J=\lfloor n/8\rfloor$, in the shadow
+\[
+  \theta_S=\sum_{j\le n/8}a_j\Bigl(-\frac1{16}\Bigr)^j\theta_2^{n-8j}(\theta_3\theta_4)^{4j}
+\]
+are nonnegative integers, with $q=e^{\pi iz}$ throughout.  By \cite[Chapter~7]{CS}, \cite{RS} and Lemma~\ref{lem:Dcomp}, the theta series of every
+unimodular lattice of rank $n\le31$ and minimum at least $2$ other than $D_n^+$ is admissible.  For $24\le n\le31$ the
+lowest term of $\theta_S$ is $s_0q^{(n-24)/4}$ with $s_0=-2^{n-36}a_3$, so $a_3$ is determined by an integer $s_0\ge0$,
+the number of characteristic vectors of norm $n-24$.  In each family with fixed $n$ and $s_0$ the numbers $N_b$
+are affine in $a_2$, and both $V_{L,Q}$ and the lower bounds below are monotone in them.  So a segment of $a_2$ is
+excluded once Lemma~\ref{lem:tradeoff} holds with the largest $N_b$ at its ends in $V_{L,Q}$ and the smallest in $B$.
+The numbers of admissible theta series for $n=16$, $20$, $24$, $26$, $28$, $29$ are $2$, $28$, $854$, $2848$, $17129$ and
+$43536$.  They include many that belong to no lattice, such as one for $n=10$.
+
+\begin{theorem}\label{thm:uniform}
+Let $K$ be a totally real field of degree $14\le d\le29$ with principal codifferent.  Then $K$ admits no classical
+universal $\Z$-form.
+\end{theorem}
+
+\begin{proof}
+If $L\cong\Z^d$ this is Theorem~\ref{thm:classical}.  Otherwise $L=\Z^k\perp L_0$ with $L_0\ne0$ of rank $n\ge8$
+\cite[Chapter~16]{CS}, and its theta series is admissible or $L_0\cong D_n^+$.  We split the cases into families by
+$k$, $n$, $s_0$ and, for $k=0$, by $m=\min L$, read off from $N_2$ and $N_3$, with $m\le4$ by the bound of Rains
+and Sloane \cite{RS}.  For each family we apply
+Lemma~\ref{lem:tradeoff} with $c$ and $Q$ as above and with
+\[
+  B=\max\bigl(P_0,\ d/m(K),\ \lambda\bigr),
+\]
+where $\lambda$ is the bound of Lemma~\ref{lem:nearmax} for the $k$ squares of units in $T_1$ and for the
+$k(k-1)+N_2/2$ in $T_2$ if $k\ge1$, and for the $N_m/2$ in $T_m$ and the $N_{m+1}/2$ in $T_{m+1}$ if $k=0$.  None of
+these lower bounds depends on the prime ideals of small norm.  In every one of the $625$ families of degrees
+$14\le d\le29$, a single segment covering the whole family satisfies the criterion, with value at most $0.917$
+(\file{src/uniform.py}, \file{results/etype/general/uniform\_sweep.txt}).
+\end{proof}
+
+For $d\in\{26,27,28,29\}$ the theorem is new.  For $14\le d\le25$ it reproves Corollary~\ref{cor:deg17} and
+Theorems~\ref{thm:rank18}, \ref{thm:deg20}, \ref{thm:deg24} and~\ref{thm:deg25} without the lists of lattices, the
+residue degrees of Lemma~\ref{lem:phi} and the covers.  The same computation excludes every $L\not\cong\Z^d$ for
+$d\in\{10,11\}$.  For $d\in\{12,13\}$ it fails for $\Z^4\perp E_8$, $\Z^5\perp E_8$ and an admissible theta series of
+rank $10$ that belongs to no lattice, and these degrees are covered by Corollary~\ref{cor:lowdeg}.
+
+In degrees $30$ and $31$, where $r_{30}=6$ and $r_{31}=5$, the criterion excludes every $L$ with $k\ge1$, every $L$ of
+minimum at least $3$, and every $L$ of minimum $2$ whose theta series has $N_2<1276$, respectively $N_2<1192$.  A root
+system of rank at most $30$ with at least $1276$ roots and no component $D_r$, $r\ge28$, has a component $D_{26}$ or
+$D_{27}$, and one of rank at most $31$ with at least $1192$ roots and no component $D_r$, $r\ge29$, has a component $D_r$
+with $23\le r\le28$.  So only lattices $L$ of minimum $2$ with a very large component of type $D$ remain.
+
 \section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
 
 In this section we will show that Siegel's identity decides, field by field, whether the layer $T_2$ is
@@ -2225,12 +2374,14 @@ intend to attack them.
 \begin{problem}\label{pr:Zd}
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
-and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20}, \ref{thm:deg24} and~\ref{thm:deg25} settle classical forms
-for every $L$ when $d\le25$.
-Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge26$,
+and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20}, \ref{thm:deg24}, \ref{thm:deg25}
+and~\ref{thm:uniform} settle classical forms for every $L$ when $d\le29$, and Theorem~\ref{thm:uniform} leaves in degrees
+$30$ and $31$ only lattices of minimum $2$ with a component $D_r$, $r\ge23$.
+Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge32$,
 is $L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$, and $L$ of minimum $2\le m\le r_d-2$; by the bound of
-Rains and Sloane, the latter means $m=2$ and $26\le d\le43$, $m=3$ and $26\le d\le43$, or $m=4$
-and $d=30$ or $32\le d\le43$.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
+Rains and Sloane, the latter means $2\le m\le4$.  From $d=32$ on, the theta series of $L_0$ has a third free
+coefficient, and $r_d\ge7$ for $d=36$ and $38\le d\le43$, so the layer $T_7$ enters, where the theorem of Mordell and Ko no longer
+bounds it by multisets of vectors.  Lemma~\ref{lem:tradeoff} applies whenever the layers are bounded.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
 factors need prime ideals of large norm, which the units give: $2k+1$ and $k+1$ for the summand $\Z^k$, and $a+1$
 for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}), and $2n-1$ for odd norms and a root system $D_n$
 (Lemma~\ref{lem:Dn}).  Find such a bound in terms of the minimal
