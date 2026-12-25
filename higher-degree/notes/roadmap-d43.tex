@@ -48,7 +48,7 @@ basis units, so that every prime ideal has norm at least $d+1$, it shows that no
 degree $3\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
 universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.  For the other
 unimodular lattices, units coming from roots and from minimal vectors give lower bounds of the same kind,
-and no field of degree $3\le d\le24$ with principal codifferent admits a classical universal $\Z$-form.
+and no field of degree $3\le d\le25$ with principal codifferent admits a classical universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -99,9 +99,9 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices in low rank: for $3\le d\le24$ no field with principal
+the method also handles the other unimodular lattices in low rank: for $3\le d\le25$ no field with principal
 codifferent admits a classical universal $\Z$-form (Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17} and
-Theorems~\ref{thm:deg20} and~\ref{thm:deg24}).  Two
+Theorems~\ref{thm:deg20}, \ref{thm:deg24} and~\ref{thm:deg25}).  Two
 arguments make this uniform: lattices of large minimum are excluded through their theta series, since many
 squares of units in one layer force a large discriminant (Theorem~\ref{thm:largemin}), and lattices
 $\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorems~\ref{thm:deg14}, \ref{thm:rank18} and~\ref{thm:deg20}), the latter helped by prime ideals of small
@@ -755,7 +755,7 @@ $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
 With Proposition~\ref{prop:Zd8}, the theorem shows again that no field of degree $3\le d\le8$ with principal
 codifferent admits a classical universal $\Z$-form; for these degrees this is known for all forms and every
 field \cite{KY2}, \file{notes/degrees6-7.pdf}.  In degrees $d\ge9$ other lattices occur; they are treated below
-for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le24$ (Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20} and~\ref{thm:deg24}), and in general they are
+for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le25$ (Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20}, \ref{thm:deg24} and~\ref{thm:deg25}), and in general they are
 Problem~\ref{pr:Zd}.
 
 \emph{Other lattices.}  Every unimodular lattice is $\Z^k\perp L_0$ with $\min L_0\ge2$, and in rank at most
@@ -1297,6 +1297,44 @@ bounded by multisets of vectors, Siegel's identity fails at the lower bound $24.
 
 For the odd Leech lattice the residue degrees are essential.  Without them the identity fails only above
 $|\Delta_K|^{1/24}=170.5$, and with all prime ideals of norm at least $5$ above $26.1$.
+
+\medskip
+
+\emph{Degree $25$.}  Here $r_{25}=4$, as in degrees $18$ to $23$, so only the layers up to $T_4$ enter, and
+Theorem~\ref{thm:largemin} excludes every $L$ of minimum at least $3$.  The unimodular lattices of rank $25$ without
+vectors of norm $1$ number $368$, with $327$ root systems, and every one of them has roots \cite[Section~1,
+Table~1.2]{Ch}.  A search over random $2$-neighbours finds $368$ lattices with pairwise distinct invariants, as in
+degree $24$, and $327$ root systems, hence all of them: first neighbours of the lattices $\Z\perp L_{24}$ along uniformly
+random classes, then neighbours of the lattices found along sums of a few vectors of norm at most $3$, which keep more of
+the roots (\file{src/unimod25.gp}, \file{results/etype/unimod/rank25.txt}).  The theta series of such a lattice is
+determined by $N_2$.  Indeed its shadow has no vector of norm $\frac14$: twice such a vector would be a characteristic
+vector $w$ of norm $1$, and then $L=\Z w\perp w^\perp$.  This gives $N_3=3600+2N_2$, as the Gram matrices confirm; for
+the lattices found, $4\le N_2\le444$ and $N_2\equiv4\pmod8$.
+
+\begin{theorem}\label{thm:deg25}
+Let $K$ be a totally real field of degree $25$ with principal codifferent.  Then $K$ admits no classical universal
+$\Z$-form.
+\end{theorem}
+
+\begin{proof}
+Write $L=\Z^k\perp L_0$ with $\min L_0\ge2$; $L_0=0$ is Theorem~\ref{thm:classical}, and $\min L\ge3$ is
+Theorem~\ref{thm:largemin}.  For $k\ge2$ the programme of Theorem~\ref{thm:deg20} excludes $111$ of the $115$ pairs
+with $L_0$ having roots, and the box cover with Lemma~\ref{lem:poitou} excludes the other four, with between $5$ and $9$
+boxes.  For $\Z^2\perp\Lambda_{23}$ the cover with Lemma~\ref{lem:poitou} needs $17$ boxes.
+
+For $k=1$, $L_0$ is one of the $180$ lattices of rank $24$.  For the $178$ with roots we use the residue degrees of
+Lemma~\ref{lem:phi} on the roots (\file{results/etype/unimod/phi24\_2.txt}).  The programme excludes $137$ of them,
+and the box cover with Lemma~\ref{lem:poitou} excludes the other $41$, with between $3$ and $627$ boxes.  For
+$\Z\perp\Lambda_{24}$ and $\Z\perp O_{24}$, with $O_{24}$ the odd Leech lattice, the only units of norm at most $2$ are
+$\pm1$, and the cover with Lemma~\ref{lem:poitou} needs $533$ and $509$ boxes.
+
+For $k=0$ we have $m(K)=2$, and we run the programme of Theorem~\ref{thm:deg24} with the root-system bounds.  It
+excludes $267$ of the $368$ lattices.  With the residue degrees of Lemma~\ref{lem:phi}
+(\file{results/etype/unimod/phi25\_3.txt}) it excludes $95$ of the other $101$, and the box cover with
+Lemma~\ref{lem:poitou} excludes the last six, with root systems $2A_1$, $6A_1$, $10A_1$, $14A_1$, $2A_2$ and $A_2A_1^7$,
+with between $3$ and $59$ boxes (\file{src/degree25.py}, \file{src/z\_noroots.py}, \file{src/rank25.py},
+\file{results/etype/general/d25\_*.txt}).
+\end{proof}
 
 \section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
 
@@ -2187,17 +2225,17 @@ intend to attack them.
 \begin{problem}\label{pr:Zd}
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
-and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20} and~\ref{thm:deg24} settle classical forms for every $L$
-when $d\le24$.
-Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge25$,
+and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20}, \ref{thm:deg24} and~\ref{thm:deg25} settle classical forms
+for every $L$ when $d\le25$.
+Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge26$,
 is $L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$, and $L$ of minimum $2\le m\le r_d-2$; by the bound of
-Rains and Sloane, the latter means $m=2$ and $25\le d\le43$, $m=3$ and $26\le d\le43$, or $m=4$
+Rains and Sloane, the latter means $m=2$ and $26\le d\le43$, $m=3$ and $26\le d\le43$, or $m=4$
 and $d=30$ or $32\le d\le43$.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
 factors need prime ideals of large norm, which the units give: $2k+1$ and $k+1$ for the summand $\Z^k$, and $a+1$
 for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}), and $2n-1$ for odd norms and a root system $D_n$
 (Lemma~\ref{lem:Dn}).  Find such a bound in terms of the minimal
-vectors alone, or treat the root systems uniformly.  In degree $24$, Lemma~\ref{lem:poitou} with the residue
-degrees of Lemma~\ref{lem:phi} sufficed for each of the $180$ lattices of rank $24$, but in larger rank the lattices are
+vectors alone, or treat the root systems uniformly.  In degrees $24$ and $25$, Lemma~\ref{lem:poitou} with the residue
+degrees of Lemma~\ref{lem:phi} sufficed for each of the $180$ lattices of rank $24$ and the $368$ of rank $25$, but in larger rank the lattices are
 far more numerous \cite[Table~1.2]{Ch}, and a lattice-by-lattice treatment is no longer practical.  For $L_0$ of rank at most $18$ the lattices and their root
 systems are known, and the data of Theorems~\ref{thm:deg14} and~\ref{thm:rank18} are available.
 \end{problem}

@@ -523,7 +523,16 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   (8A₁, 12A₁, 16A₁, 24A₁ odd; 24A₁, 12A₂ Niemeier) by box covers (3–93 boxes); odd Leech (m = 3, T₃ and T₄ exact)
   with Lemma 6.12 on its vectors of norm ≤ 4 (residue degrees ≥ 4, 3, 2, 2, 2, 2 above 2, …, 13); Leech by Thm 6.7.
   **No field of degree 3 ≤ d ≤ 24 with principal codifferent admits a classical universal ℤ-form.**
-  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 25; lattice by lattice this is no longer practical.
+* **Degree 25** (Thm 6.18; `src/unimod25.gp`, `src/degree25.py`, `src/rank25.py`, `src/z_noroots.py`,
+  `results/etype/unimod/rank25.txt`, `phi24_2.txt`, `phi25_3.txt`, `results/etype/general/d25_*.txt`).  r₂₅ = 4, so
+  minimum ≥ 3 is Thm 6.7.  *Rank 25*: all 368 lattices without norm-1 vectors (327 root systems; Chenevier), found by
+  2-neighbours of ℤ ⊥ L₂₄ and then of found lattices along sums of a few short vectors (the last one, D₅A₁₉, needs
+  this); all have roots, and N₃ = 3600 + 2N₂ (the shadow has no vector of norm ¼).  *Results*: k ≥ 2: 111 of 115 in the
+  first pass, 4 by covers (5–9 boxes), ℤ² ⊥ O₂₃ 17 boxes; k = 1: 137 of 178 with roots, 41 by covers with Lemma 6.16
+  (3–627 boxes), ℤ ⊥ Leech 533 and ℤ ⊥ odd Leech 509 boxes; k = 0: 267 of 368, 95 more with Lemma 6.12, the last 6
+  (2A₁, 6A₁, 10A₁, 14A₁, 2A₂, A₂A₁⁷) by covers (3–59 boxes).
+  **No field of degree 3 ≤ d ≤ 25 with principal codifferent admits a classical universal ℤ-form.**
+  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 26 (1901 lattices of rank 26, 14493 of rank 27).
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it
