@@ -23,11 +23,11 @@ LMX = 6
 def L0counts(t):
     B = LM.theta_basis(18, LMX + 1); a = [1, -36, t]
     return [sum(a[j] * B[j][b] for j in range(3)) for b in range(LMX + 1)]
-def mcount(N, l):
-    """#S_l(L_0), min L_0 = 2: multisets of +-classes with norms (>= 2) summing to l."""
+def mcount(N, l, m=2):
+    """#S_l(L_0), min L_0 = m: multisets of +-classes with norms (>= m) summing to l."""
     tot = 0
     for P in G.parts(l):
-        if min(P) < 2: continue
+        if min(P) < m: continue
         c = 1
         for n, e in Counter(P).items(): c *= math.comb(N[n] // 2 + e - 1, e)
         tot += c
@@ -48,20 +48,27 @@ def hbar_m2(d, qo, qe, l, X, m=2):
         j += 1
     return sqrt(X) * best
 LOGD1 = None
-def excl18(N, D, qo, qe, d=18):
+def excl18(N, D, qo, qe, d=18, m=2):
+    """Siegel's identity for L = L_0 of minimum m = m(K) >= 2, r = r_d unknown layers: T_l = 0 for l < m, T_m and
+    T_{m+1} exact (N_l/2 unit squares), T_l for m+2 <= l <= 6 bounded by multisets of vectors (Mordell-Ko) with the
+    divisor factor; layers r < l <= 6 also give upper bounds.  For d <= 23 (r = 4, m = 2) this is the original form."""
     X = lambda l: (mpf(l) / d) ** d * D
     up = lambda v: Fr(int(ceil(v * (1 + mpf(10) ** -30))))
     def fac(l, n):
         if LOGD1 is None or n == 0: return mpf(1)
         return min(mpf(1), mpf(amgm.factor(d, l, LOGD1, n)[0]) + mpf(10) ** -12)
-    Rw = Z.rows(d); s = (-1) ** d; r = len(Rw[0]); assert r == 4
-    T = {l: mcount(N, l) for l in (4, 5, 6)}
-    U = [Fr(0), Fr(N[2] // 2), Fr(N[3] // 2), up(T[4] * fac(4, T[4]) * X(4) * hbar_m2(d, qo, qe, 4, X(4)))]
-    Ux = {n: up(T[n] * fac(n, T[n]) * X(n) * hbar_m2(d, qo, qe, n, X(n))) for n in (5, 6)}
-    keep = [1, 2, 3]
+    Rw = Z.rows(d); s = (-1) ** d; r = len(Rw[0]); assert r <= LMX
+    T = {l: mcount(N, l, m) for l in range(m + 2, LMX + 1)}
+    def layer(l):
+        if l < m: return Fr(0)
+        if l <= m + 1: return Fr(N[l] // 2)
+        return up(T[l] * fac(l, T[l]) * X(l) * hbar_m2(d, qo, qe, l, X(l), m))
+    U = [layer(j + 1) for j in range(r)]
+    Ux = {n: layer(n) for n in range(r + 1, LMX + 1)}
+    keep = [j for j in range(r) if j + 1 >= m]
     c = [s * Rw[0][j] * U[j] for j in keep]; A, b = [], []
-    for i in range(3):
-        e = [Fr(0)] * 3; e[i] = Fr(1); A.append(e); b.append(Fr(1))
+    for i in range(len(keep)):
+        e = [Fr(0)] * len(keep); e[i] = Fr(1); A.append(e); b.append(Fr(1))
     for n in range(r + 1, Z.LMAX + 1):
         A.append([-Rw[n][j] * U[j] for j in keep]); b.append(Fr(0))
         if n in Ux: A.append([Rw[n][j] * U[j] for j in keep]); b.append(Ux[n])

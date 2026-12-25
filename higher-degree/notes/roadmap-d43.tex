@@ -48,7 +48,7 @@ basis units, so that every prime ideal has norm at least $d+1$, it shows that no
 degree $3\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
 universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.  For the other
 unimodular lattices, units coming from roots and from minimal vectors give lower bounds of the same kind,
-and no field of degree $3\le d\le23$ with principal codifferent admits a classical universal $\Z$-form.
+and no field of degree $3\le d\le24$ with principal codifferent admits a classical universal $\Z$-form.
 \end{abstract}
 
 \maketitle
@@ -99,9 +99,9 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices in low rank: for $3\le d\le23$ no field with principal
+the method also handles the other unimodular lattices in low rank: for $3\le d\le24$ no field with principal
 codifferent admits a classical universal $\Z$-form (Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17} and
-Theorem~\ref{thm:deg20}).  Two
+Theorems~\ref{thm:deg20} and~\ref{thm:deg24}).  Two
 arguments make this uniform: lattices of large minimum are excluded through their theta series, since many
 squares of units in one layer force a large discriminant (Theorem~\ref{thm:largemin}), and lattices
 $\Z^k\perp L_0$ through the units given by the roots of $L_0$ (Theorems~\ref{thm:deg14}, \ref{thm:rank18} and~\ref{thm:deg20}), the latter helped by prime ideals of small
@@ -755,7 +755,7 @@ $60$-digit values of \file{src/pair\_bound.gp} to $15$ digits.
 With Proposition~\ref{prop:Zd8}, the theorem shows again that no field of degree $3\le d\le8$ with principal
 codifferent admits a classical universal $\Z$-form; for these degrees this is known for all forms and every
 field \cite{KY2}, \file{notes/degrees6-7.pdf}.  In degrees $d\ge9$ other lattices occur; they are treated below
-for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le23$ (Corollary~\ref{cor:deg17} and Theorem~\ref{thm:deg20}), and in general they are
+for $d\le13$ (Corollary~\ref{cor:lowdeg}) and $d\le24$ (Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20} and~\ref{thm:deg24}), and in general they are
 Problem~\ref{pr:Zd}.
 
 \emph{Other lattices.}  Every unimodular lattice is $\Z^k\perp L_0$ with $\min L_0\ge2$, and in rank at most
@@ -1223,6 +1223,80 @@ $\Z^{30}$ and $\Z^{33}$, sampled matrices $M$ with unit diagonal of size $\ell\i
 $\N(\nu)/(\ell/d)^d$ between $10^{-2.0}$ and $10^{-1.7}$ (\file{src/cyclo\_basis.gp}, \file{src/amgm\_slack.py},
 \file{results/etype/amgm\_slack.txt}).  This is a computation, not a bound, and the lemma captures only part
 of this loss.
+
+\medskip
+
+\emph{Degree $24$.}  Here $r_{24}=5$, so the programme needs the layers up to $T_5$, and the bound $|\Delta_K|^{1/d}\ge
+d/m(K)$ is too weak once $m(K)\ge2$.  We replace it by the explicit formula.
+
+\begin{lemma}\label{lem:poitou}
+Let $K$ be a totally real field of degree $n$, let $c>0$, and put $F(x)=f(x/c)/\cosh(x/2)$, where
+$f(x)=(1-|x|)\cos\pi x+\sin(\pi|x|)/\pi$ for $|x|\le1$ and $f(x)=0$ otherwise.  Then for every set $P$ of prime
+ideals of $K$
+\[
+  \log|\Delta_K|\ \ge\ n\Bigl(\gamma+\log8\pi+\frac\pi2-\int_0^\infty\frac{1-F(x)}2\Bigl(\frac1{\sinh(x/2)}+
+  \frac1{\cosh(x/2)}\Bigr)dx\Bigr)-\frac{16c}{\pi^2}+2\sum_{\p\in P}\sum_{j\ge1}\frac{\log\N\p}{\N\p^{j/2}}F(j\log\N\p).
+\]
+\end{lemma}
+
+\begin{proof}
+This is Weil's explicit formula for $\zeta_K$ in the form of Poitou \cite{Po}, see also \cite[Section~2]{Od}, for
+$r_1=n$ and $r_2=0$, with three groups of terms omitted.  The term of the poles is $-4\int_0^\infty F(x)\cosh(x/2)\,dx
+=-16c/\pi^2$.  The prime ideals outside $P$ contribute $\ge0$, since $F\ge0$.  The zeros contribute $\ge0$ with no
+hypothesis on their real parts: $f$ is twice the autocorrelation of $\cos(\pi t)$ on $|t|\le\frac12$, so $\hat f\ge0$,
+and $\cosh(ax)/\cosh(x/2)$ is positive definite for $|a|\le\frac12$ \cite{Po}.
+\end{proof}
+
+Without prime ideals the bound is $2.2226$, $3.6109$, $10.5693$ and $24.0662$ for $n=2$, $3$, $8$ and $24$, below the
+least root discriminants $2.2361$, $3.6593$ and $11.385$ of totally real fields of degrees $2$, $3$ and $8$.  For the
+fields $\Q(\sqrt5)$, $\Q(\zeta_7)^+$ and four fields of degrees $5$, $6$ and $8$, with their prime ideals of norm at most
+$17$, it stays below the root discriminant by a factor between $0.976$ and $0.9999$, and gives $0.63$ to $0.87$ times
+it for ten real cyclotomic fields of degree $24$ (\file{src/poitou.py}).  A prime ideal of small norm raises the bound much more than it raises the upper
+bound from Siegel's identity: two prime ideals of norm $2$ give $27.92$ and six give $37.72$ in degree $24$.  We use
+the lemma at the lower corner of each box of the cover, with the counts $k_q$ there.
+
+The unimodular lattices of rank $24$ without vectors of norm $1$ are the $24$ Niemeier lattices \cite[Chapter~16]{CS}
+and $156$ odd lattices \cite[Table~1.2]{Ch}.  In this rank the root system no longer determines the lattice: the odd
+ones have only $149$ root systems.  We separate them by an invariant: the root system together with the numbers of
+vectors $v$ of norm $3$ for each sorted tuple $(\#\{r\in R_i:\ r\cdot v=\pm1\})_i$ over the irreducible components
+$R_i$.  A search over $2$-neighbours finds $180$ lattices with pairwise distinct invariants, hence all of them:
+neighbours of $\Z^{24}$ first, then random $2$-neighbours of the even lattices found and of the two even
+neighbours of each odd one (\file{src/unimod24.gp}, \file{results/etype/unimod/rank24.txt}).  The theta series of such a
+lattice is determined by its parity and $N_2$: for an odd lattice the last free coefficient is fixed by the shadow, which
+has no vector of norm $0$ \cite[Chapter~7]{CS}, \cite{RS}.  In particular $N_3=4096$ for every odd one, as the Gram
+matrices confirm.
+
+\begin{theorem}\label{thm:deg24}
+Let $K$ be a totally real field of degree $24$ with principal codifferent.  Then $K$ admits no classical universal
+$\Z$-form.
+\end{theorem}
+
+\begin{proof}
+Write $L=\Z^k\perp L_0$ with $\min L_0\ge2$; $L_0=0$ is Theorem~\ref{thm:classical}.  For $k\ge1$ we run the programme of
+Theorem~\ref{thm:deg20} on the $67$ pairs with $k\ge2$ and the $48$ with $k=1$ for which $L_0$ has roots.  It excludes
+$64$ and $41$ of them, and the box cover excludes the remaining three with $k\ge2$ ($53$ boxes each) and six of the seven
+with $k=1$, with between $5$ and $1333$ boxes.  For $\Z\perp\Lambda_{23}$, with $\Lambda_{23}$ the shorter Leech lattice, the only units visible in $L$ are $\pm1$,
+and the cover rests on Lemma~\ref{lem:poitou}: $457$ boxes over the numbers of prime ideals of norm at most $17$.
+For the lattice of rank $23$ with root system $16A_1$ the cover with Lemma~\ref{lem:poitou} needs $487$ boxes
+(\file{results/etype/general/d24\_first.txt}, \file{d24\_covers.txt}, \file{d24\_Z\_O23.txt}, \file{d24\_16A1.txt}).
+
+For $k=0$ the Leech lattice has minimum $4$ and is Theorem~\ref{thm:largemin}.  For the other $178$ lattices with roots
+$m(K)=2$, and we run the programme of Theorem~\ref{thm:rank18}, now with $T_2$ and $T_3$ exact and $T_4$, $T_5$, $T_6$
+bounded by multisets of vectors, with the lower bound of Lemma~\ref{lem:poitou} and with the prime ideals allowed by the
+root system.  It excludes $140$ of them.  With the residue degrees of Lemma~\ref{lem:phi}
+(\file{results/etype/unimod/phi24\_3.txt}) it excludes $32$ of the other $38$, and the box cover with
+Lemma~\ref{lem:poitou} excludes the last six: the odd lattices with root systems $8A_1$, $12A_1$, $16A_1$ and $24A_1$, and
+the Niemeier lattices with root systems $24A_1$ and $12A_2$, with between $3$ and $93$ boxes (\file{results/etype/general/d24\_k0.txt},
+\file{src/rank24.py}).  The odd Leech lattice has $m(K)=3$, $N_3=4096$ and $N_4=98256$.  As in the proof of
+Theorem~\ref{thm:largemin}, $T_3$ and $T_4$ consist of $N_3/2$ and $N_4/2$ squares of units, and $T_2=\emptyset$.  By
+Lemma~\ref{lem:phi}, applied to its $51176$ pairs of vectors of norm at most $4$, the residue degrees of prime ideals
+above $2$, $3$, $5$, $7$, $11$ and $13$ are at least $4$, $3$, $2$, $2$, $2$ and $2$.  With these, and with $T_5$ and $T_6$
+bounded by multisets of vectors, Siegel's identity fails at the lower bound $24.066$ of Lemma~\ref{lem:poitou}
+(\file{results/etype/general/d24\_oddleech.txt}).
+\end{proof}
+
+For the odd Leech lattice the residue degrees are essential.  Without them the identity fails only above
+$|\Delta_K|^{1/24}=170.5$, and with all prime ideals of norm at least $5$ above $26.1$.
 
 \section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
 
@@ -2113,16 +2187,18 @@ intend to attack them.
 \begin{problem}\label{pr:Zd}
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
-and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorem~\ref{thm:deg20} settle classical forms for every $L$
-when $d\le23$.
-Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge24$,
+and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20} and~\ref{thm:deg24} settle classical forms for every $L$
+when $d\le24$.
+Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge25$,
 is $L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$, and $L$ of minimum $2\le m\le r_d-2$; by the bound of
-Rains and Sloane, the latter means $m=2$ and $24\le d\le43$, $m=3$ and $d=24$ or $26\le d\le43$, or $m=4$
+Rains and Sloane, the latter means $m=2$ and $25\le d\le43$, $m=3$ and $26\le d\le43$, or $m=4$
 and $d=30$ or $32\le d\le43$.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
 factors need prime ideals of large norm, which the units give: $2k+1$ and $k+1$ for the summand $\Z^k$, and $a+1$
 for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}), and $2n-1$ for odd norms and a root system $D_n$
 (Lemma~\ref{lem:Dn}).  Find such a bound in terms of the minimal
-vectors alone, or treat the root systems uniformly.  For $L_0$ of rank at most $18$ the lattices and their root
+vectors alone, or treat the root systems uniformly.  In degree $24$, Lemma~\ref{lem:poitou} with the residue
+degrees of Lemma~\ref{lem:phi} sufficed for each of the $180$ lattices of rank $24$, but in larger rank the lattices are
+far more numerous \cite[Table~1.2]{Ch}, and a lattice-by-lattice treatment is no longer practical.  For $L_0$ of rank at most $18$ the lattices and their root
 systems are known, and the data of Theorems~\ref{thm:deg14} and~\ref{thm:rank18} are available.
 \end{problem}
 
@@ -2229,9 +2305,17 @@ The LMFDB Collaboration, The L-functions and modular forms database, \url{https:
 L.~J. Mordell, The representation of a definite quadratic form as a sum of two others,
 Ann. of Math. 38 (1937), 751--757.
 
+\bibitem[Od]{Od}
+A.~M. Odlyzko, Bounds for discriminants and related estimates for class numbers, regulators and zeros of zeta
+functions: a survey of recent results, J. Th\'eor. Nombres Bordeaux 2 (1990), 119--141.
+
 \bibitem[Oh]{Oh}
 B.-K. Oh, Universal $\Z$-lattices of minimal rank, Proc. Amer. Math. Soc. 128 (2000),
 683--689.
+
+\bibitem[Po]{Po}
+G.~Poitou, Sur les petits discriminants, S\'eminaire Delange--Pisot--Poitou, Th\'eorie des nombres 18 (1976/77),
+exp.~6.
 
 \bibitem[RS]{RS}
 E.~M. Rains, N.~J.~A. Sloane, The shadow theory of modular and unimodular lattices,

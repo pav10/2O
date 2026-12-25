@@ -509,7 +509,21 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   falls to a one-parameter cover over the total gain G (fractional knapsack for the divisor factor of the small primes):
   14 intervals up to G_max = 28952, lower bound rising from 23 to 2377.  **No field of degree 3 ≤ d ≤ 23 with
   principal codifferent admits a classical universal ℤ-form.**
-  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 24, where layers above m + 1 need prime-norm bounds.
+* **Degree 24** (Lemma 6.16, Thm 6.17; `src/poitou.py`, `src/unimod24.gp`, `src/degree24.py`, `src/rank24.py`,
+  `src/z_o23.py`, `results/etype/unimod/rank24.txt`, `phi24_3.txt`, `results/etype/general/d24_*.txt`).  r₂₄ = 5.
+  *Explicit formula* (Lemma 6.16): Weil–Poitou with F(x) = f(x/c)/cosh(x/2), f(x) = (1−|x|)cos πx + sin π|x|/π, gives an
+  unconditional lower bound that rises with each prime ideal of small norm (24.07 with none, 27.92 with two of norm 2,
+  37.72 with six); below the root discriminant for ℚ(√5), ℚ(ζ₇)⁺ and four fields of degree 5–8 (ratio 0.976–0.9999).
+  Used at the lower corner of every box.  *Rank 24*: the 156 odd lattices without norm-1 vectors (Chenevier) and the
+  24 Niemeier lattices, found by 2-neighbours of the even lattices and of the even neighbours of the odd ones, and
+  separated by root system plus the histogram, over norm-3 vectors v, of the sorted per-component counts of roots with
+  r·v = ±1 (149 root systems only).  Odd ones have N₃ = 4096 (shadow).  *Results*: k ≥ 2: 64 of 67 in the first pass, 3
+  by box covers; k = 1: 41 of 48 with roots, 6 by box covers, 16A₁ by a cover with Lemma 6.16 (487 boxes), ℤ ⊥ O₂₃ (units ±1 only)
+  by Lemma 6.16 alone (457 boxes); k = 0, m = 2: 140 of 178 with root-system bounds, 32 more with Lemma 6.12, the last 6
+  (8A₁, 12A₁, 16A₁, 24A₁ odd; 24A₁, 12A₂ Niemeier) by box covers (3–93 boxes); odd Leech (m = 3, T₃ and T₄ exact)
+  with Lemma 6.12 on its vectors of norm ≤ 4 (residue degrees ≥ 4, 3, 2, 2, 2, 2 above 2, …, 13); Leech by Thm 6.7.
+  **No field of degree 3 ≤ d ≤ 24 with principal codifferent admits a classical universal ℤ-form.**
+  Open (Problem 9.1): minimum 2 ≤ m ≤ r_d − 2 and ℤ^k ⊥ L₀ for d ≥ 25; lattice by lattice this is no longer practical.
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it

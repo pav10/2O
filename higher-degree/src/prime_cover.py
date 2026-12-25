@@ -92,6 +92,7 @@ def lower_gain(K, l, d, gain, S=None):
     from scipy.optimize import minimize_scalar
     from mpmath import mpf as M, log as mlog, loggamma
     if S is None: S = K * l                     # total trace of the K points (Lemma 6.3 with mixed traces)
+    if K < 2: return 0.0                        # fewer than two points: no separation bound
     def Ls(p, exact=False):
         if exact:
             p_ = M(p); q = d * ((K - 1) / M(2) + p_) / l; K2 = M(K * (K - 1)) / 2
@@ -141,7 +142,7 @@ def run_case(d, m, k, R, N, base_low, fmin, q0, k0, K2pts, qodd=3, qeven=2, fixe
         ex = lambda t: G.excl(d, k, R, T, mp.e ** t, qodd, qeven)
         mod = G
     else:
-        R18.hbar_m2 = lambda d_, qo, qe, l, X, m=2: hbar_gen(seq, l, 2, False, X)
+        R18.hbar_m2 = lambda d_, qo, qe, l, X, m=2: hbar_gen(seq, l, m, False, X)
         ex = lambda t: R18.excl18(N, mp.e ** t, qodd, qeven, d)
         mod = R18
     # fast certificate (the window argument of Section 6 with a guessed end point D_1 = (r low)^d): without Lemma 6.3
@@ -235,6 +236,7 @@ def decide(ex, mod, t0, d, top=None):
             else: lo_ = mid
         if hi_ > th - 1e-6 * d: mod.LOGD1 = None; return False
         th = hi_
+LOWER_EXTRA = None   # optional lower bound for |Delta|^(1/d) from the counts lo (monotone), e.g. src/poitou.py
 def run_box(d, m, k, R, N, base_low, fmin, K2pts, lo, hi):
     """Upper bound at the top of the box, lower bound (Lemma 6.13) at its bottom.  Returns (lower, excluded?)."""
     seq = seq_box(d, fmin, lo, hi)
@@ -244,13 +246,14 @@ def run_box(d, m, k, R, N, base_low, fmin, K2pts, lo, hi):
         gm += kq * pgain(K2pts + 1, q, COLL.get(q, 0)) * math.log(q)
     low = max(base_low, lower_gain(K2pts, 2, d, gain))
     if m == 1: low = max(low, lower_gain(K2pts + 1, 2, d, gm, S=2 * K2pts + 1))
+    if LOWER_EXTRA is not None: low = max(low, LOWER_EXTRA(d, lo))
     if m == 1:
         G.hbar2 = lambda d_, qo, qe, l, X: hbar_gen(seq, l, 1, True, X)
         T = {l: G.Tcount(k, N, l) for l in range(3, 7)}
         ex = lambda t: G.excl(d, k, R, T, mp.e ** t, 3, 2); mod = G
     else:
-        R18.hbar_m2 = lambda d_, qo, qe, l, X, m=2: hbar_gen(seq, l, 2, False, X)
-        ex = lambda t: R18.excl18(N, mp.e ** t, 3, 2, d); mod = R18
+        R18.hbar_m2 = lambda d_, qo, qe, l, X, m=2: hbar_gen(seq, l, m, False, X)
+        ex = lambda t: R18.excl18(N, mp.e ** t, 3, 2, d, m=m); mod = R18
     t0 = d * math.log(low)
     for r in (1.02, 1.05, 1.1, 1.2, 1.4):
         t1 = qwin(t0 + d * math.log(r), d)

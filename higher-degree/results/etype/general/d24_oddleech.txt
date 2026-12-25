@@ -1,0 +1,2 @@
+odd Leech: 51176 vector pairs of norm <= 4, residue degrees >= {2: 4, 3: 3, 5: 2, 7: 2, 11: 2, 13: 2}
+d=24 k= 0 L_0=odd Leech (m = 3) N_3..6=[4096, 98256, 1130496, 8384512] lower 24.066: EXCLUDED

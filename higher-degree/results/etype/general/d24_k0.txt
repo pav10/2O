@@ -1,0 +1,189 @@
+# Degree 24, k = 0: L of rank 24 without vectors of norm 1 and with roots, m(K) = 2 (src/rank24.py).  First pass with the
+# root-system bounds alone, then with Lemma 6.12 (results/etype/unimod/phi24_3.txt) for the failures, then box covers
+# with Lemma 6.13 and the explicit formula (src/poitou.py).  The odd Leech lattice (m(K) = 3) is d24_oddleech.txt.
+d=24 k= 0 L_0=A7A6A5A2A1+                  N_2..4=[136, 4096, 94992] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A5A4A4A3+                  N_2..4=[112, 4096, 95568] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A4A4A4A2A2+                N_2..4=[96, 4096, 95952] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A4A4A3A3A1+                N_2..4=[96, 4096, 95952] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A3A3A2A2A2A2A1+            N_2..4=[80, 4096, 96336] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A4A3A3A2A2A1+              N_2..4=[88, 4096, 96144] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A4A4A3A2A1A1+              N_2..4=[104, 4096, 95760] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A6A4A3A1A1+                N_2..4=[120, 4096, 95376] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A9A5A3A1A1+                N_2..4=[160, 4096, 94416] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=A5A4A4A4A1A1A1+              N_2..4=[96, 4096, 95952] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A5A5A3A2+                  N_2..4=[120, 4096, 95376] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A5A3A3A2A2+                N_2..4=[96, 4096, 95952] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A5A3A3A3A1A1A1+            N_2..4=[96, 4096, 95952] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A8A4A4A3A3+                  N_2..4=[136, 4096, 94992] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A5A4A4A1A1+                N_2..4=[104, 4096, 95760] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A6A5A4A1+                  N_2..4=[136, 4096, 94992] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A8A6A5A2A1+                  N_2..4=[152, 4096, 94608] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A5A3A3A1A1A1A1A1A1+        N_2..4=[96, 4096, 95952] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A7A7A7+                      N_2..4=[168, 4096, 94224] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A4A2A2A2A2A2A2+            N_2..4=[80, 4096, 96336] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5A6A6A4+                    N_2..4=[144, 4096, 94800] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A11A11+                      N_2..4=[264, 4096, 91920] f=[4, 3, 2, 2] lower 26.175: EXCLUDED
+d=24 k= 0 L_0=D6A7A5A3A1+                  N_2..4=[160, 4096, 94416] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=D4A6A4A4A2+                  N_2..4=[112, 4096, 95568] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5A8A6A2+                    N_2..4=[160, 4096, 94416] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A3A3A3A2A2A2+              N_2..4=[96, 4096, 95952] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A7A5A3A1A1A1+              N_2..4=[128, 4096, 95184] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A5A4A3A2A1+                N_2..4=[112, 4096, 95568] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A5A5A5+                    N_2..4=[120, 4096, 95376] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A8A7A4A3+                    N_2..4=[160, 4096, 94416] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=E6D6A9A1+                    N_2..4=[224, 4096, 92880] f=[4, 3, 2, 2] lower 26.117: EXCLUDED
+d=24 k= 0 L_0=A8A8A3A3+                    N_2..4=[168, 4096, 94224] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4D4A7A7+                    N_2..4=[160, 4096, 94416] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5A6A4A4A2+                  N_2..4=[128, 4096, 95184] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A10A6A5A1+                   N_2..4=[184, 4096, 93840] f=[4, 3, 2, 2] lower 25.542: EXCLUDED
+d=24 k= 0 L_0=A8A5A5A3+                    N_2..4=[144, 4096, 94800] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A7A5A5A2A2+                  N_2..4=[128, 4096, 95184] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A7A5A4A4A1+                  N_2..4=[128, 4096, 95184] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A5A4A3A2A2+                N_2..4=[104, 4096, 95760] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A6A3A3A2A2+                N_2..4=[120, 4096, 95376] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D6A5A5A3A3+                  N_2..4=[144, 4096, 94800] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=D6D5A5A5+                    N_2..4=[160, 4096, 94416] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=D6D6D4D4A1A1A1A1+            N_2..4=[176, 4096, 94032] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=D5A4A4A4A2A2+                N_2..4=[112, 4096, 95568] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D6D4D4D4A1A1A1A1A1A1+        N_2..4=[144, 4096, 94800] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=D5A5A3A3A3A1A1A1+            N_2..4=[112, 4096, 95568] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A7A4A4A3A3+                  N_2..4=[120, 4096, 95376] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A23+                         N_2..4=[552, 4096, 85008] f=[5, 3, 2, 2] lower 30.618: EXCLUDED
+d=24 k= 0 L_0=D7D5A7A3+                    N_2..4=[192, 4096, 93648] f=[3, 3, 2, 2] lower 26.137: EXCLUDED
+d=24 k= 0 L_0=D4A7A7A1A1A1A1+              N_2..4=[144, 4096, 94800] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A5A3A3A3A1A1A1A1A1A1A1+      N_2..4=[80, 4096, 96336] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5D5A5A5A1A1+                N_2..4=[144, 4096, 94800] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D6A9A7A1+                    N_2..4=[208, 4096, 93264] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=E6A6A6A4+                    N_2..4=[176, 4096, 94032] f=[3, 2, 2, 2] lower 26.117: EXCLUDED
+d=24 k= 0 L_0=D6D6D6D4A1A1+                N_2..4=[208, 4096, 93264] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=A7A7A4A4+                    N_2..4=[152, 4096, 94608] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5D5A9A1A1A1+                N_2..4=[176, 4096, 94032] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=A7A3A3A3A3A1A1A1A1+          N_2..4=[112, 4096, 95568] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A9A8A5+                      N_2..4=[192, 4096, 93648] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=D5D5A5A5A1A1+#2              N_2..4=[144, 4096, 94800] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A5A5A3A3A1A1+              N_2..4=[112, 4096, 95568] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5A7A5A3A1A1A1+              N_2..4=[144, 4096, 94800] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5D4A7A3A3+                  N_2..4=[144, 4096, 94800] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4D4A5A5A1A1+                N_2..4=[112, 4096, 95568] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A5A5A3A3A1A1+#2            N_2..4=[112, 4096, 95568] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5D4A5A5A1A1+                N_2..4=[128, 4096, 95184] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D7A5A5A5A1+                  N_2..4=[176, 4096, 94032] f=[3, 3, 2, 2] lower 26.137: EXCLUDED
+d=24 k= 0 L_0=A9A6A5A2+                    N_2..4=[168, 4096, 94224] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=A12A11+                      N_2..4=[288, 4096, 91344] f=[4, 3, 2, 2] lower 26.744: EXCLUDED
+d=24 k= 0 L_0=A6A6A5A5+                    N_2..4=[144, 4096, 94800] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D5D5A3A3A3A3+                N_2..4=[128, 4096, 95184] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D7A9A5A1A1+                  N_2..4=[208, 4096, 93264] f=[4, 3, 2, 2] lower 26.137: EXCLUDED
+d=24 k= 0 L_0=E6E6D5D5+                    N_2..4=[224, 4096, 92880] f=[3, 2, 2, 2] lower 26.117: EXCLUDED
+d=24 k= 0 L_0=D6A5A5A3A3+#2                N_2..4=[144, 4096, 94800] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=D8D6D6A1A1A1A1+              N_2..4=[240, 4096, 92496] f=[3, 3, 2, 2] lower 27.216: EXCLUDED
+d=24 k= 0 L_0=A15A8+                       N_2..4=[312, 4096, 90768] f=[4, 3, 2, 2] lower 28.155: EXCLUDED
+d=24 k= 0 L_0=D6A7A7A1A1+                  N_2..4=[176, 4096, 94032] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=E6D5A5A5A1A1+                N_2..4=[176, 4096, 94032] f=[3, 2, 2, 2] lower 26.117: EXCLUDED
+d=24 k= 0 L_0=A8A8A7+                      N_2..4=[200, 4096, 93456] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A5A5A5A3A1+                N_2..4=[128, 4096, 95184] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D8A15+                       N_2..4=[352, 4096, 89808] f=[4, 3, 2, 2] lower 28.155: EXCLUDED
+d=24 k= 0 L_0=D6A11A5A1+                   N_2..4=[224, 4096, 92880] f=[4, 3, 2, 2] lower 26.175: EXCLUDED
+d=24 k= 0 L_0=E6D7A7A3+                    N_2..4=[224, 4096, 92880] f=[3, 3, 2, 2] lower 26.137: EXCLUDED
+d=24 k= 0 L_0=D5D4A3A3A3A3+                N_2..4=[112, 4096, 95568] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=E7A15A1+                     N_2..4=[368, 4096, 89424] f=[4, 3, 2, 2] lower 28.808: EXCLUDED
+d=24 k= 0 L_0=E7E7D8A1A1+                  N_2..4=[368, 4096, 89424] f=[3, 3, 2, 2] lower 28.808: EXCLUDED
+d=24 k= 0 L_0=A8A7A7+                      N_2..4=[184, 4096, 93840] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A12A7A4+                     N_2..4=[232, 4096, 92688] f=[4, 3, 2, 2] lower 26.744: EXCLUDED
+d=24 k= 0 L_0=D6A9A7A1+#2                  N_2..4=[208, 4096, 93264] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=E7D6D6D4A1+                  N_2..4=[272, 4096, 91728] f=[3, 3, 2, 2] lower 28.808: EXCLUDED
+d=24 k= 0 L_0=D6A9A5A3+                    N_2..4=[192, 4096, 93648] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=E6D4A7A3A3+                  N_2..4=[176, 4096, 94032] f=[3, 2, 2, 2] lower 26.117: EXCLUDED
+d=24 k= 0 L_0=D5D4A7A7+                    N_2..4=[176, 4096, 94032] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=E6A10A6+                     N_2..4=[224, 4096, 92880] f=[4, 3, 2, 2] lower 26.117: EXCLUDED
+d=24 k= 0 L_0=D8D8D4D4+                    N_2..4=[272, 4096, 91728] f=[3, 3, 2, 2] lower 27.216: EXCLUDED
+d=24 k= 0 L_0=E7A9A7+                      N_2..4=[272, 4096, 91728] f=[4, 3, 2, 2] lower 28.808: EXCLUDED
+d=24 k= 0 L_0=D7D5A11+                     N_2..4=[256, 4096, 92112] f=[4, 3, 2, 2] lower 26.175: EXCLUDED
+d=24 k= 0 L_0=D5D5A7A3A3+                  N_2..4=[160, 4096, 94416] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D9A11A3+                     N_2..4=[288, 4096, 91344] f=[4, 3, 2, 2] lower 28.110: EXCLUDED
+d=24 k= 0 L_0=A11A8A3+                     N_2..4=[216, 4096, 93072] f=[4, 3, 2, 2] lower 26.175: EXCLUDED
+d=24 k= 0 L_0=D8D4D4D4D4+                  N_2..4=[208, 4096, 93264] f=[3, 3, 2, 2] lower 27.216: EXCLUDED
+d=24 k= 0 L_0=E7D10D6A1+                   N_2..4=[368, 4096, 89424] f=[4, 3, 2, 2] lower 28.865: EXCLUDED
+d=24 k= 0 L_0=D5D4A11A3+                   N_2..4=[208, 4096, 93264] f=[4, 3, 2, 2] lower 26.175: EXCLUDED
+d=24 k= 0 L_0=D9A7A7+                      N_2..4=[256, 4096, 92112] f=[4, 3, 2, 2] lower 28.110: EXCLUDED
+d=24 k= 0 L_0=D8A7A7+                      N_2..4=[224, 4096, 92880] f=[3, 3, 2, 2] lower 27.216: EXCLUDED
+d=24 k= 0 L_0=A9A9A2A2+                    N_2..4=[192, 4096, 93648] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=D5D5D5D5+                    N_2..4=[160, 4096, 94416] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D6A13A3A1+                   N_2..4=[256, 4096, 92112] f=[4, 3, 2, 2] lower 27.258: EXCLUDED
+d=24 k= 0 L_0=A16A7+                       N_2..4=[328, 4096, 90384] f=[5, 3, 2, 2] lower 28.548: EXCLUDED
+d=24 k= 0 L_0=A5A5A5A5A1A1A1A1+            N_2..4=[128, 4096, 95184] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D10D6D6A1A1+                 N_2..4=[304, 4096, 90960] f=[4, 3, 2, 2] lower 28.865: EXCLUDED
+d=24 k= 0 L_0=D6D6D6D6+                    N_2..4=[240, 4096, 92496] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=D5D5A7A7+                    N_2..4=[192, 4096, 93648] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D8D8D8+                      N_2..4=[336, 4096, 90192] f=[3, 3, 2, 2] lower 27.216: EXCLUDED
+d=24 k= 0 L_0=D12D12+                      N_2..4=[528, 4096, 85584] f=[4, 3, 2, 2] lower 30.075: EXCLUDED
+d=24 k= 0 L_0=D16D8+                       N_2..4=[592, 4096, 84048] f=[4, 4, 3, 2] lower 31.754: EXCLUDED
+d=24 k= 0 L_0=D12D8D4+                     N_2..4=[400, 4096, 88656] f=[4, 3, 2, 2] lower 30.075: EXCLUDED
+d=24 k= 0 L_0=E8D8D8+                      N_2..4=[464, 4096, 87120] f=[4, 3, 2, 2] lower 31.625: EXCLUDED
+d=24 k= 0 L_0=D8D8D8+#2                    N_2..4=[336, 4096, 90192] f=[3, 3, 2, 2] lower 27.216: EXCLUDED
+d=24 k= 0 L_0=D5D5A7A7 (even)              N_2..4=[192, 0, 191952] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A5A5A5A5 (even)            N_2..4=[144, 0, 193104] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A6A6A6A6 (even)              N_2..4=[168, 0, 192528] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A3A3A3A3 (even)      N_2..4=[96, 0, 194256] f=[2, 2, 1, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A4A4A4A4A4 (even)          N_2..4=[120, 0, 193680] f=[3, 2, 1, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D6A9A9 (even)                N_2..4=[240, 0, 190800] f=[4, 3, 2, 2] lower 24.832: EXCLUDED
+d=24 k= 0 L_0=A8A8A8 (even)                N_2..4=[216, 0, 191376] f=[4, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=E6D7A11 (even)               N_2..4=[288, 0, 189648] f=[4, 3, 2, 2] lower 26.175: EXCLUDED
+d=24 k= 0 L_0=D8D8D8 (even)                N_2..4=[336, 0, 188496] f=[3, 3, 2, 2] lower 27.216: EXCLUDED
+d=24 k= 0 L_0=D4D4D4D4D4D4 (even)          N_2..4=[144, 0, 193104] f=[2, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D12D12 (even)                N_2..4=[528, 0, 183888] f=[4, 3, 2, 2] lower 30.075: EXCLUDED
+d=24 k= 0 L_0=A12A12 (even)                N_2..4=[312, 0, 189072] f=[4, 3, 2, 2] lower 26.744: EXCLUDED
+d=24 k= 0 L_0=D6D6D6D6 (even)              N_2..4=[240, 0, 190800] f=[3, 3, 2, 2] lower 24.800: EXCLUDED
+d=24 k= 0 L_0=E7E7D10 (even)               N_2..4=[432, 0, 186192] f=[4, 3, 2, 2] lower 28.865: EXCLUDED
+d=24 k= 0 L_0=D24 (even)                   N_2..4=[1104, 0, 170064] f=[5, 4, 3, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A24 (even)                   N_2..4=[600, 0, 182160] f=[5, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D9A15 (even)                 N_2..4=[384, 0, 187344] f=[4, 3, 2, 2] lower 28.155: EXCLUDED
+d=24 k= 0 L_0=E6E6E6E6 (even)              N_2..4=[288, 0, 189648] f=[3, 2, 2, 2] lower 26.117: EXCLUDED
+d=24 k= 0 L_0=E7A17 (even)                 N_2..4=[432, 0, 186192] f=[5, 3, 2, 2] lower 28.911: EXCLUDED
+d=24 k= 0 L_0=E8D16 (even)                 N_2..4=[720, 0, 179280] f=[4, 4, 3, 2] lower 31.754: EXCLUDED
+d=24 k= 0 L_0=E8E8E8 (even)                N_2..4=[720, 0, 179280] f=[4, 3, 2, 2] lower 31.625: EXCLUDED
+# with Lemma 6.12:
+d=24 k= 0 L_0=A4A4A3A3A3A3+                N_2..4=[88, 4096, 96144] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A2A2A2A2A1A1A1A1+        N_2..4=[56, 4096, 96912] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A1A1A1A1A1A1A1A1A1A1A1A1+ N_2..4=[48, 4096, 97104] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A2A2A2A2A1A1A1A1A1A1+      N_2..4=[48, 4096, 97104] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A4A3A3A2A2A1A1+            N_2..4=[80, 4096, 96336] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A3A2A2A2A2A1A1A1A1+        N_2..4=[64, 4096, 96720] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A2A2A2A2A1A1+          N_2..4=[64, 4096, 96720] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A2A2A1A1A1A1A1A1A1A1A1A1+    N_2..4=[32, 4096, 97488] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A3A3A3A2A2A1A1+            N_2..4=[72, 4096, 96528] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A2A2A2A2A1A1A1A1A1A1A1A1+    N_2..4=[40, 4096, 97296] f=[3, 2, 2, 1] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A4A2A2A2A2A1A1A1A1+        N_2..4=[72, 4096, 96528] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A2A2A2A2+            N_2..4=[72, 4096, 96528] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1+ N_2..4=[32, 4096, 97488] f=[2, 2, 2, 1] lower 24.066: upper 25.230
+d=24 k= 0 L_0=A4A4A3A3A3A1A1+              N_2..4=[80, 4096, 96336] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A4A4A3A3A3+                N_2..4=[96, 4096, 95952] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A2A2A1A1+            N_2..4=[64, 4096, 96720] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A3A3A3A3A1A1A1A1+          N_2..4=[80, 4096, 96336] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A3A3A1A1A1A1+        N_2..4=[80, 4096, 96336] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A4A4A3A2A2A1A1+            N_2..4=[88, 4096, 96144] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A2A2A2A2A2A2A2A2+            N_2..4=[48, 4096, 97104] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A2A2A2A2A2A2A1A1A1A1A1A1+    N_2..4=[48, 4096, 97104] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A4A4A4A1A1A1A1+            N_2..4=[88, 4096, 96144] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4A3A3A3A3A1A1A1A1+#2        N_2..4=[80, 4096, 96336] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A1A1A1A1A1A1A1A1+    N_2..4=[64, 4096, 96720] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1+    N_2..4=[24, 4096, 97680] f=[2, 2, 1, 1] lower 24.066: upper 28.618
+d=24 k= 0 L_0=A2A2A2A2A2A2A2A2A1A1A1A1+    N_2..4=[56, 4096, 96912] f=[3, 2, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4D4A3A3A3A3+                N_2..4=[96, 4096, 95952] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4D4D4D4A1A1A1A1A1A1A1A1+    N_2..4=[112, 4096, 95568] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A3A3+                N_2..4=[72, 4096, 96528] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A4A4A4A4A3A3+                N_2..4=[104, 4096, 95760] f=[4, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=D4D4D4D4D4D4+                N_2..4=[144, 4096, 94800] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A3A3A3A3+            N_2..4=[96, 4096, 95952] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1+            N_2..4=[16, 4096, 97872] f=[2, 2, 1, 1] lower 24.066: upper 28.119
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1+ N_2..4=[48, 4096, 97104] f=[2, 2, 2, 2] lower 24.066: upper 24.139
+d=24 k= 0 L_0=D4D4A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1+ N_2..4=[80, 4096, 96336] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A3A3A3A3A1A1A1A1A1A1A1A1+#2  N_2..4=[64, 4096, 96720] f=[3, 3, 2, 2] lower 24.066: EXCLUDED
+d=24 k= 0 L_0=A2A2A2A2A2A2A2A2A2A2A2A2 (even) N_2..4=[72, 0, 194832] f=[2, 1, 1, 1] lower 24.066: upper 34.029
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1 (even) N_2..4=[48, 0, 195408] f=[1, 1, 1, 1] lower 24.066: upper 136.038
+# box covers:
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1+ box cover (norms [4, 7, 8, 9, 11, 13, 16, 17]): 3 boxes, EXCLUDED
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1+    box cover (norms [4, 5, 7, 8, 9, 11, 13, 16, 17]): 13 boxes, EXCLUDED
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1+            box cover (norms [4, 5, 7, 8, 9, 11, 13, 16, 17]): 13 boxes, EXCLUDED
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1+ box cover (norms [4, 8, 9, 11, 13, 16, 17]): 3 boxes, EXCLUDED
+d=24 k= 0 L_0=A2A2A2A2A2A2A2A2A2A2A2A2 (even) box cover (norms [3, 4, 5, 7, 8, 9, 11, 13, 16, 17]): 7 boxes, EXCLUDED
+d=24 k= 0 L_0=A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1 (even) box cover (norms [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17]): 93 boxes, EXCLUDED
