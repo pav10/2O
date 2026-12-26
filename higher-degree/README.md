@@ -532,20 +532,21 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   (3–627 boxes), ℤ ⊥ Leech 533 and ℤ ⊥ odd Leech 509 boxes; k = 0: 267 of 368, 95 more with Lemma 6.12, the last 6
   (2A₁, 6A₁, 10A₁, 14A₁, 2A₂, A₂A₁⁷) by covers (3–59 boxes).
   **No field of degree 3 ≤ d ≤ 25 with principal codifferent admits a classical universal ℤ-form.**
-* **Classification-free criterion, degrees 14–29** (Lemmas 6.19, 6.20, Thm 6.21; `src/uniform.py`,
+* **Classification-free criterion, degrees 14–31** (Lemmas 6.19, 6.20, Thm 6.21; `src/uniform.py`,
   `results/etype/general/uniform_sweep.txt`).  *Trade-off*: with c fixed, a prime ideal of norm q adds g_q(c) to the
   lower bound of Lemma 6.16 and multiplies the divisor sums of Siegel's identity for [O_K] by at most q/(q−1); the
   ratio g_q/(2 log(q/(q−1))) is ≥ ρ ≈ 1.03–1.33 for all q < Q (Q = 64, 128, 256), so the small prime ideals can be moved
   to the lower bound, and a field exists only if V(B^d)(4π²)^d B^{−3d/2} · Q/(Q−1) · (B/P₀)^{d/(2ρ)} ≥ 1, with V the
   linear programme with divisor factor from the prime ideals of norm ≥ Q only.  *Theta series*: L₀ enters only through
   N_b, b ≤ 6, which are affine in a₂ (and s₀ = −2^{n−36}a₃, the number of characteristic vectors of norm n − 24, for
-  n ≥ 24); admissible = a₀ = 1, a₁ = −2n, N_b ≥ 0 even, shadow coefficients ≥ 0 integral, N₂ ≤ roots of a root system
-  with no D_r, r ≥ n − 2 (Lemma 6.20: such a component forces L₀ = D_n^+).  *Result*: every family (k, n, s₀, m) of
-  degrees 14–29 (625, besides ℤ^d) is excluded by one strip, criterion ≤ 0.917; ℤ^d is Thm 6.1.
-  **No field of degree 3 ≤ d ≤ 29 with principal codifferent admits a classical universal ℤ-form**; for d ≤ 25 this
-  reproves the classification-based theorems without lattice lists, residue degrees or covers.  Degrees 30, 31: all
-  k ≥ 1 and all minimum ≥ 3 excluded, and minimum 2 with N₂ < 1276, resp. < 1192 (root system with D_r, r ≥ 23, left).
-  Open (Problem 9.1): d ≥ 30.
+  n ≥ 24); admissible = a₀ = 1, a₁ = −2n, N_b ≥ 0 even, shadow coefficients ≥ 0 integral, N₂ ≤ R(n).  *Lemma 6.20*:
+  a component D_r (r ≥ 5) of L₀ has n − r ∈ {0, 8} or ≥ 12, with L₀ = D_n^+ if n = r and r even if n − r = 8 (the
+  complement N of D_r becomes unimodular of minimum ≥ 2 after adjoining the class glued to e₁); checked against all
+  known root systems of ranks 19–25.  *Result*: all 1928 families (k, n, s₀, m) of degrees 14–31 besides ℤ^d are
+  excluded by one strip each, criterion ≤ 0.912; ℤ^d is Thm 6.1.
+  **No field of degree 3 ≤ d ≤ 31 with principal codifferent admits a classical universal ℤ-form**; for d ≤ 25 this
+  reproves the classification-based theorems without lattice lists, residue degrees or covers.
+  Open (Problem 9.1): d ≥ 32 (a third free theta coefficient; T₇ enters for d = 36 and 38–43).
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it

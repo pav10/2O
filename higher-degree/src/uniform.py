@@ -10,7 +10,8 @@
 #    and B >= P_0 is a lower bound for |Delta|^(1/d) that holds for every set of small prime ideals.
 #  * Admissible theta series (before Theorem 6.21): a_0 = 1, a_1 = -2n, N_b >= 0 even, shadow coefficients >= 0 integral
 #    (theta_S = sum_j a_j (-1/16)^j theta_2^(n-8j) (theta_3 theta_4)^(4j)), and N_2 at most the number of roots of a root
-#    system of rank <= n with no component D_r, r >= n - 2 (Lemma 6.20); D_n^+ (n = 0 mod 4) separately.
+#    system of rank <= n whose components D_r satisfy Lemma 6.20 (n - r = 8 with r even, or >= 12); D_n^+
+#    (n = 0 mod 4) separately.
 #  * The counts N_b are affine in the free coefficients, and V is nondecreasing in them, so a family is cut into
 #    segments in N_2 (strips) and the criterion is checked at the componentwise maximum (and the lower bound at the
 #    minimum) of the counts over each strip.
@@ -137,13 +138,18 @@ def _theta_lin(n, top, S):
     s = [(sum(fix[j] * C[j][i] for j in range(min(2, J + 1))), [C[j][i] for j in range(2, J + 1)]) for i in range(S)]
     return N, s
 def ev(f, a): return f[0] + sum(x * y for x, y in zip(f[1], a))
+def dallowed(n, r):
+    """Lemma 6.20: a component D_r, r >= 5, of the root system of L_0 (rank n, minimum >= 2) has n - r = 0 (and then
+    L_0 = D_n^+, treated separately), n - r = 8 with r even, or n - r >= 12"""
+    s = n - r
+    return r == 4 or s >= 12 or (s == 8 and r % 2 == 0)
 def rmax(n):
-    """the largest number of roots of a root system of rank <= n with simply laced components and no component D_r with
-    r >= n - 2 (Lemma 6.20: such a component forces L_0 = D_n^+, which is treated separately)"""
+    """the largest number of roots of a root system of rank <= n with simply laced components whose components D_r
+    satisfy Lemma 6.20 (D_n^+ is treated separately)"""
     comp = {}
     for r in range(1, n + 1):
         v = [r * (r + 1)]
-        if 4 <= r <= n - 3: v.append(2 * r * (r - 1))
+        if r >= 4 and dallowed(n, r): v.append(2 * r * (r - 1))
         v.append({6: 72, 7: 126, 8: 240}.get(r, 0))
         comp[r] = max(v)
     best = [0] * (n + 1)
