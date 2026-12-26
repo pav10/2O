@@ -14,6 +14,7 @@ import numpy as np
 import os
 import amgm
 import classes as mod2cls
+import profile63
 from scipy.special import roots_genlaguerre
 from mpmath import mp, mpf, log, sqrt, ceil, pi as mpi
 mp.dps = 60
@@ -120,6 +121,13 @@ def U(mode, d, l, D, seq):          # upper bound for a_l / zeta_K(2), l >= 2: #
             key = (d, l, round(AMGM_LOGD, 9), int(N))           # Lemma 6.3 within residue classes mod 2 (src/classes.py)
             if key not in _CLSF: _CLSF[key] = mod2cls.factor(d, l, AMGM_LOGD, int(N))
             f = min(f, _CLSF[key])
+        if PROFILE and mode == 2 and l >= 3:
+            m = -(-int(N) // 2 ** d)                            # T_l meets at most 2^d cosets of 2 O^vee
+            if m <= PROFILE_MMAX:
+                key = ('prof', d, l, round(AMGM_LOGD, 9), int(N))
+                if key not in _CLSF:
+                    _CLSF[key] = profile63.coset_total(int(N), 2 ** d, d, l, AMGM_LOGD - d * math.log(2), 4 * m) / int(N)
+                f = min(f, _CLSF[key])
         if f < 1: N = Fr(N) * Fr(f + 1e-12).limit_denominator(10 ** 15) + Fr(1, 10 ** 15)
     return exact + Fr(int(ceil(mpf(N.numerator if isinstance(N, Fr) else N) / (N.denominator if isinstance(N, Fr) else 1)
                        * X * H * (1 + mpf(10) ** -40))))
@@ -157,6 +165,8 @@ EXACT_T2 = False   # Lemma 6.4: exact divisor terms for the known elements of T_
 AMGM_LOGD = None   # log of an upper bound for |Delta|: use the near-maximal-norm count of src/amgm.py (Lemma 6.3)
 CLASSES2 = os.environ.get('CLASSES2') == '1'   # mode 2: also use mod-2 residue classes in Lemma 6.3 (src/classes.py)
 _CLSF = {}
+PROFILE = os.environ.get('PROFILE') == '1'   # Lemma 6.3 as a log-sum bound on each coset (src/profile63.py)
+PROFILE_MMAX = 3000
 CLASS = False      # True: Siegel's identity for the class [O_K] (etype-zeta, Prop. 2.1) with the factor hclass_bar
 def value(mode, d, D, seq, use_lp):
     """Upper bound for (-1)^d a_0 / zeta_K(2) = |Delta|^{3/2}/(4 pi^2)^d over all admissible coefficient vectors."""

@@ -45,7 +45,9 @@ def factor(d, l, logD, N, dist=None, thetas=None):
     for th in thetas:
         kg = kst(d, l, logD, th); kc = kst(d, l, logD - d * math.log(2), th)
         c = N if kg is None else min(N, kg - 1)
-        if kc is not None: c = min(c, sum(m * min(n, kc - 1) for n, m in dist.items()))
+        if kc is not None:
+            c = min(c, sum(m * min(n, kc - 1) for n, m in dist.items()))
+            c = min(c, 2 ** d * (kc - 1))     # T_l lies in the 2^d cosets of 2 O^vee in O^vee
         caps.append(c)
     for j in range(len(caps) - 2, -1, -1): caps[j] = min(caps[j], caps[j + 1])
     tot, used, prev = 0, 0, 1.0
