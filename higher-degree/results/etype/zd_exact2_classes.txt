@@ -1,0 +1,7 @@
+# Class [O_K] identity with Lemmas 4.2(4), 6.2 and 6.3 (near-maximal norms, src/amgm.py), with mod-2 residue classes for all forms (src/classes.py, CLASSES2=1).
+# EXCLUDED: the programme fails on [rho_d^d, oo).  Otherwise the final upper bound for |Delta|^{1/d}.
+#  d    rho_d | classical | all forms
+ 27   42.352 |  EXCLUDED |  EXCLUDED |
+ 28   44.033 |  EXCLUDED |  EXCLUDED |
+ 29   45.716 |  EXCLUDED |  EXCLUDED |
+ 30   47.401 |  EXCLUDED |  EXCLUDED |
