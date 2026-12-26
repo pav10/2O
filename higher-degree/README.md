@@ -457,7 +457,7 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   bounds within 1.33 of ρ_d for 6 ≤ d ≤ 30.  Consistency: Q(√5) (classical x²+y²+z²) survives at d = 2;
   Q(ζ₇)⁺ is excluded for classical forms, and indeed 3 of its 15 elements of T₂ need half-integral matrices
   (`src/zeta7_T2.gp`, `results/etype/zeta7_T2.txt`), so it has no classical universal form; for all forms it
-  survives (3.71 > 3.659).  Other lattices L ≇ ℤ^d: see the next two bullets (Problem 9.1).
+  survives (3.71 > 3.659).  Other lattices L ≇ ℤ^d: see the bullets on Thms 6.21 and 6.23 (Problem 9.1).
 * **Other lattices, principal case** (Prop. 6.5, Cor. 6.6; `src/zk_lattice.py`, `results/etype/zk_lattice*.txt`):
   L = ℤ^k ⊥ L₀ with min L₀ ≥ 2.  By Kitaoka's E-type property, norm-2 tensors with an L₀ part are pure root ⊗ n,
   and the root elements are units (Lemma 8.2), so T₂ is almost exact; T₃ (classical) is ℤ^k-part, unit ⊗ root
@@ -546,7 +546,17 @@ Lemma 2.3; that inequality is false (in Q(√5), σ(11O) = 144 > 133 = σ(121)),
   excluded by one strip each, criterion ≤ 0.912; ℤ^d is Thm 6.1.
   **No field of degree 3 ≤ d ≤ 31 with principal codifferent admits a classical universal ℤ-form**; for d ≤ 25 this
   reproves the classification-based theorems without lattice lists, residue degrees or covers.
-  Open (Problem 9.1): d ≥ 32 (a third free theta coefficient; T₇ enters for d = 36 and 38–43).
+* **Degrees 32–43: the principal classical case is complete** (Lemma 6.22, Thm 6.23, Cor 6.24; `src/uniform.py` mode
+  `poly`, `results/etype/general/uniform_sweep_32_43.txt`).  *Lemma 6.22*: for ℓ ≤ 8 every integral M ∈ S_ℓ(L) is a sum
+  of squares, except, for ℓ = 8, one matrix per orthogonal summand E₈ (AM–GM on Tr(NH) with det N·det H ≤ (ℓ/r)^r,
+  Mordell–Ko for r ≤ 5, unimodular lattices of rank ≤ 8, det-2 lattices glued to A₁); so T₇, T₈ are bounded by multisets
+  (+ ≤ 5 for T₈), contrary to the earlier belief that T₇ was out of reach.  *Polytope*: with 3–4 free theta coefficients,
+  the region N_b ≥ 0 (b ≤ 14), 14 shadow coefficients ≥ 0, N₂ ≤ R(n) is cut into strips in N₂, and the extreme N_b, b ≤ 8,
+  are LPs (HiGHS) certified exactly by rational dual vectors (Farkas vectors for empty strips); E₈⁴, D₁₆⁺², E₈⁵, D₂₀⁺²,
+  E₈²D₂₄⁺ etc. lie inside.  The Lemma 6.3 factors at the iterated upper bound for |Δ| are needed only for k = 0, m = 2,
+  d = 40–43.  *Result*: 390 families and 84 cases D_n⁺, all excluded, criterion ≤ 0.866 (two strips for d = 42, 43,
+  k = 0, one otherwise).  **No field of degree 3 ≤ d ≤ 43 with principal codifferent admits a classical universal
+  ℤ-form.**  Open (Problem 9.1): non-classical forms with L ≇ ℤ^d (M only half-integral; T_ℓ bounded through Φ₈).
 * **Lemma 6.3 in the non-principal case** (`src/zd_nonprincipal.py`, modes `amgm`, `condamgm`): the near-maximal-norm
   factor applies to the main and cross terms of Prop. 8.12 (any field).  With η(K) ≥ 2 the gain is about 1%
   (d = 9, E = 2: 49.5 → 48.9; `results/etype/zd_nonprincipal_amgm.txt`).  Under condition (N) over 𝔤 (E = 1) it

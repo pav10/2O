@@ -48,9 +48,10 @@ basis units, so that every prime ideal has norm at least $d+1$, it shows that no
 degree $3\le d\le43$ with principal codifferent and twisted trace form $\Z^d$ admits a classical
 universal $\Z$-form, and none of degree $31\le d\le43$ admits any universal $\Z$-form.  For the other
 unimodular lattices, units coming from roots and from minimal vectors give lower bounds of the same kind,
-and no field of degree $3\le d\le31$ with principal codifferent admits a classical universal $\Z$-form.  For
-$14\le d\le31$ the proof uses only the theta series of the lattice: a prime ideal of small norm raises the
+and no field of degree $3\le d\le43$ with principal codifferent admits a classical universal $\Z$-form.  For
+$14\le d\le43$ the proof uses only the theta series of the lattice: a prime ideal of small norm raises the
 unconditional lower bound from the explicit formula more than it raises the upper bound from Siegel's formula.
+From degree $32$ on, the theta series are handled by linear programmes with exact certificates.
 \end{abstract}
 
 \maketitle
@@ -101,10 +102,9 @@ The programme has four parts.
   every universal $\Z$-form (Corollary~\ref{cor:collision}).
 \end{enumerate}
 Parts (A) and (B) are proved here, and part (C) with the help of exact computations.  In the principal case
-the method also handles the other unimodular lattices: for $3\le d\le31$ no field with principal
-codifferent admits a classical universal $\Z$-form (Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17} and
-Theorems~\ref{thm:deg20}, \ref{thm:deg24}, \ref{thm:deg25} and~\ref{thm:uniform}).  For $14\le d\le31$
-Theorem~\ref{thm:uniform} needs no list of lattices: the prime ideals of small norm only raise the lower bound of
+the method also handles the other unimodular lattices: for $3\le d\le43$ no field with principal
+codifferent admits a classical universal $\Z$-form (Corollary~\ref{cor:principal43}).  For $14\le d\le43$
+Theorems~\ref{thm:uniform} and~\ref{thm:uniform43} need no list of lattices: the prime ideals of small norm only raise the lower bound of
 the explicit formula faster than the upper bound (Lemma~\ref{lem:tradeoff}), so the theta series of $L$ decides.  Two
 arguments make this uniform: lattices of large minimum are excluded through their theta series, since many
 squares of units in one layer force a large discriminant (Theorem~\ref{thm:largemin}), and lattices
@@ -1491,6 +1491,94 @@ criterion fails for the theta series with $N_2\ge1276$, respectively $N_2\ge1192
 $D_r$ with $r\ge23$.  With it $R(30)=1164$ and $R(31)=992$, attained by $D_{22}E_8$ and $A_{31}$, and every family is
 excluded.
 
+\medskip
+
+\emph{Degrees $32$ to $43$.}  Two things change from degree $32$ on.  The layers $T_7$ and $T_8$ enter, since $r_d=7$
+for $d=36$, $38\le d\le41$ and $d=43$, and $r_{42}=8$.  And the theta series of a lattice of rank $n\ge32$ has
+$\lfloor n/8\rfloor-1\ge3$ free coefficients, too many to enumerate.  The first change costs almost nothing.
+
+\begin{lemma}\label{lem:T78}
+Let $L$ be a unimodular lattice of rank $d$ with Gram matrix $G$, and let $M\in\mathcal S_\ell(L)$ be integral, with
+$\ell\le8$.  Then $M=\sum_iz_iz_i^t$ with $z_i\in\Z^d$ and $\sum_iz_i^tGz_i=\ell$, unless $\ell=8$ and
+$M=P^t(PGP^t)^{-1}P$ for an integral $8\times d$ matrix $P$ whose rows are the coordinates of a basis of an orthogonal
+summand of $L$ isometric to $E_8$.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be the rank of $M$, and write $M=P^tNP$ with $N$ integral and positive definite and $P$ an integral $r\times d$
+matrix whose rows span a primitive sublattice of $\Z^d$.  Then $H=PGP^t$ is the Gram matrix of $r$ independent vectors
+of $L$, and $\ell=\Tr(MG)=\Tr(NH)\ge r(\det N\det H)^{1/r}$ by the inequality of arithmetic and geometric means.  If
+$N=U^tU$ with $U$ integral, the rows of $UP$ are the required $z_i$.  This holds if $r\le5$ \cite{Ko,Mo}.  So suppose
+that $N$ is not a sum of squares; then $6\le r\le\ell\le8$.  Let $\Lambda$ be the lattice with Gram matrix $N$.  A
+unimodular lattice of rank at most $7$ is $\Z^r$, and one of rank $8$ is $\Z^8$ or $E_8$ \cite[Chapter~16]{CS}.
+
+First, $H\not\cong\Z^r$.  Otherwise a change of basis gives $H=I$, and $\Tr(NH)$ is the sum of the norms of a basis of
+$\Lambda$.  Write $\Lambda=\Z^a\perp\Lambda_0$ with $\min\Lambda_0\ge2$.  Since $\Lambda$ is not a sum of squares,
+neither is $\Lambda_0$, so $\Lambda_0$ has rank at least $6$, and at least that many basis vectors have a nonzero
+projection to $\Lambda_0$ and hence norm at least $2$.  So $\Tr(NH)\ge r+6>\ell$.
+
+Second, if $\det N=2$, then $\Lambda\cong E_7$.  Indeed, $\Lambda^*/\Lambda$ has order $2$, and its generator $g$ has
+$g\cdot g\equiv\frac12\pmod1$ since the discriminant form is nondegenerate.  For $u$ with $u\cdot u=2$ the lattice
+$\Lambda\perp\Z u+\Z(g+\frac u2)$ is integral and unimodular of rank $r+1$, and $\Lambda$ is the orthogonal complement
+of $u$ in it.  In $\Z^{r+1}$ this complement is $\Z^{r-1}\perp\langle2\rangle$, a sum of squares, and in $E_8$ it is
+$E_7$.
+
+If $r\le7$, then $\det H\ge2$ by the first step, so $\det N\le(\ell/r)^r/2\le(8/6)^6/2<3$.  As $N\not\cong\Z^r$, the
+second step gives $N\cong E_7$, so $r=7$ and $\det H\le(8/7)^7/2<2$, a contradiction.  Hence $r=\ell=8$ and
+$\det N=\det H=1$, so $H\cong E_8$ by the first step and $N\cong E_8$.  Equality holds in the inequality of arithmetic
+and geometric means, so $N^{1/2}HN^{1/2}=I$ and $N=H^{-1}$.  The rows of $P$ span a sublattice of $L$ isometric to
+$E_8$, which is unimodular and therefore an orthogonal summand.
+\end{proof}
+
+So the layers $T_7$ and $T_8$ are bounded by multisets of vectors as in Theorems~\ref{thm:deg14}
+and~\ref{thm:rank18}, with one more element of $T_8$ for each orthogonal summand $E_8$ of $L$.  The roots of such a
+summand form a component of the root system of $L$, so there are at most $\lfloor d/8\rfloor\le5$ of them.  We define
+$V_{L,Q}$ with the layers $\ell\le8$, and Lemma~\ref{lem:tradeoff} holds with the same proof.  We also use the factors
+$\phi_\ell$ of Section~\ref{sec:numbers}.  If the left side of Lemma~\ref{lem:tradeoff} has a value $v\ge1$, its proof
+gives $t^\eta\le v$ with $\eta=\frac12-\frac1{2\rho}-\varepsilon>0$, so $|\Delta_K|\le D_1=B^dv^{1/\eta}$.  Multiplying
+$C_\ell$ by the factor $\phi_\ell$ for $|\Delta_K|\le D_1$, which does not depend on $D$, keeps the proof valid on
+$[B^d,D_1]$, and we iterate while the bound decreases.
+
+For $n\ge32$ we replace the enumeration of admissible theta series by linear programming.  The numbers $N_b$ and the
+coefficients of $\theta_S$ are affine in $(a_2,\dots,a_J)$, $J=\lfloor n/8\rfloor$.  Let the \emph{admissible
+polytope} $\Pi_n\subset\R^{J-1}$ be cut out by $N_b\ge0$ for $2\le b\le14$, by the nonnegativity of the coefficients of
+$q^{n/4-2J+i}$ in $\theta_S$ for $0\le i\le13$, and by $N_2\le R(n)$.  By \cite[Chapter~7]{CS}, \cite{RS} and
+Lemma~\ref{lem:Dcomp}, it contains the coefficients of the theta series of every unimodular lattice of rank $n$ and
+minimum at least $2$ other than $D_n^+$.  As a check, it contains those of $E_8^4$, $D_{16}^{+2}$, $D_{12}^{+3}$,
+$E_8D_{28}^+$, $D_{12}^+D_{24}^+$, $E_8^5$, $D_{20}^{+2}$ and $E_8^2D_{24}^+$.  On a strip $\lambda\le N_2\le\mu$, and on
+the sets $\{N_2=0,\ N_3\ge2\}$ and $\{N_2=N_3=0\}$ for minimum $3$ and $4$, the largest and least values of $N_b$,
+$b\le8$, are linear programmes in at most $4$ variables.  We solve them in floating point and certify each value
+exactly.  A vector $y\ge0$ with $A^ty=c$ gives $c\cdot a\le y\cdot b$ on $\{a:Aa\le b\}$, and we recompute $y$ in
+rational arithmetic on the support that the solver proposes.  An empty region is certified by a vector $y\ge0$ with
+$A^ty=0$ and $y\cdot b<0$.
+
+\begin{theorem}\label{thm:uniform43}
+Let $K$ be a totally real field of degree $32\le d\le43$ with principal codifferent.  Then $K$ admits no classical
+universal $\Z$-form.
+\end{theorem}
+
+\begin{proof}
+If $L\cong\Z^d$ this is Theorem~\ref{thm:classical}.  Otherwise $L=\Z^k\perp L_0$ with $L_0\ne0$ of rank $n\ge8$, and
+either $L_0\cong D_n^+$ or the theta series of $L_0$ lies in $\Pi_n$ (for $n<16$, it is admissible).  We split the
+cases into families by $k$, $n$ and, for $k=0$, by $m=\min L\le4$ \cite{RS}.  For each family we apply
+Lemma~\ref{lem:tradeoff} with the layers $\ell\le8$, the factors $\phi_\ell$, $Q=256$ and $c$ as above, so that
+$\rho\ge1.32$, and with $B$ as in the proof of Theorem~\ref{thm:uniform}, using the largest values of $N_b$ on
+a strip in $V_{L,Q}$ and the least in $B$.  Each of the $390$ families is excluded on a single strip, except the
+families $k=0$, $m=2$ for $d\in\{42,43\}$, which need two, and each of the $84$ cases $L_0\cong D_n^+$ is excluded
+directly.  The largest value of the criterion is $0.866$ (\file{src/uniform.py},
+\file{results/etype/general/uniform\_sweep\_32\_43.txt}).
+\end{proof}
+
+The factors $\phi_\ell$ matter only for $k=0$, $m=2$ and $40\le d\le43$: on the whole family the criterion is
+$1.46$, $1.25$, $3.40$ and $3.15$ without them.  The layers $T_7$ and $T_8$ also help when $r_d\le6$: they bound the coefficients
+beyond $r_d$ in the linear programme.  With Corollaries~\ref{cor:lowdeg} and~\ref{cor:deg17} and
+Theorems~\ref{thm:deg20}, \ref{thm:deg24}, \ref{thm:deg25} and~\ref{thm:uniform}, this settles classical forms in the
+principal case.
+
+\begin{corollary}\label{cor:principal43}
+No totally real field of degree $3\le d\le43$ with principal codifferent admits a classical universal $\Z$-form.
+\end{corollary}
+
 \section{An exact test in degrees with \texorpdfstring{$r_d=2$}{r\_d = 2}}\label{sec:T2}
 
 In this section we will show that Siegel's identity decides, field by field, whether the layer $T_2$ is
@@ -2380,20 +2468,13 @@ intend to attack them.
 \begin{problem}\label{pr:Zd}
 In the principal case, the twisted trace lattice $L$ of Theorem~\textup{\ref{thm:principal}} is $\Z^d$
 for $d\le8$ (Proposition~\ref{prop:Zd8}), but $\Z^k\perp E_8$ occurs among abelian fields of degrees $9$
-and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:deg17} and Theorems~\ref{thm:deg20}, \ref{thm:deg24}, \ref{thm:deg25}
-and~\ref{thm:uniform} settle classical forms for every $L$ when $d\le31$.
-Theorem~\ref{thm:largemin} excludes every $L$ of minimum $m\ge r_d-1$, for $14\le d\le43$.  What remains, for $d\ge32$,
-is $L=\Z^k\perp L_0$ with $k\ge1$ and $L_0\ne0$, and $L$ of minimum $2\le m\le r_d-2$; by the bound of
-Rains and Sloane, the latter means $2\le m\le4$.  From $d=32$ on, the theta series of $L_0$ has a third free
-coefficient, and $r_d\ge7$ for $d=36$ and $38\le d\le43$, so the layer $T_7$ enters, where the theorem of Mordell and Ko no longer
-bounds it by multisets of vectors.  Lemma~\ref{lem:tradeoff} applies whenever the layers are bounded.  In both cases the layers $T_\ell$ with $\ell\ge m+2$ are not exact, and their divisor
-factors need prime ideals of large norm, which the units give: $2k+1$ and $k+1$ for the summand $\Z^k$, and $a+1$
-for a root system $A_a$ (Proposition~\ref{prop:otherL}\ref{it:oL4}), and $2n-1$ for odd norms and a root system $D_n$
-(Lemma~\ref{lem:Dn}).  Find such a bound in terms of the minimal
-vectors alone, or treat the root systems uniformly.  In degrees $24$ and $25$, Lemma~\ref{lem:poitou} with the residue
-degrees of Lemma~\ref{lem:phi} sufficed for each of the $180$ lattices of rank $24$ and the $368$ of rank $25$, but in larger rank the lattices are
-far more numerous \cite[Table~1.2]{Ch}, and a lattice-by-lattice treatment is no longer practical.  For $L_0$ of rank at most $18$ the lattices and their root
-systems are known, and the data of Theorems~\ref{thm:deg14} and~\ref{thm:rank18} are available.
+and $10$ (Section~\ref{sec:T2}).  Corollary~\ref{cor:principal43} settles classical forms for every $L$ when
+$d\le43$.  Extend it to all forms.  Then the matrices $M\in\mathcal S_\ell(L)$ are only half-integral, and $2M$ is the
+Gram matrix of an even lattice of rank at most $\ell$.  The analogue of Lemma~\ref{lem:T78} is the embedding of such
+lattices into $E_8\perp D_8$ used in Proposition~\ref{prop:threshold}\ref{it:oh}, which bounds $T_\ell$ for $\ell\le8$
+by representations of $\Phi_8$ rather than by multisets of vectors, and the layers are larger.
+Lemma~\ref{lem:tradeoff} applies whenever the layers are bounded, and the exact layers $T_1$ and $T_2$ of
+Proposition~\ref{prop:otherL} do not use classicality.
 \end{problem}
 
 \begin{problem}\label{pr:allforms}

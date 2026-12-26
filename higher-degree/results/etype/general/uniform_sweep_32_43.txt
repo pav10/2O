@@ -1,0 +1,496 @@
+# Theorem 6.23 (roadmap-d43): classical universal forms, principal codifferent, 32 <= d <= 43, L = Z^k + L_0 not Z^d.
+# Produced by: python3 src/uniform.py poly 43,42,...,32 8   (layers T_l, l <= 8, by Lemma 6.22).
+# Each family (d, k, m = min L for k = 0, rank L_0) is cut into strips in N_2 until Lemma 6.19 holds on each; the
+# extreme N_b, b <= 8, on a strip of the admissible polytope are exact LP certificates (dual vectors in rational
+# arithmetic; emptiness by Farkas vectors).  Lemma 6.3 factors at the iterated upper bound for |Delta|; on strips
+# with N_2 > roots_small(n, a) the prime ideals have norm > a.  "criterion" is the largest value of Lemma 6.19 over
+# the strips (< 1 means excluded).  D_n^+ lines: L_0 = D_n^+, evaluated directly.
+#
+# constants: d, Q, c, P_0, rho (no residue restriction, k = 0), eps
+#   d=32 Q=256 c=9.5 P_0=27.9456 rho=1.3254 eps=0.000706
+#   d=33 Q=256 c=9.625 P_0=28.3568 rho=1.3296 eps=0.000706
+#   d=34 Q=256 c=9.75 P_0=28.7546 rho=1.3337 eps=0.000706
+#   d=35 Q=256 c=9.875 P_0=29.1395 rho=1.3376 eps=0.000706
+#   d=36 Q=256 c=10.0 P_0=29.5123 rho=1.3415 eps=0.000706
+#   d=37 Q=256 c=10.0 P_0=29.8736 rho=1.3415 eps=0.000706
+#   d=38 Q=256 c=10.125 P_0=30.2243 rho=1.3452 eps=0.000706
+#   d=39 Q=256 c=10.25 P_0=30.5646 rho=1.3488 eps=0.000706
+#   d=40 Q=256 c=10.375 P_0=30.8949 rho=1.3523 eps=0.000706
+#   d=41 Q=256 c=10.5 P_0=31.2158 rho=1.3558 eps=0.000706
+#   d=42 Q=256 c=10.625 P_0=31.5275 rho=1.3591 eps=0.000706
+#   d=43 Q=256 c=10.75 P_0=31.8306 rho=1.3623 eps=0.000706
+# 390 families and 84 lattices D_n^+, all excluded; largest criterion 0.8654.
+d=32 k=0 m=2 rank L_0=32: excluded in 1 strips, criterion <= 0.1671
+d=32 k=0 m=3 rank L_0=32: excluded in 1 strips, criterion <= 0.0059
+d=32 k=0 m=4 rank L_0=32: excluded in 1 strips, criterion <= 0.0053
+d=32 k=1 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0476
+d=32 k=2 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0149
+d=32 k=3 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0052
+d=32 k=4 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0050
+d=32 k=5 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0026
+d=32 k=6 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0028
+d=32 k=7 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0020
+d=32 k=8 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0020
+d=32 k=9 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0013
+d=32 k=10 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0015
+d=32 k=11 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0014
+d=32 k=12 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0015
+d=32 k=13 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0017
+d=32 k=14 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0019
+d=32 k=15 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0022
+d=32 k=16 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0025
+d=32 k=17 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0013
+d=32 k=18 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0015
+d=32 k=19 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0017
+d=32 k=20 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0020
+d=32 k=21 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=32 k=22 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=32 k=23 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=32 k=24 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0035
+d=32 k=0 L_0=D_32^+: criterion 0.0000
+d=32 k=4 L_0=D_28^+: criterion 0.0061
+d=32 k=8 L_0=D_24^+: criterion 0.0024
+d=32 k=12 L_0=D_20^+: criterion 0.0018
+d=32 k=16 L_0=D_16^+: criterion 0.0016
+d=32 k=20 L_0=D_12^+: criterion 0.0020
+d=33 k=0 m=2 rank L_0=33: excluded in 1 strips, criterion <= 0.1136
+d=33 k=0 m=3 rank L_0=33: excluded in 1 strips, criterion <= 0.0044
+d=33 k=0 m=4 rank L_0=33: excluded in 1 strips, criterion <= 0.0039
+d=33 k=1 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0972
+d=33 k=2 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0083
+d=33 k=3 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0071
+d=33 k=4 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0026
+d=33 k=5 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0027
+d=33 k=6 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0015
+d=33 k=7 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0017
+d=33 k=8 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0012
+d=33 k=9 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0012
+d=33 k=10 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0008
+d=33 k=11 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0009
+d=33 k=12 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0009
+d=33 k=13 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0010
+d=33 k=14 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0011
+d=33 k=15 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0012
+d=33 k=16 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0014
+d=33 k=17 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0016
+d=33 k=18 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0008
+d=33 k=19 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0010
+d=33 k=20 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0012
+d=33 k=21 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0013
+d=33 k=22 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=33 k=23 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=33 k=24 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=33 k=25 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0024
+d=33 k=1 L_0=D_32^+: criterion 0.0932
+d=33 k=5 L_0=D_28^+: criterion 0.0033
+d=33 k=9 L_0=D_24^+: criterion 0.0016
+d=33 k=13 L_0=D_20^+: criterion 0.0012
+d=33 k=17 L_0=D_16^+: criterion 0.0011
+d=33 k=21 L_0=D_12^+: criterion 0.0013
+d=34 k=0 m=2 rank L_0=34: excluded in 1 strips, criterion <= 0.2392
+d=34 k=0 m=3 rank L_0=34: excluded in 1 strips, criterion <= 0.0036
+d=34 k=0 m=4 rank L_0=34: excluded in 1 strips, criterion <= 0.0033
+d=34 k=1 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0620
+d=34 k=2 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0148
+d=34 k=3 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0040
+d=34 k=4 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0032
+d=34 k=5 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0014
+d=34 k=6 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0016
+d=34 k=7 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0009
+d=34 k=8 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0010
+d=34 k=9 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0008
+d=34 k=10 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0008
+d=34 k=11 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0005
+d=34 k=12 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0006
+d=34 k=13 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0006
+d=34 k=14 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0006
+d=34 k=15 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0007
+d=34 k=16 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0008
+d=34 k=17 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0009
+d=34 k=18 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0011
+d=34 k=19 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0006
+d=34 k=20 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0007
+d=34 k=21 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0008
+d=34 k=22 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0009
+d=34 k=23 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=34 k=24 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=34 k=25 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=34 k=26 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0016
+d=34 k=2 L_0=D_32^+: criterion 0.0171
+d=34 k=6 L_0=D_28^+: criterion 0.0019
+d=34 k=10 L_0=D_24^+: criterion 0.0010
+d=34 k=14 L_0=D_20^+: criterion 0.0008
+d=34 k=18 L_0=D_16^+: criterion 0.0007
+d=34 k=22 L_0=D_12^+: criterion 0.0009
+d=35 k=0 m=2 rank L_0=35: excluded in 1 strips, criterion <= 0.1637
+d=35 k=0 m=3 rank L_0=35: excluded in 1 strips, criterion <= 0.0034
+d=35 k=0 m=4 rank L_0=35: excluded in 1 strips, criterion <= 0.0031
+d=35 k=1 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.1218
+d=35 k=2 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0084
+d=35 k=3 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0069
+d=35 k=4 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0016
+d=35 k=5 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0017
+d=35 k=6 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0008
+d=35 k=7 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0009
+d=35 k=8 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0005
+d=35 k=9 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0006
+d=35 k=10 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0005
+d=35 k=11 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0005
+d=35 k=12 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0004
+d=35 k=13 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0004
+d=35 k=14 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0004
+d=35 k=15 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0004
+d=35 k=16 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0005
+d=35 k=17 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0005
+d=35 k=18 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0006
+d=35 k=19 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0007
+d=35 k=20 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0004
+d=35 k=21 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0005
+d=35 k=22 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0005
+d=35 k=23 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0006
+d=35 k=24 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=35 k=25 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=35 k=26 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=35 k=27 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0011
+d=35 k=3 L_0=D_32^+: criterion 0.0074
+d=35 k=7 L_0=D_28^+: criterion 0.0011
+d=35 k=11 L_0=D_24^+: criterion 0.0007
+d=35 k=15 L_0=D_20^+: criterion 0.0005
+d=35 k=19 L_0=D_16^+: criterion 0.0005
+d=35 k=23 L_0=D_12^+: criterion 0.0006
+d=36 k=0 m=2 rank L_0=36: excluded in 1 strips, criterion <= 0.3807
+d=36 k=0 m=3 rank L_0=36: excluded in 1 strips, criterion <= 0.0036
+d=36 k=0 m=4 rank L_0=36: excluded in 1 strips, criterion <= 0.0033
+d=36 k=1 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0773
+d=36 k=2 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0145
+d=36 k=3 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0039
+d=36 k=4 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0023
+d=36 k=5 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0008
+d=36 k=6 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0010
+d=36 k=7 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0005
+d=36 k=8 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0006
+d=36 k=9 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0003
+d=36 k=10 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0004
+d=36 k=11 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0003
+d=36 k=12 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0003
+d=36 k=13 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0002
+d=36 k=14 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0003
+d=36 k=15 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0003
+d=36 k=16 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0003
+d=36 k=17 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0003
+d=36 k=18 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0004
+d=36 k=19 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0004
+d=36 k=20 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0005
+d=36 k=21 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0003
+d=36 k=22 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0003
+d=36 k=23 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0004
+d=36 k=24 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0004
+d=36 k=25 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=36 k=26 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=36 k=27 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=36 k=28 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0007
+d=36 k=0 L_0=D_36^+: criterion 0.0334
+d=36 k=4 L_0=D_32^+: criterion 0.0024
+d=36 k=8 L_0=D_28^+: criterion 0.0007
+d=36 k=12 L_0=D_24^+: criterion 0.0004
+d=36 k=16 L_0=D_20^+: criterion 0.0003
+d=36 k=20 L_0=D_16^+: criterion 0.0003
+d=36 k=24 L_0=D_12^+: criterion 0.0004
+d=37 k=0 m=2 rank L_0=37: excluded in 1 strips, criterion <= 0.2736
+d=37 k=0 m=3 rank L_0=37: excluded in 1 strips, criterion <= 0.0040
+d=37 k=0 m=4 rank L_0=37: excluded in 1 strips, criterion <= 0.0037
+d=37 k=1 m=1 rank L_0=36: excluded in 1 strips, criterion <= 0.1654
+d=37 k=2 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0082
+d=37 k=3 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0067
+d=37 k=4 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0013
+d=37 k=5 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0014
+d=37 k=6 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0005
+d=37 k=7 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0007
+d=37 k=8 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0003
+d=37 k=9 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0004
+d=37 k=10 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0003
+d=37 k=11 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0003
+d=37 k=12 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0002
+d=37 k=13 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0003
+d=37 k=14 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0002
+d=37 k=15 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0002
+d=37 k=16 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0002
+d=37 k=17 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0002
+d=37 k=18 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0003
+d=37 k=19 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0003
+d=37 k=20 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0003
+d=37 k=21 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0004
+d=37 k=22 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0002
+d=37 k=23 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0003
+d=37 k=24 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0003
+d=37 k=25 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0003
+d=37 k=26 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=37 k=27 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=37 k=28 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=37 k=29 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0006
+d=37 k=1 L_0=D_36^+: criterion 0.1721
+d=37 k=5 L_0=D_32^+: criterion 0.0014
+d=37 k=9 L_0=D_28^+: criterion 0.0005
+d=37 k=13 L_0=D_24^+: criterion 0.0003
+d=37 k=17 L_0=D_20^+: criterion 0.0003
+d=37 k=21 L_0=D_16^+: criterion 0.0003
+d=37 k=25 L_0=D_12^+: criterion 0.0003
+d=38 k=0 m=2 rank L_0=38: excluded in 1 strips, criterion <= 0.6952
+d=38 k=0 m=3 rank L_0=38: excluded in 1 strips, criterion <= 0.0044
+d=38 k=0 m=4 rank L_0=38: excluded in 1 strips, criterion <= 0.0039
+d=38 k=1 m=1 rank L_0=37: excluded in 1 strips, criterion <= 0.1098
+d=38 k=2 m=1 rank L_0=36: excluded in 1 strips, criterion <= 0.0151
+d=38 k=3 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0038
+d=38 k=4 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0019
+d=38 k=5 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0007
+d=38 k=6 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0008
+d=38 k=7 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0003
+d=38 k=8 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0004
+d=38 k=9 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0002
+d=38 k=10 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0003
+d=38 k=11 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0002
+d=38 k=12 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0002
+d=38 k=13 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0002
+d=38 k=14 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0002
+d=38 k=15 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0001
+d=38 k=16 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0001
+d=38 k=17 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0001
+d=38 k=18 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0002
+d=38 k=19 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0002
+d=38 k=20 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0002
+d=38 k=21 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0002
+d=38 k=22 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0003
+d=38 k=23 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0002
+d=38 k=24 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0002
+d=38 k=25 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0002
+d=38 k=26 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0002
+d=38 k=27 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=38 k=28 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=38 k=29 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=38 k=30 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0004
+d=38 k=2 L_0=D_36^+: criterion 0.0141
+d=38 k=6 L_0=D_32^+: criterion 0.0008
+d=38 k=10 L_0=D_28^+: criterion 0.0003
+d=38 k=14 L_0=D_24^+: criterion 0.0002
+d=38 k=18 L_0=D_20^+: criterion 0.0002
+d=38 k=22 L_0=D_16^+: criterion 0.0002
+d=38 k=26 L_0=D_12^+: criterion 0.0002
+d=39 k=0 m=2 rank L_0=39: excluded in 1 strips, criterion <= 0.5495
+d=39 k=0 m=3 rank L_0=39: excluded in 1 strips, criterion <= 0.0049
+d=39 k=0 m=4 rank L_0=39: excluded in 1 strips, criterion <= 0.0043
+d=39 k=1 m=1 rank L_0=38: excluded in 1 strips, criterion <= 0.2518
+d=39 k=2 m=1 rank L_0=37: excluded in 1 strips, criterion <= 0.0088
+d=39 k=3 m=1 rank L_0=36: excluded in 1 strips, criterion <= 0.0068
+d=39 k=4 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0009
+d=39 k=5 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0010
+d=39 k=6 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0004
+d=39 k=7 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0004
+d=39 k=8 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0002
+d=39 k=9 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0003
+d=39 k=10 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0001
+d=39 k=11 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0002
+d=39 k=12 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0001
+d=39 k=13 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0001
+d=39 k=14 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0001
+d=39 k=15 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0001
+d=39 k=16 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0001
+d=39 k=17 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0001
+d=39 k=18 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0001
+d=39 k=19 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0001
+d=39 k=20 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0001
+d=39 k=21 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0001
+d=39 k=22 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0002
+d=39 k=23 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0002
+d=39 k=24 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0001
+d=39 k=25 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0001
+d=39 k=26 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0001
+d=39 k=27 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0002
+d=39 k=28 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=39 k=29 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=39 k=30 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=39 k=31 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0003
+d=39 k=3 L_0=D_36^+: criterion 0.0058
+d=39 k=7 L_0=D_32^+: criterion 0.0004
+d=39 k=11 L_0=D_28^+: criterion 0.0002
+d=39 k=15 L_0=D_24^+: criterion 0.0002
+d=39 k=19 L_0=D_20^+: criterion 0.0001
+d=39 k=23 L_0=D_16^+: criterion 0.0001
+d=39 k=27 L_0=D_12^+: criterion 0.0002
+d=40 k=0 m=2 rank L_0=40: excluded in 1 strips, criterion <= 0.6999
+d=40 k=0 m=3 rank L_0=40: excluded in 1 strips, criterion <= 0.0097
+d=40 k=0 m=4 rank L_0=40: excluded in 1 strips, criterion <= 0.0088
+d=40 k=1 m=1 rank L_0=39: excluded in 1 strips, criterion <= 0.1822
+d=40 k=2 m=1 rank L_0=38: excluded in 1 strips, criterion <= 0.0173
+d=40 k=3 m=1 rank L_0=37: excluded in 1 strips, criterion <= 0.0040
+d=40 k=4 m=1 rank L_0=36: excluded in 1 strips, criterion <= 0.0014
+d=40 k=5 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0005
+d=40 k=6 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0005
+d=40 k=7 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0002
+d=40 k=8 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0003
+d=40 k=9 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0001
+d=40 k=10 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0002
+d=40 k=11 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0001
+d=40 k=12 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0001
+d=40 k=13 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0001
+d=40 k=14 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0001
+d=40 k=15 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0001
+d=40 k=16 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0001
+d=40 k=17 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0001
+d=40 k=18 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0001
+d=40 k=19 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0001
+d=40 k=20 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0001
+d=40 k=21 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0001
+d=40 k=22 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0001
+d=40 k=23 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0001
+d=40 k=24 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0001
+d=40 k=25 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0001
+d=40 k=26 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0001
+d=40 k=27 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0001
+d=40 k=28 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0001
+d=40 k=29 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=40 k=30 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=40 k=31 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=40 k=32 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0002
+d=40 k=0 L_0=D_40^+: criterion 0.0000
+d=40 k=4 L_0=D_36^+: criterion 0.0011
+d=40 k=8 L_0=D_32^+: criterion 0.0003
+d=40 k=12 L_0=D_28^+: criterion 0.0001
+d=40 k=16 L_0=D_24^+: criterion 0.0001
+d=40 k=20 L_0=D_20^+: criterion 0.0001
+d=40 k=24 L_0=D_16^+: criterion 0.0001
+d=40 k=28 L_0=D_12^+: criterion 0.0001
+d=41 k=0 m=2 rank L_0=41: excluded in 1 strips, criterion <= 0.5482
+d=41 k=0 m=3 rank L_0=41: excluded in 1 strips, criterion <= 0.0104
+d=41 k=0 m=4 rank L_0=41: excluded in 1 strips, criterion <= 0.0090
+d=41 k=1 m=1 rank L_0=40: excluded in 1 strips, criterion <= 0.4299
+d=41 k=2 m=1 rank L_0=39: excluded in 1 strips, criterion <= 0.0109
+d=41 k=3 m=1 rank L_0=38: excluded in 1 strips, criterion <= 0.0077
+d=41 k=4 m=1 rank L_0=37: excluded in 1 strips, criterion <= 0.0007
+d=41 k=5 m=1 rank L_0=36: excluded in 1 strips, criterion <= 0.0007
+d=41 k=6 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0003
+d=41 k=7 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0003
+d=41 k=8 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0001
+d=41 k=9 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0002
+d=41 k=10 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0001
+d=41 k=11 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0001
+d=41 k=12 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0001
+d=41 k=13 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0001
+d=41 k=14 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0000
+d=41 k=15 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0001
+d=41 k=16 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0000
+d=41 k=17 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0001
+d=41 k=18 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0000
+d=41 k=19 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0000
+d=41 k=20 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0000
+d=41 k=21 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0001
+d=41 k=22 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0001
+d=41 k=23 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0001
+d=41 k=24 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0001
+d=41 k=25 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0001
+d=41 k=26 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0001
+d=41 k=27 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0001
+d=41 k=28 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0001
+d=41 k=29 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0001
+d=41 k=30 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=41 k=31 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=41 k=32 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=41 k=33 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0001
+d=41 k=1 L_0=D_40^+: criterion 0.3044
+d=41 k=5 L_0=D_36^+: criterion 0.0006
+d=41 k=9 L_0=D_32^+: criterion 0.0002
+d=41 k=13 L_0=D_28^+: criterion 0.0001
+d=41 k=17 L_0=D_24^+: criterion 0.0001
+d=41 k=21 L_0=D_20^+: criterion 0.0001
+d=41 k=25 L_0=D_16^+: criterion 0.0001
+d=41 k=29 L_0=D_12^+: criterion 0.0001
+d=42 k=0 m=2 rank L_0=42: excluded in 2 strips, criterion <= 0.8654
+d=42 k=0 m=3 rank L_0=42: excluded in 1 strips, criterion <= 0.0123
+d=42 k=0 m=4 rank L_0=42: excluded in 1 strips, criterion <= 0.0098
+d=42 k=1 m=1 rank L_0=41: excluded in 1 strips, criterion <= 0.3368
+d=42 k=2 m=1 rank L_0=40: excluded in 1 strips, criterion <= 0.0222
+d=42 k=3 m=1 rank L_0=39: excluded in 1 strips, criterion <= 0.0049
+d=42 k=4 m=1 rank L_0=38: excluded in 1 strips, criterion <= 0.0012
+d=42 k=5 m=1 rank L_0=37: excluded in 1 strips, criterion <= 0.0004
+d=42 k=6 m=1 rank L_0=36: excluded in 1 strips, criterion <= 0.0004
+d=42 k=7 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0002
+d=42 k=8 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0002
+d=42 k=9 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0001
+d=42 k=10 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0001
+d=42 k=11 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0001
+d=42 k=12 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0001
+d=42 k=13 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0000
+d=42 k=14 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0001
+d=42 k=15 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0000
+d=42 k=16 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0000
+d=42 k=17 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0000
+d=42 k=18 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0000
+d=42 k=19 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0000
+d=42 k=20 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0000
+d=42 k=21 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0000
+d=42 k=22 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0000
+d=42 k=23 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0000
+d=42 k=24 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0000
+d=42 k=25 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0001
+d=42 k=26 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0001
+d=42 k=27 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0000
+d=42 k=28 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0000
+d=42 k=29 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0001
+d=42 k=30 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0001
+d=42 k=31 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=42 k=32 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=42 k=33 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=42 k=34 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0001
+d=42 k=2 L_0=D_40^+: criterion 0.0139
+d=42 k=6 L_0=D_36^+: criterion 0.0003
+d=42 k=10 L_0=D_32^+: criterion 0.0001
+d=42 k=14 L_0=D_28^+: criterion 0.0001
+d=42 k=18 L_0=D_24^+: criterion 0.0001
+d=42 k=22 L_0=D_20^+: criterion 0.0000
+d=42 k=26 L_0=D_16^+: criterion 0.0000
+d=42 k=30 L_0=D_12^+: criterion 0.0001
+d=43 k=0 m=2 rank L_0=43: excluded in 2 strips, criterion <= 0.7041
+d=43 k=0 m=3 rank L_0=43: excluded in 1 strips, criterion <= 0.0151
+d=43 k=0 m=4 rank L_0=43: excluded in 1 strips, criterion <= 0.0106
+d=43 k=1 m=1 rank L_0=42: excluded in 1 strips, criterion <= 0.7933
+d=43 k=2 m=1 rank L_0=41: excluded in 1 strips, criterion <= 0.0146
+d=43 k=3 m=1 rank L_0=40: excluded in 1 strips, criterion <= 0.0094
+d=43 k=4 m=1 rank L_0=39: excluded in 1 strips, criterion <= 0.0007
+d=43 k=5 m=1 rank L_0=38: excluded in 1 strips, criterion <= 0.0006
+d=43 k=6 m=1 rank L_0=37: excluded in 1 strips, criterion <= 0.0002
+d=43 k=7 m=1 rank L_0=36: excluded in 1 strips, criterion <= 0.0002
+d=43 k=8 m=1 rank L_0=35: excluded in 1 strips, criterion <= 0.0001
+d=43 k=9 m=1 rank L_0=34: excluded in 1 strips, criterion <= 0.0001
+d=43 k=10 m=1 rank L_0=33: excluded in 1 strips, criterion <= 0.0001
+d=43 k=11 m=1 rank L_0=32: excluded in 1 strips, criterion <= 0.0001
+d=43 k=12 m=1 rank L_0=31: excluded in 1 strips, criterion <= 0.0000
+d=43 k=13 m=1 rank L_0=30: excluded in 1 strips, criterion <= 0.0000
+d=43 k=14 m=1 rank L_0=29: excluded in 1 strips, criterion <= 0.0000
+d=43 k=15 m=1 rank L_0=28: excluded in 1 strips, criterion <= 0.0000
+d=43 k=16 m=1 rank L_0=27: excluded in 1 strips, criterion <= 0.0000
+d=43 k=17 m=1 rank L_0=26: excluded in 1 strips, criterion <= 0.0000
+d=43 k=18 m=1 rank L_0=25: excluded in 1 strips, criterion <= 0.0000
+d=43 k=19 m=1 rank L_0=24: excluded in 1 strips, criterion <= 0.0000
+d=43 k=20 m=1 rank L_0=23: excluded in 1 strips, criterion <= 0.0000
+d=43 k=21 m=1 rank L_0=22: excluded in 1 strips, criterion <= 0.0000
+d=43 k=22 m=1 rank L_0=21: excluded in 1 strips, criterion <= 0.0000
+d=43 k=23 m=1 rank L_0=20: excluded in 1 strips, criterion <= 0.0000
+d=43 k=24 m=1 rank L_0=19: excluded in 1 strips, criterion <= 0.0000
+d=43 k=25 m=1 rank L_0=18: excluded in 1 strips, criterion <= 0.0000
+d=43 k=26 m=1 rank L_0=17: excluded in 1 strips, criterion <= 0.0000
+d=43 k=27 m=1 rank L_0=16: excluded in 1 strips, criterion <= 0.0000
+d=43 k=28 m=1 rank L_0=15: excluded in 1 strips, criterion <= 0.0000
+d=43 k=29 m=1 rank L_0=14: excluded in 1 strips, criterion <= 0.0000
+d=43 k=30 m=1 rank L_0=13: excluded in 1 strips, criterion <= 0.0000
+d=43 k=31 m=1 rank L_0=12: excluded in 1 strips, criterion <= 0.0000
+d=43 k=32 m=1 rank L_0=11: excluded in 0 strips, criterion <= 0.0000
+d=43 k=33 m=1 rank L_0=10: excluded in 0 strips, criterion <= 0.0000
+d=43 k=34 m=1 rank L_0=9: excluded in 0 strips, criterion <= 0.0000
+d=43 k=35 m=1 rank L_0=8: excluded in 1 strips, criterion <= 0.0001
+d=43 k=3 L_0=D_40^+: criterion 0.0055
+d=43 k=7 L_0=D_36^+: criterion 0.0002
+d=43 k=11 L_0=D_32^+: criterion 0.0001
+d=43 k=15 L_0=D_28^+: criterion 0.0000
+d=43 k=19 L_0=D_24^+: criterion 0.0000
+d=43 k=23 L_0=D_20^+: criterion 0.0000
+d=43 k=27 L_0=D_16^+: criterion 0.0000
+d=43 k=31 L_0=D_12^+: criterion 0.0000
