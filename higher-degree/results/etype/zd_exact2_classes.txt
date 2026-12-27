@@ -2,7 +2,13 @@
 # Degrees 25, 26: also Lemma 6.3 as a bound on sums of log-norms within each of the 2^d cosets of 2 O^vee in O^vee,
 # via the least concave majorant and Karamata (src/profile63.py, PROFILE=1).  LP/lhs at rho_d^d: 0.9615 (d=25), 0.8755 (d=26).
 # EXCLUDED: the programme fails on [rho_d^d, oo).  Otherwise the final upper bound for |Delta|^{1/d}.
+# Degree 24 (results/etype/zd_exact2_d24_cases.txt): in addition, T_l meets only the 2^(d-1) cosets of 2 O^vee whose
+# trace is = l mod 2; the class divisor factor with the actual list of prime norms (hclass2_bar); the split of the top
+# layer at t = theta; and a case split on the number s of prime ideals of norm < 100 (s <= s_hi restricts the list of
+# norms, s >= s_lo adds Bhargava's generalized factorials 0! 1! ... (K-1)! of O_K to the separation in Lemma 6.3).
+# Command: CLASSES2=1 PROFILE=1 HCLASS2=1 THSPLIT=1 CASES=100:0-4,5-8,9-13,14- python3 src/zd_principal.py exact2 24
 #  d    rho_d | classical | all forms
+ 24   37.321 |  EXCLUDED |  EXCLUDED |
  25   38.996 |  EXCLUDED |  EXCLUDED |
  26   40.673 |  EXCLUDED |  EXCLUDED |
  27   42.352 |  EXCLUDED |  EXCLUDED |

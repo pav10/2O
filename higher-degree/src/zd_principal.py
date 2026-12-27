@@ -114,7 +114,7 @@ def U(mode, d, l, D, seq):          # upper bound for a_l / zeta_K(2), l >= 2: #
         # Lemma 6.4: in S_2(Z^d) the d matrices 2E_ii give delta_0 2 w_i^2 with a_[O] = 1 + 2^d (2 is irreducible),
         # and the d(d-1) matrices with off-diagonal entry +-1 give delta_0 (w_i +- w_j)^2, squares of units, a_[O] = 1.
         exact = Fr(d * (1 + 2 ** d) + d * (d - 1)); N = N - d - d * (d - 1)
-    H = hclass_bar(d, l, X) if CLASS else Hbar(seq, X)     # Hbar bounds sigma/(N zeta_K(2)): not usable here
+    H = (hclass2_bar(d, l, X) if HCLASS2 else hclass_bar(d, l, X)) if CLASS else Hbar(seq, X)     # Hbar bounds sigma/(N zeta_K(2)): not usable here
     if AMGM_LOGD is not None:                               # Lemma 6.3: valid for every field with log|Delta| <= AMGM_LOGD
         f = amgm.factor(d, l, AMGM_LOGD, N)[0]
         if CLASSES2 and mode == 2 and l >= 3 and os.path.exists(mod2cls.CLSDIR.format(l)):
@@ -122,12 +122,26 @@ def U(mode, d, l, D, seq):          # upper bound for a_l / zeta_K(2), l >= 2: #
             if key not in _CLSF: _CLSF[key] = mod2cls.factor(d, l, AMGM_LOGD, int(N))
             f = min(f, _CLSF[key])
         if PROFILE and mode == 2 and l >= 3:
-            m = -(-int(N) // 2 ** d)                            # T_l meets at most 2^d cosets of 2 O^vee
+            G = 2 ** (d - 1)                                    # Tr(2 O^vee) = 2Z: T_l meets only the 2^(d-1) cosets
+            m = -(-int(N) // G)                                 # of 2 O^vee in O^vee whose trace is = l mod 2
             if m <= PROFILE_MMAX:
-                key = ('prof', d, l, round(AMGM_LOGD, 9), int(N))
+                key = ('prof', d, l, round(AMGM_LOGD, 9), int(N), CASE_Q, CASE_SLO)
                 if key not in _CLSF:
-                    _CLSF[key] = profile63.coset_total(int(N), 2 ** d, d, l, AMGM_LOGD - d * math.log(2), 4 * m) / int(N)
-                f = min(f, _CLSF[key])
+                    lg = AMGM_LOGD - d * math.log(2)
+                    tot, y = profile63.coset_total(int(N), G, d, l, lg, 4 * m, case_gain(d), want_y=True)
+                    tops = {}
+                    for th in THETAS_SPLIT:                 # fewer than kstar elements of a coset have t >= th, and by
+                        kc = amgm.kstar(d, l, lg, th)      # Karamata their sum is at most sum_{a < kc} e^{y_a}
+                        if kc is not None: tops[th] = G * sum(math.exp(v) for v in y[:kc - 1]) * (1 + 1e-9) / int(N)
+                    _CLSF[key] = (tot / int(N), tops)
+                ftot, tops = _CLSF[key]
+                if ftot < f:
+                    f = ftot
+                    if THSPLIT and CLASS and HCLASS2:       # weight t X h(tX) <= t X hbar(theta X) when t < theta
+                        Hx = hclass2_bar(d, l, X); best = Hx * f
+                        for th, ft in tops.items():
+                            a = min(ft, f); best = min(best, Hx * a + hclass2_bar(d, l, th * X) * (f - a))
+                        f = float(best / Hx)
         if f < 1: N = Fr(N) * Fr(f + 1e-12).limit_denominator(10 ** 15) + Fr(1, 10 ** 15)
     return exact + Fr(int(ceil(mpf(N.numerator if isinstance(N, Fr) else N) / (N.denominator if isinstance(N, Fr) else 1)
                        * X * H * (1 + mpf(10) ** -40))))
@@ -167,6 +181,23 @@ CLASSES2 = os.environ.get('CLASSES2') == '1'   # mode 2: also use mod-2 residue 
 _CLSF = {}
 PROFILE = os.environ.get('PROFILE') == '1'   # Lemma 6.3 as a log-sum bound on each coset (src/profile63.py)
 PROFILE_MMAX = 3000
+THETAS_SPLIT = (0.7, 0.5, 0.4, 0.3)
+CASE_Q, CASE_SLO, CASE_SHI = None, 0, None   # case: the number s of prime ideals of norm < CASE_Q is in [CASE_SLO, CASE_SHI]
+THSPLIT = os.environ.get('THSPLIT') == '1'   # split the top layer at t = theta: divisor factor hbar(theta X) below
+def prime_list(d):
+    """seq_large(d), restricted in the current case: if at most CASE_SHI prime ideals have norm < CASE_Q, the i-th
+    smallest norm of a prime ideal is at least the i-th entry of (the CASE_SHI smallest entries below CASE_Q) followed
+    by the entries >= CASE_Q."""
+    Q = sorted(seq_large(d))
+    if CASE_Q is None or CASE_SHI is None: return Q
+    return sorted([q for q in Q if q < CASE_Q][:CASE_SHI] + [q for q in Q if q >= CASE_Q])
+def case_gain(d):
+    """Lower bound for log N(0! 1! ... (K-1)!) of O when at least CASE_SLO prime ideals have norm < CASE_Q: the sum of
+    the CASE_SLO smallest values of log q W(q, K) over the entries q < CASE_Q of seq_large(d)."""
+    if CASE_Q is None or CASE_SLO == 0: return None
+    small = [q for q in sorted(seq_large(d)) if q < CASE_Q]
+    return lambda K: sum(sorted(math.log(q) * profile63.W(q, K) for q in small)[:CASE_SLO]) * (1 - 1e-12)
+HCLASS2 = os.environ.get('HCLASS2') == '1'   # class divisor factor with the actual list of prime norms (hclass2_bar)
 CLASS = False      # True: Siegel's identity for the class [O_K] (etype-zeta, Prop. 2.1) with the factor hclass_bar
 def value(mode, d, D, seq, use_lp):
     """Upper bound for (-1)^d a_0 / zeta_K(2) = |Delta|^{3/2}/(4 pi^2)^d over all admissible coefficient vectors."""
@@ -245,6 +276,42 @@ def cover(mode, d, QS, lo, hi, stats):
     r = cover(mode, d, QS, lo, a_hi, stats)
     return r if r is not None else cover(mode, d, QS, b_lo, hi, stats)
 
+def hclass2_bar(d, l, X):
+    """Refinement of hclass_bar (Lemma classdiv with the actual list of prime-ideal norms).  With n0 principal and
+    n1 non-principal prime factors (with multiplicity), r of the latter distinct: the principal part is at most
+    P0(n0) as in hclass and has norm >= L0[0]^n0 (principal primes are not above 2 unless 2 is prime); the
+    non-principal part is at most prod_{i<r}(1+1/q_(i)) (1+1/q1^2)^(n1-r) - sum_{i<r} 1/q_(i), with q_(i) the
+    sorted list seq_large(d) (each p^f listed floor(d/f) times) -- increasing in every 1/q, so the true norms may be
+    replaced by these -- and has norm >= prod_{i<r} q_(i) q1^(n1-r).  So h(Y) is the largest value among the
+    configurations with threshold <= Y, and X^{1/2} sup_{Y>=X} h(Y) Y^{-1/2} is a maximum over configurations."""
+    Q = prime_list(d); q1 = Q[0]
+    L0 = sorted(q for q in Q if PF[q][0] != 2) + [2 ** d]
+    X = max(mpf(X), mpf(1))
+    def P0(n0):
+        assert n0 == 0 or L0[n0 - 1] <= L0[0] ** 2
+        out = mpf(1)
+        for j in range(n0): out *= 1 + 1 / mpf(L0[j])
+        return out
+    best = mpf(1)                                               # n0 = n1 = 0
+    lq1 = math.log(q1)
+    for n0 in range(0, l):
+        p0 = P0(n0); y0 = mpf(L0[0]) ** n0
+        best = max(best, p0 * sqrt(X / max(X, y0)))
+        if n0 > l - 2: continue
+        n1 = 2
+        while True:
+            tail = p0 * (1 + 1 / mpf(q1)) ** n1 * sqrt(X / max(X, y0 * mpf(q1) ** n1))
+            if tail < best and q1 ** n1 * y0 > X: break        # value <= p0 (1+1/q1)^n1, norm >= y0 q1^n1
+            for r in range(1, n1 + 1):
+                prod, s, y = mpf(1), mpf(0), y0
+                for i in range(r):
+                    prod *= 1 + 1 / mpf(Q[i]); s += 1 / mpf(Q[i]); y *= Q[i]
+                y *= mpf(q1) ** (n1 - r)
+                v = p0 * (prod * (1 + 1 / mpf(q1) ** 2) ** (n1 - r) - s)
+                best = max(best, v * sqrt(X / max(X, y)))
+            n1 += 1
+    return best
+
 if __name__ == '__main__':
     if sys.argv[1] == 'table':
         grh = {int(l.split()[0]): float(l.split()[1]) for l in open('results/etype/odlyzko_bounds.txt')}
@@ -295,7 +362,15 @@ if __name__ == '__main__':
         print("# EXCLUDED: the programme fails on [rho_d^d, oo).  Otherwise the final upper bound for |Delta|^{1/d}.")
         print("#  d    rho_d | classical | all forms")
         degs = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(6, 44)
+        cases = [(None, 0, None)]
+        if os.environ.get('CASES'):                 # e.g. CASES=100:0-4,5-8,9-13,14-  (Q*: ranges of s)
+            qs, rs = os.environ['CASES'].split(':'); cases = []
+            for r in rs.split(','):
+                a, b = r.split('-'); cases.append((int(qs), int(a), int(b) if b else None))
+            print("# cases: number s of prime ideals of norm < %s in %s; each row is the worst case" % (qs, rs))
         for d in degs:
+          worst = None
+          for CASE_Q, CASE_SLO, CASE_SHI in cases:
             t0 = d * logL(d, [], []); seq = seq_large(d); out = [f"{d:3d} {math.exp(t0 / d):8.3f} |"]
             for mode in (1, 2):
                 AMGM_LOGD = None
@@ -314,4 +389,8 @@ if __name__ == '__main__':
                     hi = hi_
                 AMGM_LOGD = None
                 out.append(" EXCLUDED |" if ex else f"{math.exp(hi / d):9.2f} |")
-            print(" ".join(out), flush=True)
+            if len(cases) > 1: print("#   case s in [%s, %s]:" % (CASE_SLO, CASE_SHI), " ".join(out), flush=True)
+            val = lambda o: 0.0 if o[-1] == " EXCLUDED |" else float(o[-1].strip(' |'))
+            if worst is None or val(out) > val(worst): worst = out
+          CASE_Q, CASE_SLO, CASE_SHI = None, 0, None
+          print(" ".join(worst), flush=True)
